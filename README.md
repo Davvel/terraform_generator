@@ -1,4 +1,4 @@
-# Terraform Generator v0.14.0 — Willow Crossing
+# Terraform Generator v0.14.1 — Willow Crossing
 
 A static landscape PWA proof of concept for GitHub Pages. Google sign-in is required for each visit; the app adds no login database or usage tracking. Generate and explore a deterministic 10,000 × 3,000 world. Pan in four directions, double-tap/double-click toward a point, pinch/scroll or use +/−, and switch between day and night.
 
@@ -15,7 +15,7 @@ The renderer still uses the existing 100 named assets from seven WebP sheets. Sc
 
 ## Install this update
 
-Extract `terraform_generator_v0.14.0_Update.zip`. Copy the **contents** of `terraform_generator/` over your existing repository root. Keep your existing `config.js`: it is deliberately omitted. Include the whole `assets/palette/` folder and `src/scenery.js`. Commit and push, wait for GitHub Pages, choose **Update now** if offered, then check the footer reads **v0.14.0**. Simulated sign-in fixtures are excluded from the ZIP.
+Extract `terraform_generator_v0.14.1_Update.zip`. Copy the **contents** of `terraform_generator/` over your existing repository root. Keep your existing `config.js`: it is deliberately omitted. Include the whole `assets/palette/` folder and `src/scenery.js`. Commit and push, wait for GitHub Pages, choose **Update now** if offered, then check the footer reads **v0.14.1**. Simulated sign-in fixtures are excluded from the ZIP.
 
 Try 1 (woodland backdrop), 8827 (scripted lakes), 13 (riverlands), 23 (wetlands), 11 (highlands), 15 (orchards) and 14 (autumn valleys). The initial view favours a composed place near the centre of the map. Double-tap for closer inspection; Fit height returns to the overview.
 

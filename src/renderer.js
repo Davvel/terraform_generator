@@ -1,16 +1,16 @@
-import {previewWalker,roundEndLights} from './scene-actors.js?v=0.14.0';
-import {BIOMES, WORLD_WIDTH, WORLD_HEIGHT, profileFor} from './generator.js?v=0.14.0';
+import {previewWalker,roundEndLights} from './scene-actors.js?v=0.14.1';
+import {BIOMES, WORLD_WIDTH, WORLD_HEIGHT, profileFor} from './generator.js?v=0.14.1';
 const CHUNK=512, PAD=32, MAX_CACHE_PIXELS=16*1024*1024;
 export class LandscapeRenderer {
   constructor(canvas,camera){this.canvas=canvas;this.camera=camera;this.cache=new Map();this.night=false;this.world=null;this.atlases=new Map();this.catalog=new Map();this.sceneImages=new Map();this.bridgeStates={};this.walkabilityVisible=false;}
   async loadAssets(){
     const base=new URL('../assets/palette/',import.meta.url);
-    const response=await fetch(new URL('catalog.json?v=0.14.0',base));
+    const response=await fetch(new URL('catalog.json?v=0.14.1',base));
     if(!response.ok)throw new Error('The scenery catalogue could not load. Upload assets/palette and reload.');
     const catalog=await response.json();
     if(catalog.version!=='berry-palette-v1'||catalog.assets.length!==100)throw new Error('The scenery catalogue is not the expected 100-element palette.');
     const loaded=await Promise.all(catalog.atlases.map(async name=>{
-      const img=new Image();img.src=new URL(name+'?v=0.14.0',base).href;
+      const img=new Image();img.src=new URL(name+'?v=0.14.1',base).href;
       await new Promise((resolve,reject)=>{img.onload=resolve;img.onerror=()=>reject(new Error('A scenery sheet could not load. Check assets/palette and retry.'));});
       return [name,img];
     }));
@@ -31,7 +31,7 @@ export class LandscapeRenderer {
       await new Promise((resolve,reject)=>{
         img.onload=resolve;
         img.onerror=()=>reject(new Error('Could not load the scene asset: '+file));
-        img.src=new URL('../assets/landscapes/'+file+'?v=0.14.0',import.meta.url).href;
+        img.src=new URL('../assets/landscapes/'+file+'?v=0.14.1',import.meta.url).href;
       });
       if(file===world.walkability?.image&&(img.naturalWidth!==world.walkability.width||img.naturalHeight!==world.walkability.height))
         throw new Error('The ground mask does not match the scene dimensions.');
@@ -203,7 +203,7 @@ export class LandscapeRenderer {
       previewWalker(ctx,this.world,this.sceneImages,now-this.playerStarted,this.actorSurface);
     }
     const duration=this.world.roundEndLight?.lastSeconds??0;
-    const remaining=this.preview.lights ? Math.max(0,duration-(now-this.lightStarted)) : this.remainingSeconds??0;
+    const remaining=this.preview.lights ? duration : this.remainingSeconds??0;
     const endLights=roundEndLights(this.world,remaining);
     if(duration){
       for(const area of this.world.objects.filter(o=>o.kind==='safe-platform')){
@@ -212,7 +212,8 @@ export class LandscapeRenderer {
           ctx.beginPath();ctx.arc(area.x,area.y,area.walkableArea.radius,0,Math.PI*2);
           ctx.fillStyle='#63cbb699';ctx.fill();
         }
-        const height=open ? 32*Math.max(0,1-(duration-remaining)/.45) : 32;
+        const elapsed=this.preview.lights ? now-this.lightStarted : duration-remaining;
+        const height=open ? 32*Math.max(0,1-elapsed/.45) : 32;
         if(height>0)this.glassRing(ctx,area,height);
       }
     }
