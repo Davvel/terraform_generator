@@ -1,3 +1,17 @@
+function frontDepth(cover,x){
+  const edge=cover.frontEdge;
+  if(!edge?.length)return cover.depthY;
+  if(x<=edge[0][0])return edge[0][1];
+  for(let i=1;i<edge.length;i++){
+    const [right,end]=edge[i];
+    if(x<=right){
+      const [left,start]=edge[i-1];
+      return start+(end-start)*(x-left)/(right-left);
+    }
+  }
+  return edge.at(-1)[1];
+}
+
 // Draw one actor on a transparent surface so only its overlapping pixels are hidden.
 // x,y are the feet in world coordinates. paint receives a context centred on those feet.
 export function drawSceneActor(ctx,scene,images,actor,paint,buffer){
@@ -8,7 +22,7 @@ export function drawSceneActor(ctx,scene,images,actor,paint,buffer){
   paint(layer);
   layer.globalCompositeOperation='destination-out';
   for(const cover of scene.occluders??[]){
-    if(y>=cover.depthY)continue;
+    if(y>=frontDepth(cover,x))continue;
     const image=images.get(cover.image);
     if(image){const [left,top,w,h]=cover.worldRect;layer.drawImage(image,left-x,top-y,w,h);}
   }
@@ -17,8 +31,8 @@ export function drawSceneActor(ctx,scene,images,actor,paint,buffer){
 
 export function roundEndLights(scene,remainingSeconds){
   const rule=scene.roundEndLight;
-  if(!rule||remainingSeconds<=0||remainingSeconds>rule.lastSeconds)return [];
-  return (scene[rule.targets]??[]).map(({x,y})=>({...rule,x,y}));
+  if(!rule || !Number.isFinite(remainingSeconds) || remainingSeconds<=0 || remainingSeconds>rule.lastSeconds)return [];
+  return (scene.objects??[]).filter(o=>o.kind==='safe-platform').map(({id,x,y})=>({...rule,id,x,y}));
 }
 
 export function previewWalker(ctx,scene,images,seconds,buffer){

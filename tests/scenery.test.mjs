@@ -9,7 +9,7 @@ const examples=['13','21','23','11','15','14'];
 test('new palette contains 100 unique named frames in seven bundled sheets',()=>{
  assert.equal(ids.size,100);assert.equal(catalog.atlases.length,7);
  for(const a of catalog.assets){assert.ok(catalog.atlases.includes(a.atlas));assert.ok(fs.existsSync(new URL('../assets/palette/'+a.atlas,import.meta.url)));assert.equal(a.frame.length,4);assert.ok(a.frame[2]>0&&a.frame[3]>0);}
- const sw=fs.readFileSync(new URL('../sw.js',import.meta.url),'utf8');for(const name of ['catalog.json?v=0.13.0',...catalog.atlases])assert.ok(sw.includes(name));
+ const sw=fs.readFileSync(new URL('../sw.js',import.meta.url),'utf8');for(const name of ['catalog.json?v=0.14.0',...catalog.atlases])assert.ok(sw.includes(name));
 });
 test('each example uses varied assets, woodland districts and composed places',()=>{
  for(const seed of examples){const w=generateWorld(seed),trees=w.objects.filter(o=>o.kind==='tree');assert.equal(w.paletteVersion,'berry-palette-v1');assert.equal(w.sceneryVersion,'habitat-compositions-2');assert.ok(w.forestPatches.length>=28);assert.ok(w.places.length>=10);assert.ok(new Set(w.places.map(p=>p.kind)).size>=3);assert.ok(new Set(w.objects.map(o=>o.assetId)).size>=35);assert.ok(trees.length>=450);assert.ok(trees.length<w.objects.length);assert.ok(trees.every(o=>o.canopy>o.footprint));assert.ok(!w.repaired);}

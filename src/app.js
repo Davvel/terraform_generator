@@ -1,11 +1,11 @@
-import {describeLevel,BIOMES,GENERATOR_VERSION,zoneAt} from './generator.js?v=0.13.0';
-import {Camera} from './camera.js?v=0.13.0';
-import {LandscapeRenderer} from './renderer.js?v=0.13.0';
-import {readGoogleCredential,makeNonce,loadGoogleLibrary} from './auth.js?v=0.13.0';
-import {loadLevel} from './level-loader.js?v=0.13.0';
-import {DoubleTap} from './tap-zoom.js?v=0.13.0';
+import {describeLevel,BIOMES,GENERATOR_VERSION,zoneAt} from './generator.js?v=0.14.0';
+import {Camera} from './camera.js?v=0.14.0';
+import {LandscapeRenderer} from './renderer.js?v=0.14.0';
+import {readGoogleCredential,makeNonce,loadGoogleLibrary} from './auth.js?v=0.14.0';
+import {loadLevel} from './level-loader.js?v=0.14.0';
+import {DoubleTap} from './tap-zoom.js?v=0.14.0';
 const $=id=>document.getElementById(id);
-const APP_VERSION='0.13.0';
+const APP_VERSION='0.14.0';
 $('buildLabel').textContent=`Viewer v${APP_VERSION} · no gameplay`;
 const camera=new Camera(), renderer=new LandscapeRenderer($('landscape'),camera);
 let session=null,expiryTimer,nonce='',worker=null,requestId=0,busy=false,paused=false,world=null,frame=0,assetsPromise=null,night=false;
@@ -30,7 +30,14 @@ function metrics(){
   const c=$('landscape');c.dataset.left=String(b.left);c.dataset.right=String(b.right);c.dataset.scale=String(camera.scale);c.dataset.worldWidth='10000';c.dataset.top=String(b.top);c.dataset.bottom=String(b.bottom);c.dataset.worldHeight='3000';c.dataset.checksum=world.checksum;c.dataset.source=world.sourceType;c.dataset.palette=world.paletteVersion||'backdrop-scene-v1';c.dataset.assetVariants=String(new Set(world.objects.map(o=>o.assetId)).size);c.dataset.places=String(world.places.length);
 }
 setInterval(()=>{if((renderer.preview?.player || renderer.preview?.lights || (night && world?.effects?.length)) && session && !paused && !document.hidden)schedule();},50);
-function draw(){frame=0;if(paused||!session||!world)return;renderer.draw();metrics();}
+function draw(){
+  frame=0;
+  if(renderer.preview?.lights && performance.now()/1000-renderer.lightStarted>=world.roundEndLight.lastSeconds){
+    renderer.preview.lights=false;
+    document.querySelector('[data-preview="lights"]').setAttribute('aria-pressed','false');
+    updateLocations();setStatus('Countdown finished. Select Lights & shadows to replay.');
+  }
+  if(paused||!session||!world)return;renderer.draw();metrics();}
 function schedule(){if(!frame&&!paused)frame=requestAnimationFrame(draw);}
 function resize(){if(!session)return;renderer.resize();schedule();}
 function isMobile(){return /Android|iPhone|iPad|iPod|Mobile/i.test(navigator.userAgent)||(navigator.maxTouchPoints>1&&matchMedia('(pointer: coarse)').matches);}
@@ -80,7 +87,7 @@ function signOut(message){
 }
 function progress(message,value){$('generationMessage').textContent=message;$('generationProgress').style.width=`${value*100}%`;}
 function runWorker(seed,id){return new Promise((resolve,reject)=>{
-  try{worker=new Worker(new URL('./worker.js?v=0.13.0',import.meta.url),{type:'module'});}catch{loadLevel(seed).then(resolve,reject);return;}
+  try{worker=new Worker(new URL('./worker.js?v=0.14.0',import.meta.url),{type:'module'});}catch{loadLevel(seed).then(resolve,reject);return;}
   worker.onmessage=e=>{if(id!==requestId)return;const data=e.data;if(data.type==='progress')progress(data.message,data.progress);if(data.type==='complete'){worker.terminate();worker=null;resolve(data.world);}if(data.type==='error'){worker.terminate();worker=null;reject(new Error(data.message));}};
   worker.onerror=()=>{worker?.terminate();worker=null;reject(new Error('The landscape worker could not start. Reload the page and check that all project files were uploaded.'));};
   worker.postMessage({id,seed});
@@ -147,7 +154,7 @@ function locations(kind){
   if(kind==='bases')return world.startPositions;
   if(kind==='safe')return world.objects.filter(o=>o.kind==='safe-platform');
   if(kind==='player')return [world.objects.find(o=>o.kind==='cottage')];
-  return [...world.effects.map((e,i)=>({...e,label:e.kind==='platform'?'Sanctuary glow '+(world.effects.slice(0,i).filter(a=>a.kind==='platform').length+1):e.kind==='window'?'Cottage window':'Window shadows'})),...world.startPositions];
+  return world.objects.filter(o=>o.kind==='safe-platform');
 }
 function updateLocations(){
   const select=$('inspectPoint');select.replaceChildren(new Option('Go to location…',''));
@@ -169,10 +176,10 @@ for(const button of previewButtons)button.onclick=()=>move(()=>{
       renderer.playerStarted=performance.now()/1000;
       camera.zoom(Math.min(camera.maxScale,Math.max(camera.minScale,Math.min(camera.width/1200,camera.height/900)))/camera.scale);
     }
-    if(kind==='lights')renderer.lightStarted=performance.now()/1000-2;
+    if(kind==='lights')renderer.lightStarted=performance.now()/1000;
     focusLocation(locations(kind)[0]);
   }
-  if(kind==='lights' && active)setStatus('Lighting preview · bases glow for the final second of a repeating 3-second preview round.');
+  if(kind==='lights' && active)setStatus('Final 10 seconds · both safe zones open and flicker.');
 });
 $('inspectPoint').onchange=()=>move(()=>{
   if(!$('inspectPoint').value)return;
@@ -227,7 +234,7 @@ if('serviceWorker' in navigator&&['https:','http:'].includes(location.protocol))
   let pendingWorker=null,applyingUpdate=false;
   navigator.serviceWorker.addEventListener('controllerchange',()=>{if(applyingUpdate)location.reload();});
   $('applyUpdate').onclick=()=>{if(!pendingWorker)return;applyingUpdate=true;$('applyUpdate').disabled=true;$('applyUpdate').textContent='Updating…';pendingWorker.postMessage({type:'ACTIVATE_UPDATE'});};
-  navigator.serviceWorker.register(new URL('../sw.js?v=0.13.0',import.meta.url),{scope:new URL('../',import.meta.url).pathname,updateViaCache:'none'}).then(registration=>{
+  navigator.serviceWorker.register(new URL('../sw.js?v=0.14.0',import.meta.url),{scope:new URL('../',import.meta.url).pathname,updateViaCache:'none'}).then(registration=>{
     const offer=()=>{if(registration.waiting){pendingWorker=registration.waiting;$('updateNotice').hidden=false;}};
     offer();registration.addEventListener('updatefound',()=>{const installing=registration.installing;installing?.addEventListener('statechange',()=>{if(installing.state==='installed'&&navigator.serviceWorker.controller)offer();});});
     registration.update().catch(()=>{});

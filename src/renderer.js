@@ -1,16 +1,16 @@
-import {previewWalker,roundEndLights} from './scene-actors.js?v=0.13.0';
-import {BIOMES, WORLD_WIDTH, WORLD_HEIGHT, profileFor} from './generator.js?v=0.13.0';
+import {previewWalker,roundEndLights} from './scene-actors.js?v=0.14.0';
+import {BIOMES, WORLD_WIDTH, WORLD_HEIGHT, profileFor} from './generator.js?v=0.14.0';
 const CHUNK=512, PAD=32, MAX_CACHE_PIXELS=16*1024*1024;
 export class LandscapeRenderer {
   constructor(canvas,camera){this.canvas=canvas;this.camera=camera;this.cache=new Map();this.night=false;this.world=null;this.atlases=new Map();this.catalog=new Map();this.sceneImages=new Map();this.bridgeStates={};this.walkabilityVisible=false;}
   async loadAssets(){
     const base=new URL('../assets/palette/',import.meta.url);
-    const response=await fetch(new URL('catalog.json?v=0.13.0',base));
+    const response=await fetch(new URL('catalog.json?v=0.14.0',base));
     if(!response.ok)throw new Error('The scenery catalogue could not load. Upload assets/palette and reload.');
     const catalog=await response.json();
     if(catalog.version!=='berry-palette-v1'||catalog.assets.length!==100)throw new Error('The scenery catalogue is not the expected 100-element palette.');
     const loaded=await Promise.all(catalog.atlases.map(async name=>{
-      const img=new Image();img.src=new URL(name+'?v=0.13.0',base).href;
+      const img=new Image();img.src=new URL(name+'?v=0.14.0',base).href;
       await new Promise((resolve,reject)=>{img.onload=resolve;img.onerror=()=>reject(new Error('A scenery sheet could not load. Check assets/palette and retry.'));});
       return [name,img];
     }));
@@ -31,7 +31,7 @@ export class LandscapeRenderer {
       await new Promise((resolve,reject)=>{
         img.onload=resolve;
         img.onerror=()=>reject(new Error('Could not load the scene asset: '+file));
-        img.src=new URL('../assets/landscapes/'+file+'?v=0.13.0',import.meta.url).href;
+        img.src=new URL('../assets/landscapes/'+file+'?v=0.14.0',import.meta.url).href;
       });
       if(file===world.walkability?.image&&(img.naturalWidth!==world.walkability.width||img.naturalHeight!==world.walkability.height))
         throw new Error('The ground mask does not match the scene dimensions.');
@@ -97,6 +97,7 @@ export class LandscapeRenderer {
       if(this.night){ctx.fillStyle='rgba(10,25,53,.42)';ctx.fillRect(left,top,right-left,bottom-top);}
       if(this.walkabilityVisible){
         for(const a of w.objects){
+          if(a.kind==='safe-platform' && w.roundEndLight)continue;
           const area=a.walkableArea;
           if(area?.shape!=='circle'||a.x+area.radius<left||a.x-area.radius>right||a.y+area.radius<top||a.y-area.radius>bottom)continue;
           ctx.beginPath();ctx.arc(a.x,a.y,area.radius,0,Math.PI*2);ctx.fillStyle='#63cbb699';ctx.fill();
@@ -168,6 +169,17 @@ export class LandscapeRenderer {
     ctx.restore();
 
   }
+  glassRing(ctx,area,height){
+    const r=area.walkableArea.radius,segments=12;
+    ctx.save();ctx.translate(area.x,area.y);
+    ctx.fillStyle='rgba(185,227,233,.18)';ctx.strokeStyle='rgba(223,247,243,.67)';ctx.lineWidth=1.8;
+    for(let i=0;i<segments;i++){
+      const a=i*Math.PI*2/segments,b=(i+1)*Math.PI*2/segments;
+      const x=r*Math.cos(a),y=r*Math.sin(a)*.72,u=r*Math.cos(b),v=r*Math.sin(b)*.72;
+      ctx.beginPath();ctx.moveTo(x,y);ctx.lineTo(u,v);ctx.lineTo(u,v-height);ctx.lineTo(x,y-height);ctx.closePath();ctx.fill();ctx.stroke();
+    }
+    ctx.restore();
+  }
   platform(ctx,p){this.sprite(ctx,'safe_platform_locked',p.x,p.y,132);}
   draw(){
     if(!this.world)return;
@@ -190,11 +202,24 @@ export class LandscapeRenderer {
       this.actorSurface??=document.createElement('canvas');
       previewWalker(ctx,this.world,this.sceneImages,now-this.playerStarted,this.actorSurface);
     }
-    if(this.night || this.preview.lights || this.remainingSeconds>0){
+    const duration=this.world.roundEndLight?.lastSeconds??0;
+    const remaining=this.preview.lights ? Math.max(0,duration-(now-this.lightStarted)) : this.remainingSeconds??0;
+    const endLights=roundEndLights(this.world,remaining);
+    if(duration){
+      for(const area of this.world.objects.filter(o=>o.kind==='safe-platform')){
+        const open=endLights.some(light=>light.id===area.id);
+        if(open && this.walkabilityVisible){
+          ctx.beginPath();ctx.arc(area.x,area.y,area.walkableArea.radius,0,Math.PI*2);
+          ctx.fillStyle='#63cbb699';ctx.fill();
+        }
+        const height=open ? 32*Math.max(0,1-(duration-remaining)/.45) : 32;
+        if(height>0)this.glassRing(ctx,area,height);
+      }
+    }
+    if(this.night || endLights.length){
       const pulse=.88+.12*Math.sin(performance.now()/760);
-      const remaining=this.preview.lights ? 3-((now-this.lightStarted)%3) : this.remainingSeconds??0;
-      const lights=this.night||this.preview.lights ? this.world.effects??[] : [];
-      for(const light of [...lights,...roundEndLights(this.world,remaining)]){
+      const lights=this.night ? this.world.effects??[] : [];
+      for(const light of [...lights,...endLights]){
         ctx.save();ctx.translate(light.x,light.y);ctx.scale(light.rx,light.ry);
         if(light.kind==='spill'){
           // Project the four window panes onto the grass, leaving the mullion in shadow.
