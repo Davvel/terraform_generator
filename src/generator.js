@@ -1,15 +1,16 @@
-import {validateBlueprint} from './blueprint.js?v=0.4.1';
+import {populatePalette,ECOLOGY} from './scenery.js?v=0.5.0';
+import {validateBlueprint} from './blueprint.js?v=0.5.0';
 /** Deterministic semantic landscape planning. No DOM, network or runtime randomness. */
 export const WORLD_WIDTH=10000, WORLD_HEIGHT=3000, CELL=25;
 export const GENERATOR_VERSION='tf-geography-3';
 export const BIOMES = [
-  { id: 'meadow', name: 'Wildflower meadows', ground: '#a8bd6b', patch: '#b9c97a', path: '#dacc9e', water: '#459d9c', trees: [0,2,7], density: 0.45 },
-  { id: 'oldwood', name: 'Old woodland', ground: '#809c60', patch: '#98ae6a', path: '#cbbf94', water: '#428f91', trees: [0,1,3,6], density: 1.2 },
-  { id: 'amber', name: 'Amberwood', ground: '#bdaf68', patch: '#d1bd76', path: '#dfcfa0', water: '#469c9c', trees: [4,5,2], density: 0.85 },
-  { id: 'granite', name: 'Granite hollows', ground: '#a5ad8a', patch: '#c2c3a2', path: '#ddd3b5', water: '#518e91', trees: [1,2,6], density: 0.55 },
-  { id: 'reed', name: 'Reedwater', ground: '#8aaa7c', patch: '#a5bc89', path: '#cec9a0', water: '#3a989b', trees: [3,2,0], density: 0.6 },
-  { id: 'orchard', name: 'Old orchard', ground: '#9eb374', patch: '#b4c485', path: '#dfcfa4', water: '#4e9994', trees: [0,2,4], density: 0.65 }
-];
+  { id: 'meadow', name: 'Wildflower meadows', ground: '#a8bd6b', patch: '#b9c97a', path: '#dacc9e', water: '#459d9c' },
+  { id: 'oldwood', name: 'Old woodland', ground: '#809c60', patch: '#98ae6a', path: '#cbbf94', water: '#428f91' },
+  { id: 'amber', name: 'Amberwood', ground: '#bdaf68', patch: '#d1bd76', path: '#dfcfa0', water: '#469c9c' },
+  { id: 'granite', name: 'Granite hollows', ground: '#a5ad8a', patch: '#c2c3a2', path: '#ddd3b5', water: '#518e91' },
+  { id: 'reed', name: 'Reedwater', ground: '#8aaa7c', patch: '#a5bc89', path: '#cec9a0', water: '#3a989b' },
+  { id: 'orchard', name: 'Old orchard', ground: '#9eb374', patch: '#b4c485', path: '#dfcfa4', water: '#4e9994' }
+].map((biome,i)=>({...biome,...ECOLOGY[i]}));
 export function hash(text) {
   let h = 2166136261;
   for (let i = 0; i < text.length; i++) h = Math.imul(h ^ text.charCodeAt(i), 16777619);
@@ -28,12 +29,12 @@ export function normalizeSeed(value) {
 }
 
 export const PROFILES=[
- {id:'riverlands',name:'The winding riverlands',base:'#91ad72',patch:'#b6c987',water:'#468f9b',deep:'#356d80',shore:'#d1c792',trees:[0,1,2,3],density:.83,biomes:[0,1,4],landmark:'ruins'},
- {id:'lakes',name:'The sapphire lakes',base:'#819f75',patch:'#a3ba86',water:'#469fa8',deep:'#296e83',shore:'#e3d4a6',trees:[1,2,3,6],density:.8,biomes:[1,4,0],landmark:'camp'},
- {id:'marsh',name:'The reedwater wetlands',base:'#819b79',patch:'#b4ba80',water:'#609f9a',deep:'#427f7f',shore:'#b7b582',trees:[3,14,14,2],density:.5,biomes:[4,4,0],landmark:'boardwalk'},
- {id:'highlands',name:'The granite highlands',base:'#a5ac80',patch:'#c8c2a0',water:'#7baaa7',deep:'#467f89',shore:'#d6ceb3',trees:[1,6,13,13],density:.39,biomes:[3,3,1],landmark:'stones'},
- {id:'orchards',name:'The old orchard country',base:'#b1bd76',patch:'#ccd18c',water:'#63a8a4',deep:'#3b8491',shore:'#dfd6aa',trees:[0,2,7],density:.3,biomes:[5,0,5],landmark:'farm'},
- {id:'amber',name:'The amberwood valleys',base:'#a6a568',patch:'#c5b777',water:'#639e9b',deep:'#387a85',shore:'#d8c795',trees:[4,5,4,0],density:1,biomes:[2,2,1],landmark:'ruins'}
+ {id:'riverlands',name:'The winding riverlands',base:'#91ad72',patch:'#b6c987',water:'#468f9b',deep:'#356d80',shore:'#d1c792',biomes:[0,1,4],landmark:'ruins'},
+ {id:'lakes',name:'The sapphire lakes',base:'#819f75',patch:'#a3ba86',water:'#469fa8',deep:'#296e83',shore:'#e3d4a6',biomes:[1,4,0],landmark:'camp'},
+ {id:'marsh',name:'The reedwater wetlands',base:'#819b79',patch:'#b4ba80',water:'#609f9a',deep:'#427f7f',shore:'#b7b582',biomes:[4,4,0],landmark:'boardwalk'},
+ {id:'highlands',name:'The granite highlands',base:'#a5ac80',patch:'#c8c2a0',water:'#7baaa7',deep:'#467f89',shore:'#d6ceb3',biomes:[3,3,1],landmark:'stones'},
+ {id:'orchards',name:'The old orchard country',base:'#b1bd76',patch:'#ccd18c',water:'#63a8a4',deep:'#3b8491',shore:'#dfd6aa',biomes:[5,0,5],landmark:'farm'},
+ {id:'amber',name:'The amberwood valleys',base:'#a6a568',patch:'#c5b777',water:'#639e9b',deep:'#387a85',shore:'#d8c795',biomes:[2,2,1],landmark:'ruins'}
 ];
 const q=n=>Math.round(n*10)/10;
 const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
@@ -49,7 +50,7 @@ function contains(points,x,y){let inside=false;for(let i=0,j=points.length-1;i<p
 function bounds(points,pad=0){return {left:Math.min(...points.map(p=>p[0]))-pad,right:Math.max(...points.map(p=>p[0]))+pad,top:Math.min(...points.map(p=>p[1]))-pad,bottom:Math.max(...points.map(p=>p[1]))+pad};}
 export function wetAt(world,x,y){if(x<0||x>=WORLD_WIDTH||y<0||y>=WORLD_HEIGHT)return false;return !!world.waterMask[Math.floor(y/CELL)*(WORLD_WIDTH/CELL)+Math.floor(x/CELL)];}
 export function isLand(world,x,y){if(x<10||x>WORLD_WIDTH-10||y<10||y>WORLD_HEIGHT-10)return false;return !wetAt(world,x,y)||world.bridges.some(b=>nearLine(x,y,b.points,b.width/2));}
-export function isWalkable(world,x,y,{openPlatforms=false,radius=9,collisionObjects=world.objects}={}){if(!isLand(world,x,y))return false;for(const [dx,dy] of [[radius,0],[-radius,0],[0,radius],[0,-radius]])if(!isLand(world,x+dx,y+dy))return false;if(!openPlatforms&&world.platforms.some(p=>Math.hypot(p.x-x,p.y-y)<p.r+radius))return false;return !collisionObjects.some(p=>p.block&&Math.abs(p.x-x)<45&&Math.abs(p.y-y)<45&&Math.hypot(p.x-x,p.y-y)<p.block+radius);}
+export function isWalkable(world,x,y,{openPlatforms=false,radius=9,collisionObjects=world.objects}={}){if(!isLand(world,x,y))return false;for(const [dx,dy] of [[radius,0],[-radius,0],[0,radius],[0,-radius]])if(!isLand(world,x+dx,y+dy))return false;if(!openPlatforms&&world.platforms.some(p=>Math.hypot(p.x-x,p.y-y)<p.r+radius))return false;return !collisionObjects.some(p=>p.block&&Math.abs(p.x-x)<p.block+radius&&Math.abs(p.y-y)<p.block+radius&&Math.hypot(p.x-x,p.y-y)<p.block+radius);}
 function organic(x,y,rx,ry,r,phase=0){const pts=[];for(let i=0;i<80;i++){const a=i/80*Math.PI*2,k=1+.11*Math.sin(a*3+phase)+.065*Math.cos(a*5+phase*2)+.03*Math.sin(a*7);pts.push([q(x+Math.cos(a)*rx*k),q(y+Math.sin(a)*ry*k)]);}return pts;}
 function ribbon(points,width,phase){const upper=[],lower=[];for(let i=0;i<points.length;i++){const a=points[Math.max(0,i-1)],b=points[Math.min(points.length-1,i+1)],dx=b[0]-a[0],dy=b[1]-a[1],l=Math.hypot(dx,dy)||1,w=width*(.85+.2*Math.sin(i*.27+phase));upper.push([q(points[i][0]-dy/l*w/2),q(points[i][1]+dx/l*w/2)]);lower.push([q(points[i][0]+dy/l*w/2),q(points[i][1]-dx/l*w/2)]);}return [...upper,...lower.reverse()];}
 function addWater(world,points){let area=0;for(let i=0;i<points.length;i++){const a=points[i],b=points[(i+1)%points.length];area+=a[0]*b[1]-b[0]*a[1];}if(area<0)points.reverse();world.water.push({points,...bounds(points)});}
@@ -91,20 +92,8 @@ function groundPlans(w,r){const profile=profileFor(w);for(let i=0;i<22;i++){cons
  const hillCount=profile.id==='highlands'?26:profile.id==='amber'?16:8;for(let i=0;i<hillCount;i++){const x=q(200+r()*9600),y=q(200+r()*2600),rx=150+r()*400,ry=90+r()*230;w.hills.push({x,y,rx,ry,angle:r()*3,phase:r()*6.28,rocky:profile.id==='highlands',points:organic(x,y,rx,ry,r,r()*6)});}
  if(profile.id==='orchards')for(let i=0;i<18;i++){const x=q(350+r()*9300),y=q(300+r()*2400);if(!wetAt(w,x,y))w.fields.push({x,y,rx:150+r()*240,ry:100+r()*150,angle:r()*.9-.45,crop:i%4});}
 }
-function populate(w,r){const profile=profileFor(w),clusters=Array.from({length:70},()=>({x:r()*10000,y:r()*3000,rx:180+r()*480,ry:100+r()*380}));let serial=0;
- for(let i=0;i<Math.floor(7400*profile.density);i++){const c=clusters[i%clusters.length],x=q(clamp(c.x+(r()+r()-1)*c.rx*2,35,9965)),y=q(clamp(c.y+(r()+r()-1)*c.ry*2,35,2965));if(!isLand(w,x,y)||protectedAt(w,x,y,35)||nearRoad(w,x,y,85))continue;if(w.fields.some(f=>((x-f.x)/f.rx)**2+((y-f.y)/f.ry)**2<1.2))continue;if(w.objects.some(o=>Math.abs(o.x-x)<32&&Math.abs(o.y-y)<32))continue;let sprite=profile.trees[Math.floor(r()*profile.trees.length)];if(profile.id==='marsh'&&r()<.5)sprite=14;const size=sprite===13?70+r()*75:sprite===14?60+r()*60:85+r()*90;w.objects.push({id:`tree${serial++}`,x,y,sprite,size:q(size),angle:q((r()-.5)*.7),block:sprite===13?19:11});}
- // Shore reeds and stones follow actual shorelines, rather than independent random dots.
- for(let i=0;i<1400;i++){const x=q(50+r()*9900),y=q(50+r()*2900);if(wetAt(w,x,y)||!isLand(w,x,y)||protectedAt(w,x,y,35)||nearRoad(w,x,y,70))continue;if(![[70,0],[-70,0],[0,70],[0,-70]].some(([dx,dy])=>wetAt(w,x+dx,y+dy)))continue;w.objects.push({id:`shore${serial++}`,x,y,sprite:profile.id==='highlands'?13:14,size:q(45+r()*40),angle:r()*.4,block:0});}
- for(const field of w.fields){for(let y=-field.ry+35;y<field.ry;y+=78)for(let x=-field.rx+35;x<field.rx;x+=85){if((x/field.rx)**2+(y/field.ry)**2>.85)continue;const px=q(field.x+x*Math.cos(field.angle)-y*Math.sin(field.angle)),py=q(field.y+x*Math.sin(field.angle)+y*Math.cos(field.angle));if(!isLand(w,px,py)||nearRoad(w,px,py,70)||protectedAt(w,px,py,40))continue;w.objects.push({id:`orchard${serial++}`,x:px,y:py,sprite:2,size:q(57+r()*24),angle:0,block:8,capacity:250});}}
- for(const node of w.nodes){if(node.type==='safe')continue;for(let j=0;j<6;j++){const a=r()*Math.PI*2,d=65+r()*65,x=q(node.x+Math.cos(a)*d),y=q(node.y+Math.sin(a)*d);if(!isLand(w,x,y)||wetAt(w,x,y)||protectedAt(w,x,y,15))continue;w.objects.push({id:`berries${serial++}`,x,y,sprite:r()<.6?8:9,size:q(48+r()*22),angle:0,block:0,capacity:Math.floor(150+r()*400)});}
- for(let j=0;j<2;j++){const x=q(node.x+(j?64:-64)),y=q(node.y+55);if(isLand(w,x,y)&&!wetAt(w,x,y))w.piles.push({id:`p${w.piles.length}`,x,y,type:j?'sticks':'stones',sprite:j?11:10,stock:j?6:24,refillSeconds:60});}}
- for(let i=0;i<12;i++){const node=w.nodes[Math.floor(r()*20)],x=q(node.x+170+r()*110),y=q(node.y+(r()<.5?-1:1)*180);if(x>9700||y<150||y>2850||wetAt(w,x,y)||nearRoad(w,x,y,110)||protectedAt(w,x,y,90))continue;w.landmarks.push({x,y,type:profile.landmark==='farm'?4:profile.landmark==='camp'?5:profile.landmark==='stones'?6:0,angle:r()*.8-.4});}
- for(let i=0;i<3800;i++){const x=q(r()*10000),y=q(r()*3000);if(!wetAt(w,x,y)&&!nearRoad(w,x,y,36))w.flowers.push({x,y,kind:Math.floor(r()*4),scale:q(.7+r()*1.2)});}
- w.objects=w.objects.filter(o=>!w.landmarks.some(l=>Math.hypot(l.x-o.x,l.y-o.y)<160));
- for(let i=0;i<600;i++){const x=q(r()*10000),y=q(r()*3000);if(wetAt(w,x,y))w.lilies.push({x,y,r:q(3+r()*7),phase:r()*6.28});}
- w.objects=w.objects.filter(o=>!o.block||!w.piles.some(p=>Math.hypot(o.x-p.x,o.y-p.y)<55));
-}
-export function validateWorld(world) {
+function populate(w,r){populatePalette(w,rngFor(w.detailSeed||w.seed,'palette-compositions-1'),{isLand,wetAt,protectedAt,nearRoad,nearLine,zoneAt,profileFor,organic,reachable:validateWorld(w,{includeReachability:true}).reachable});}
+export function validateWorld(world,{includeReachability=false}={}) {
   const cols=WORLD_WIDTH/CELL, rows=WORLD_HEIGHT/CELL;
   // Broad-phase collision buckets avoid scanning every tree for each navigation cell.
   const buckets=new Map();
@@ -136,8 +125,9 @@ export function validateWorld(world) {
     const x=p.x+dx,y=p.y+dy,i=nearest(x,y);
     if(!isWalkable(world,x,y)||i<0||!seen[i]) failures.push(`Safe platform ${p.id} approach is obstructed.`);
   }
+  for(const p of world.objects.filter(o=>o.capacity)){const i=nearest(p.x,p.y);if(!isWalkable(world,p.x,p.y)||i<0||!seen[i])failures.push(`Berry site ${p.id} is unreachable.`);}
   for (const p of world.piles) { const i=nearest(p.x,p.y); if(i<0||!seen[i]) failures.push(`Supply ${p.id} is unreachable.`); }
-  return {valid:failures.length===0, failures, reachableCells:tail, checkedStarts:world.starts.length, checkedSafePlatforms:world.platforms.length};
+  return {valid:failures.length===0, failures, reachableCells:tail, checkedStarts:world.starts.length, checkedSafePlatforms:world.platforms.length,...(includeReachability?{reachable:seen}:{})};
 }
 
 export function generateWorld(value){const d=describeLevel(value),r=rngFor(d.seed,'world-plan');const w={...d,terrain:{phase:r()*6.28},name:PROFILES[d.profile].name,islands:[],lilies:[],water:[],waterMask:null,nodes:[],paths:[],bridges:[],regions:[],platforms:[],starts:[],reservations:[],objects:[],piles:[],patches:[],flowers:[],landmarks:[],hills:[],fields:[]};planWater(w,r);makeNodes(w,r);planRoads(w,r);groundPlans(w,r);populate(w,r);let report=validateWorld(w);if(!report.valid){w.objects=w.objects.map(o=>({...o,block:0}));for(const b of w.bridges)b.width=112;report=validateWorld(w);w.repaired=true;}if(!report.valid)throw new Error('Landscape connectivity failed: '+report.failures[0]);w.validation=report;w.checksum=hash(JSON.stringify(w)).toString(16).padStart(8,'0');return w;}
@@ -147,7 +137,7 @@ export function generateScriptedWorld(input){
  const b=validateBlueprint(input),profile=PROFILES.findIndex(p=>p.id===b.profile);
  const d={...describeLevel(b.id),profile,safeCount:b.safePlatforms.length};
  const r=rngFor(b.detailSeed,'scripted-details:v1');
- const w={...d,terrain:{phase:r()*6.28},name:b.name,islands:[],lilies:[],water:[],waterMask:null,nodes:[],paths:[],bridges:[],regions:[],platforms:[],starts:[],reservations:[],objects:[],piles:[],patches:[],flowers:[],landmarks:[],hills:[],fields:[],blueprintVersion:b.revision,paletteVersion:b.paletteVersion,detailSeed:b.detailSeed};
+ const w={...d,terrain:{phase:r()*6.28},name:b.name,islands:[],lilies:[],water:[],waterMask:null,nodes:[],paths:[],bridges:[],regions:[],platforms:[],starts:[],reservations:[],objects:[],piles:[],patches:[],flowers:[],landmarks:[],hills:[],fields:[],blueprintVersion:b.revision,authoredPaletteVersion:b.paletteVersion,detailSeed:b.detailSeed};
  for(const lake of b.water){const points=organic(...lake.center,...lake.radius,r,rngFor(b.detailSeed,'lake:'+lake.id)()*Math.PI*2);addWater(w,points);w.water.at(-1).id=lake.id;}
  for(const island of b.islands){const parent=w.water.find(l=>l.id===island.in),points=organic(...island.center,...island.radius,r,rngFor(b.detailSeed,'island:'+island.id)()*Math.PI*2);if(!points.every(([x,y])=>contains(parent.points,x,y)))throw new Error(`Island ${island.id} must fit inside water ${island.in}.`);w.islands.push({points,...bounds(points)});}
  rasterizeWater(w);makeNodes(w,r,b.safePlatforms);planRoads(w,r);groundPlans(w,r);populate(w,r);

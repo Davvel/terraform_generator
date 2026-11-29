@@ -1,11 +1,11 @@
-import {describeLevel,BIOMES,GENERATOR_VERSION,zoneAt} from './generator.js?v=0.4.1';
-import {Camera} from './camera.js?v=0.4.1';
-import {LandscapeRenderer} from './renderer.js?v=0.4.1';
-import {readGoogleCredential,makeNonce,loadGoogleLibrary} from './auth.js?v=0.4.1';
-import {loadLevel} from './level-loader.js?v=0.4.1';
-import {DoubleTap} from './tap-zoom.js?v=0.4.1';
+import {describeLevel,BIOMES,GENERATOR_VERSION,zoneAt} from './generator.js?v=0.5.0';
+import {Camera} from './camera.js?v=0.5.0';
+import {LandscapeRenderer} from './renderer.js?v=0.5.0';
+import {readGoogleCredential,makeNonce,loadGoogleLibrary} from './auth.js?v=0.5.0';
+import {loadLevel} from './level-loader.js?v=0.5.0';
+import {DoubleTap} from './tap-zoom.js?v=0.5.0';
 const $=id=>document.getElementById(id);
-const APP_VERSION='0.4.1';
+const APP_VERSION='0.5.0';
 $('buildLabel').textContent=`Viewer v${APP_VERSION} · no gameplay`;
 const camera=new Camera(), renderer=new LandscapeRenderer($('landscape'),camera);
 let session=null,expiryTimer,nonce='',worker=null,requestId=0,busy=false,paused=false,world=null,frame=0,assetsPromise=null,night=false;
@@ -27,7 +27,7 @@ function metrics(){
   $('panUp').disabled=$('panDown').disabled=!canInteract()||camera.bounds.bottom-camera.bounds.top>=camera.worldHeight-.01;
   $('zoomValue').textContent=`${Math.round(camera.scale/camera.minScale*100)}%`;
   $('pan').value=String(Math.round(camera.progress*1000));
-  const c=$('landscape');c.dataset.left=String(b.left);c.dataset.right=String(b.right);c.dataset.scale=String(camera.scale);c.dataset.worldWidth='10000';c.dataset.top=String(b.top);c.dataset.bottom=String(b.bottom);c.dataset.worldHeight='3000';c.dataset.checksum=world.checksum;c.dataset.source=world.sourceType;
+  const c=$('landscape');c.dataset.left=String(b.left);c.dataset.right=String(b.right);c.dataset.scale=String(camera.scale);c.dataset.worldWidth='10000';c.dataset.top=String(b.top);c.dataset.bottom=String(b.bottom);c.dataset.worldHeight='3000';c.dataset.checksum=world.checksum;c.dataset.source=world.sourceType;c.dataset.palette=world.paletteVersion;c.dataset.assetVariants=String(new Set(world.objects.map(o=>o.assetId)).size);c.dataset.places=String(world.places.length);
 }
 function draw(){frame=0;if(paused||!session||!world)return;renderer.draw();metrics();}
 function schedule(){if(!frame&&!paused)frame=requestAnimationFrame(draw);}
@@ -79,7 +79,7 @@ function signOut(message){
 }
 function progress(message,value){$('generationMessage').textContent=message;$('generationProgress').style.width=`${value*100}%`;}
 function runWorker(seed,id){return new Promise((resolve,reject)=>{
-  try{worker=new Worker(new URL('./worker.js?v=0.4.1',import.meta.url),{type:'module'});}catch{loadLevel(seed).then(resolve,reject);return;}
+  try{worker=new Worker(new URL('./worker.js?v=0.5.0',import.meta.url),{type:'module'});}catch{loadLevel(seed).then(resolve,reject);return;}
   worker.onmessage=e=>{if(id!==requestId)return;const data=e.data;if(data.type==='progress')progress(data.message,data.progress);if(data.type==='complete'){worker.terminate();worker=null;resolve(data.world);}if(data.type==='error'){worker.terminate();worker=null;reject(new Error(data.message));}};
   worker.onerror=()=>{worker?.terminate();worker=null;reject(new Error('The landscape worker could not start. Reload the page and check that all project files were uploaded.'));};
   worker.postMessage({id,seed});
@@ -92,7 +92,7 @@ async function generate(event){
   try {
     await assetLoad();if(id!==requestId)return;
     const next=await runWorker(descriptor.seed,id);if(id!==requestId||!session)return;
-    world=next;$('seed').value=world.seed;renderer.setWorld(world);const focus=world.nodes.reduce((a,b)=>Math.hypot(a.x-5000,a.y-1500)<Math.hypot(b.x-5000,b.y-1500)?a:b);camera.x=focus.x;camera.y=focus.y;camera.fit();camera.zoom(2.3);
+    world=next;$('seed').value=world.seed;renderer.setWorld(world);const focus=(world.places?.length?world.places:world.nodes).reduce((a,b)=>Math.hypot(a.x-5000,a.y-1500)<Math.hypot(b.x-5000,b.y-1500)?a:b);camera.x=focus.x;camera.y=focus.y;camera.fit();camera.zoom(2.3);
     $('empty').hidden=true;$('worldBadge').hidden=false;$('helpTip').hidden=false;
     progress('Preparing the first view…',.95);
     await new Promise(resolve=>requestAnimationFrame(resolve));
@@ -145,7 +145,7 @@ if('serviceWorker' in navigator&&['https:','http:'].includes(location.protocol))
   let pendingWorker=null,applyingUpdate=false;
   navigator.serviceWorker.addEventListener('controllerchange',()=>{if(applyingUpdate)location.reload();});
   $('applyUpdate').onclick=()=>{if(!pendingWorker)return;applyingUpdate=true;$('applyUpdate').disabled=true;$('applyUpdate').textContent='Updating…';pendingWorker.postMessage({type:'ACTIVATE_UPDATE'});};
-  navigator.serviceWorker.register(new URL('../sw.js?v=0.4.1',import.meta.url),{scope:new URL('../',import.meta.url).pathname,updateViaCache:'none'}).then(registration=>{
+  navigator.serviceWorker.register(new URL('../sw.js?v=0.5.0',import.meta.url),{scope:new URL('../',import.meta.url).pathname,updateViaCache:'none'}).then(registration=>{
     const offer=()=>{if(registration.waiting){pendingWorker=registration.waiting;$('updateNotice').hidden=false;}};
     offer();registration.addEventListener('updatefound',()=>{const installing=registration.installing;installing?.addEventListener('statechange',()=>{if(installing.state==='installed'&&navigator.serviceWorker.controller)offer();});});
     registration.update().catch(()=>{});

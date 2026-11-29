@@ -1,5 +1,7 @@
-# Scenery parts
+# Connected artwork — berry-palette-v1
 
-The built-in image-generation tool generated `assets/woodland-atlas.png` for this project. The atlas is used unchanged in 16 equal cells. Seeded placement, scale and bounded rotation combine those parts with vector terrain; no image-generation call runs in visitors' browsers.
+All 100 individually generated sprites are bundled into seven WebP sheets in `assets/palette/`. `catalog.json` maps stable IDs to sheet filenames and measured, alpha-trimmed source rectangles. Sheets are mechanically packed and resized from the delivered artwork. Original art was created using the built-in image generation tool; the separate high-resolution source pack contains originals and generation prompts.
 
-Reusable brief: a square transparent 4 × 4 grid of individually isolated, straight-down ink/gouache woodland sprites. Row 1: green oak, dark old canopy, lime birch, willow. Row 2: amber canopy, burgundy canopy, conifer, shrub. Row 3: ripe berry bush, unripe berry bush, grey stone pile, branch bundle. Row 4: mossy fallen log, granite cluster, reeds, ferns. No labels, grid lines, backgrounds or sprites crossing cell boundaries. Keep generous transparent padding and consistent overhead game-art styling.
+Recipes select suitable subsets. Trees, fruitless berry hosts and fruit overlays, cabins, sheds, ruins, campsites, floor details, shoreline plants, piles, bridges and safe platforms are connected. Drone, trap and alternate state art remains available for future gameplay; a landscape need not display every catalogue entry. Different state pictures are not pixel-registered animation frames.
+
+The renderer preserves ordinary objects' aspect ratios. Bridge decks repeat central image strips along their actual crossing geometry, with end details on banks. Berry anchors and circular building colliders are approximate POC values. Review before implementing the game.

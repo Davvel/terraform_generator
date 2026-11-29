@@ -12,7 +12,7 @@ export function validateBlueprint(value){
  const id=seed(value.id,'id'),detailSeed=seed(value.detailSeed,'detailSeed');
  if(typeof value.name!=='string'||!value.name.trim()||value.name.length>80)fail('name must contain 1–80 characters.');
  if(value.generatorVersion!=='tf-geography-3')fail('unsupported generatorVersion.');
- if(value.paletteVersion!=='woodland-v1')fail('unsupported paletteVersion.');
+ if(!['woodland-v1','berry-palette-v1'].includes(value.paletteVersion))fail('unsupported paletteVersion.');
  if(!PROFILES.includes(value.profile))fail('unknown profile.');
  if(!Array.isArray(value.size)||value.size[0]!==10000||value.size[1]!==3000||value.size.length!==2)fail('size must be [10000,3000].');
  if(!Array.isArray(value.water)||value.water.length>32)fail('water must be an array with at most 32 lakes.');
