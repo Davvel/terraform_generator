@@ -1,10 +1,11 @@
-const VERSION='terraform-generator-0.2.0';
+const VERSION='terraform-generator-0.3.0-r2';
 const scopeURL=new URL('./',self.location.href);
 const PREFIX=`terraform-generator:${scopeURL.pathname}:`;
 const CACHE=`${PREFIX}${VERSION}-shell`;
-const FILES=['./','./index.html','./styles.css','./config.js','./manifest.webmanifest','./src/app.js','./src/auth.js','./src/camera.js','./src/generator.js','./src/renderer.js','./src/worker.js','./assets/woodland-atlas.png','./assets/icon.svg','./assets/icon-192.png','./assets/icon-512.png','./assets/icon-maskable.png'];
+const FILES=['./','./index.html','./styles.css?v=0.3.0-r2','./config.js','./manifest.webmanifest','./src/app.js?v=0.3.0-r2','./src/auth.js?v=0.3.0-r2','./src/camera.js?v=0.3.0-r2','./src/generator.js?v=0.3.0-r2','./src/renderer.js?v=0.3.0-r2','./src/worker.js?v=0.3.0-r2','./assets/woodland-atlas.png','./assets/icon.svg','./assets/icon-192.png','./assets/icon-512.png','./assets/icon-maskable.png'];
 self.addEventListener('install',event=>event.waitUntil(caches.open(CACHE).then(cache=>cache.addAll(FILES.map(path=>new URL(path,scopeURL).href)))));
-// No skipWaiting: a new release does not replace an open viewer halfway through use.
+// Activate a waiting release only when the user chooses Update now.
+self.addEventListener('message',event=>{if(event.data?.type==='ACTIVATE_UPDATE')event.waitUntil(self.skipWaiting());});
 self.addEventListener('activate',event=>event.waitUntil((async()=>{
   const prefix=PREFIX;
   for(const key of await caches.keys())if(key.startsWith(prefix)&&key!==CACHE)await caches.delete(key);

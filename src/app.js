@@ -1,8 +1,10 @@
-import {describeLevel,generateWorld,BIOMES,GENERATOR_VERSION} from './generator.js';
-import {Camera} from './camera.js';
-import {LandscapeRenderer} from './renderer.js';
-import {readGoogleCredential,makeNonce,loadGoogleLibrary} from './auth.js';
+import {describeLevel,generateWorld,BIOMES,GENERATOR_VERSION,zoneAt} from './generator.js?v=0.3.0-r2';
+import {Camera} from './camera.js?v=0.3.0-r2';
+import {LandscapeRenderer} from './renderer.js?v=0.3.0-r2';
+import {readGoogleCredential,makeNonce,loadGoogleLibrary} from './auth.js?v=0.3.0-r2';
 const $=id=>document.getElementById(id);
+const APP_VERSION='0.3.0';
+$('buildLabel').textContent=`Viewer v${APP_VERSION} · no gameplay`;
 const camera=new Camera(), renderer=new LandscapeRenderer($('landscape'),camera);
 let session=null,expiryTimer,nonce='',worker=null,requestId=0,busy=false,paused=false,world=null,frame=0,assetsPromise=null,night=false;
 const pointers=new Map();let pinch=null;
@@ -10,13 +12,14 @@ const clientId=String(window.TERRAFORM_CONFIG?.googleClientId||'').trim();
 function setStatus(text){$('status').textContent=text;}
 function showError(message){$('seedError').textContent=message;$('seedError').hidden=false;}
 function clearError(){$('seedError').hidden=true;}
-function controls(){const disabled=!world||busy||paused;for(const id of ['zoomIn','zoomOut','fitHeight','pan','panLeft','panRight','panUp','panDown','theme'])$(id).disabled=disabled;$('generate').disabled=busy;$('seed').disabled=busy;if(world&&camera.bounds.bottom-camera.bounds.top>=camera.worldHeight-.01)$('panUp').disabled=$('panDown').disabled=true;}
+function controls(){const disabled=!world||busy||paused;for(const id of ['zoomIn','zoomOut','detailView','fitHeight','pan','panLeft','panRight','panUp','panDown','theme'])$(id).disabled=disabled;$('generate').disabled=busy;$('seed').disabled=busy;$('examples').disabled=busy;if(world&&camera.bounds.bottom-camera.bounds.top>=camera.worldHeight-.01)$('panUp').disabled=$('panDown').disabled=true;}
 function metrics(){
   if(!world)return;
-  const b=camera.bounds,index=Math.max(0,Math.min(9,Math.floor(camera.x/1000)));
-  $('regionIndex').textContent=`REGION ${String(index+1).padStart(2,'0')} / 10`;
-  $('regionName').textContent=BIOMES[world.regions[index].biome].name;
+  const b=camera.bounds,zone=zoneAt(world,camera.x,camera.y);
+  $('regionIndex').textContent=BIOMES[zone.biome].name.toUpperCase();
+  $('regionName').textContent=world.name;
   $('safeCount').textContent=`${world.safeCount} safe ${world.safeCount===1?'platform':'platforms'}`;
+  $('buildLabel').textContent=`v${APP_VERSION} · Y ${Math.round(b.top).toLocaleString('en-GB')}–${Math.round(b.bottom).toLocaleString('en-GB')} / 3,000`;
   $('position').textContent=`${Math.round(b.left).toLocaleString('en-GB')}–${Math.round(b.right).toLocaleString('en-GB')} / 10,000`;
   $('panUp').disabled=$('panDown').disabled=!canInteract()||camera.bounds.bottom-camera.bounds.top>=camera.worldHeight-.01;
   $('zoomValue').textContent=`${Math.round(camera.scale/camera.minScale*100)}%`;
@@ -66,14 +69,14 @@ function signOut(message){
   if(frame){cancelAnimationFrame(frame);frame=0;}
   pointers.clear();pinch=null;night=false;renderer.setNight(false);document.body.classList.remove('night');
   $('viewer').hidden=true;$('login').hidden=false;$('generation').hidden=true;$('empty').hidden=false;$('worldBadge').hidden=true;$('helpTip').hidden=true;
-  $('theme').textContent='Night view';$('theme').setAttribute('aria-pressed','false');clearError();
+  $('buildLabel').textContent=`Viewer v${APP_VERSION} · no gameplay`;$('theme').textContent='Night view';$('theme').setAttribute('aria-pressed','false');clearError();
   window.google?.accounts?.id.disableAutoSelect();
   initializeGoogle().then(()=>{if(message){$('signInState').hidden=false;$('signInState').textContent=message;}});
   orientation();
 }
 function progress(message,value){$('generationMessage').textContent=message;$('generationProgress').style.width=`${value*100}%`;}
 function runWorker(seed,id){return new Promise((resolve,reject)=>{
-  try{worker=new Worker(new URL('./worker.js',import.meta.url),{type:'module'});}catch{return resolve(generateWorld(seed));}
+  try{worker=new Worker(new URL('./worker.js?v=0.3.0-r2',import.meta.url),{type:'module'});}catch{return resolve(generateWorld(seed));}
   worker.onmessage=e=>{if(id!==requestId)return;const data=e.data;if(data.type==='progress')progress(data.message,data.progress);if(data.type==='complete'){worker.terminate();worker=null;resolve(data.world);}if(data.type==='error'){worker.terminate();worker=null;reject(new Error(data.message));}};
   worker.onerror=()=>{worker?.terminate();worker=null;reject(new Error('The landscape worker could not start. Reload the page and check that all project files were uploaded.'));};
   worker.postMessage({id,seed});
@@ -85,7 +88,7 @@ async function generate(event){
   try {
     await assetLoad();if(id!==requestId)return;
     const next=await runWorker(descriptor.seed,id);if(id!==requestId||!session)return;
-    world=next;$('seed').value=world.seed;renderer.setWorld(world);camera.x=5000;camera.y=1500;camera.fit();camera.zoom(3);
+    world=next;$('seed').value=world.seed;renderer.setWorld(world);const focus=world.nodes.reduce((a,b)=>Math.hypot(a.x-5000,a.y-1500)<Math.hypot(b.x-5000,b.y-1500)?a:b);camera.x=focus.x;camera.y=focus.y;camera.fit();camera.zoom(2.3);
     $('empty').hidden=true;$('worldBadge').hidden=false;$('helpTip').hidden=false;
     progress('Preparing the first view…',.95);
     await new Promise(resolve=>requestAnimationFrame(resolve));
@@ -98,7 +101,9 @@ async function generate(event){
 }
 function move(fn){if(!canInteract())return;fn();schedule();}
 $('seedForm').addEventListener('submit',generate);
+$('examples').addEventListener('change',()=>{if($('examples').value!==''){$('seed').value=$('examples').value;generate();}});
 $('signOut').addEventListener('click',()=>signOut());$('retryGoogle').addEventListener('click',initializeGoogle);
+$('detailView').onclick=()=>move(()=>{camera.zoom(3*camera.minScale/camera.scale);});
 $('zoomIn').onclick=()=>move(()=>camera.zoom(1.25));$('zoomOut').onclick=()=>move(()=>camera.zoom(.8));$('fitHeight').onclick=()=>move(()=>camera.fit());
 $('panLeft').onclick=()=>move(()=>camera.pan(camera.width*.6));$('panRight').onclick=()=>move(()=>camera.pan(-camera.width*.6));
 $('panUp').onclick=()=>move(()=>camera.pan(0,camera.height*.6));$('panDown').onclick=()=>move(()=>camera.pan(0,-camera.height*.6));
@@ -124,4 +129,14 @@ document.addEventListener('visibilitychange',()=>{if(document.hidden){if(frame)c
 window.addEventListener('focus',()=>{if(session)ensureSession();});
 new ResizeObserver(()=>{if(session&&!paused)resize();}).observe($('stage'));
 initializeGoogle();orientation();controls();
-if('serviceWorker' in navigator&&['https:','http:'].includes(location.protocol))navigator.serviceWorker.register(new URL('../sw.js',import.meta.url),{scope:new URL('../',import.meta.url).pathname}).catch(()=>{/* Browser mode remains available if installation is unavailable. */});
+// Versioned module/style URLs also work while an older service worker still controls this tab.
+if('serviceWorker' in navigator&&['https:','http:'].includes(location.protocol)){
+  let pendingWorker=null,applyingUpdate=false;
+  navigator.serviceWorker.addEventListener('controllerchange',()=>{if(applyingUpdate)location.reload();});
+  $('applyUpdate').onclick=()=>{if(!pendingWorker)return;applyingUpdate=true;$('applyUpdate').disabled=true;$('applyUpdate').textContent='Updating…';pendingWorker.postMessage({type:'ACTIVATE_UPDATE'});};
+  navigator.serviceWorker.register(new URL('../sw.js?v=0.3.0-r2',import.meta.url),{scope:new URL('../',import.meta.url).pathname,updateViaCache:'none'}).then(registration=>{
+    const offer=()=>{if(registration.waiting){pendingWorker=registration.waiting;$('updateNotice').hidden=false;}};
+    offer();registration.addEventListener('updatefound',()=>{const installing=registration.installing;installing?.addEventListener('statechange',()=>{if(installing.state==='installed'&&navigator.serviceWorker.controller)offer();});});
+    registration.update().catch(()=>{});
+  }).catch(()=>{/* Browser mode remains available if installation is unavailable. */});
+}

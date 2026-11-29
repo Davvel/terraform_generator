@@ -1,19 +1,53 @@
-# terraform_generator
+# terraform_generator 0.3.0
 
-A static, installable landscape-viewer POC for **GitHub Pages**. This is an experiment to learn from, not the Harvest the Berries game.
+A browser-generated **10,000 × 3,000** landscape laboratory for GitHub Pages. This POC explores terrain generation; it does not implement the Harvest the Berries game yet.
 
-## What is included
+## Update your existing repository
 
-- Google Identity Services sign-in before accessing the viewer.
-- No database, analytics, login history or saved account profiles. The current name and expiry stay in JavaScript memory only; refreshing/signing out ends that app session.
-- Seeded **10,000 × 3,000 world-pixel** landscapes, generated in a browser worker.
-- One reusable 16-part transparent raster atlas, vector terrain/paths/water/platforms, and an memory-bounded 2D chunk rendering cache (64 MiB pixel budget). No separate scene image per seed.
-- All twenty potential starting circles, closed safe-platform markers, rivers, bridges, berry vegetation, decorative landmarks and ammunition piles. These are scenery/data only: no characters, NPCs, gameplay timers or networking.
-- Validation of connected starting locations, safe-platform approaches and supplies with the initial bridges intact. This POC uses a connected two-bank strip, not the full semantic generator described in The Landscape Engine.
-- Dragging in all directions, pinch/wheel/button zoom, keyboard controls and a horizontal-position slider plus vertical pan buttons.
-- Fit height shows the entire 3,000-pixel height. Zoom-out cannot reveal the full world width. Very wide windows constrain the map surface to 8:3 to preserve both requirements.
-- Portrait phones/tablets display a blocking “Turn your phone to landscape” overlay. The scene is never rotated; interaction and painting resume after turning back. It does not force OS orientation or require fullscreen.
-- Day/Night visual toggle; it does not change the seed's layout.
+The update ZIP omits `config.js` deliberately. Copy the contents of its `terraform_generator` folder into your repository, replacing matching files while leaving your own `config.js` in place. Commit and push; do not rerun the repository-creation installer.
+
+After GitHub Pages publishes, refresh. Choose **Update now** if prompted; this reloads the app and requires sign-in again. The footer should show **v0.3.0**. Release-tagged module and stylesheet URLs prevent an older offline cache from silently supplying an earlier camera/generator.
+
+## Different geography from the seed
+
+The old generator repeated a central river, two parallel roads and regular bridge spacing. This release plans geography and path networks anew.
+
+| Example seed | Landscape family | Character |
+| --- | --- | --- |
+| 8 | Winding riverlands | Broad bends, bank-side woodland, irregular crossings |
+| 1 | Sapphire lakes | Merging basins, sandy shores, small islands and camps |
+| 3 | Reedwater wetlands | Overlapping channels, reeds and wooden crossings |
+| 0 | Granite highlands | Rocky clearings, conifers, relief contours and a creek |
+| 15 | Old orchard country | Cultivated plots, planted rows, farmsteads and ponds |
+| 4 | Amberwood valleys | Autumn forest, water bends, low ridges and old ruins |
+
+Compare them using **Try a landscape…** beside Generate. The selector supplies example seed numbers; it is not an independent setting that changes a seed's world. Other seeds choose a family and vary its coastline, paths, clearings, vegetation and landmarks. Seed magnitude does not determine family or safe count.
+
+Same-seed reproducibility applies within generator version `tf-geography-3`. Layouts intentionally change from older versions. The safe-count random domain remains stable: seed 8827 still has two platforms.
+
+## Rule-based planning
+
+1. Normalize a 64-bit numeric seed; select its landscape family.
+2. Build irregular water polygons, optional dry islands and a 25-pixel water mask.
+3. Place twenty starting circles and the seed's safe platforms on dry ground with reserved approaches.
+4. Connect starting clearings with a minimum spanning graph plus alternate links. Safe platforms get single dead-end graph connectors.
+5. Route paths through a 50-pixel grid using land-preferring A*. Simplify/soften them and create explicit wooden crossings over wet spans.
+6. Blend ecological zones in two dimensions. Place forests, shore reeds, rocky slopes, planted fields and small landmarks according to the family, keeping routes and approaches clear.
+7. Flood-fill the 25-pixel navigation grid to verify starts, safe approaches and supplies. A deterministic fallback can remove trunk collisions and widen existing crossings; a failed validation reports an error.
+
+This is procedural planning with explicit rules and graph search. No language model or image service runs during level generation. Relief is decorative: there is no height-based movement/cliff gameplay. Multiplayer, characters, match simulation and persistent statistics remain future work.
+
+## Rendering and controls
+
+One reusable 16-part raster atlas supplies trees, bushes, reeds and rocks. Water, contours, fields, paths, bridges and small structures are Canvas vectors. No full-scene image is downloaded for a new seed. Cached square chunks overlap at their edges; merging water polygons share a combined fill. Adaptive detail keeps the chunk cache within an approximately 64 MiB pixel budget, excluding the visible canvas and atlas.
+
+- Drag/swipe in any direction. Arrow keys or WASD pan when the canvas is focused.
+- Pinch, wheel or + / − zoom around both axes.
+- **Fit height** shows all 3,000 vertical pixels; zoom in or choose **Detail view** to pan vertically again. Some width always stays offscreen.
+- The horizontal slider and four pan buttons provide another way to move.
+- Day/Night changes the rendering, not the world layout. Bridge lights add a warm glow.
+- The footer shows the running version and visible Y range.
+- Mobile portrait pauses interaction/painting; landscape resumes the view. Very wide screens constrain the map surface to preserve full-height overview without showing the entire width.
 
 ## First do this: configure Google sign-in
 
@@ -57,77 +91,15 @@ All app asset URLs, the manifest and service-worker registration are relative, s
 
 PWA installation depends on the browser. Use its install/Add to Home Screen command where available. The ordinary browser URL remains supported. We intentionally do not rotate the document or force an orientation API.
 
-## Explore
 
-- **Drag/swipe in any direction** to pan horizontally, vertically or diagonally. New landscapes start zoomed in to a useful detail view, so vertical panning is immediately available.
-- **Pinch**, use the mouse wheel, or press **+ / −** to zoom. Zoom follows the pointer or pinch centre on both axes; use Fit height to inspect the full vertical extent. At Fit height the entire map height is visible, so vertical movement is clamped until you zoom in again.
-- **Fit height** returns to the most zoomed-out view; some width always remains off-screen.
-- Use the horizontal slider or left/right pan buttons to reach either end. Up/down buttons move vertically while zoomed in.
-- With the canvas focused: **Arrow keys**, **W / A / S / D**, **+ / −**, **0** (fit), **Home / End**.
-- Seed `8827` has **two safe platforms** in generator version `tf-field-2`. Changing Day/Night or zoom never changes the layout. The number of platforms is not derived from seed magnitude.
+## Development and verification
 
-The circles stay closed in this POC; there is no final-ten-second gameplay. The safe count is shown after generation. A later level-selection screen can display metadata before generation using `describeLevel(seed)`.
+No npm dependencies are required. With recent Node.js, use `npm test` and `npm run dev`. Do not open the HTML directly from disk; ES module workers need HTTP(S).
 
-## Local development and checks
+The suite covers seed reproducibility, both camera axes, connectivity, closed safe interiors, six-family diversity, water/road differences, single-branch safe connectors, water winding and release asset paths. A separate run generated seeds 0–99 across all six families with zero validation failures and no repair fallback. This sample does not prove all seeds or gameplay balance.
 
-Requires a recent Node.js with ES modules and `node:test`. No installed npm packages are needed.
+Chrome QA compared all six families, merged shorelines, overview, night view, vertical panning and PWA update activation. A development-only 844 × 390 mobile fixture checked the picker, pan and portrait pause/resume. Test fixtures and simulated identity responses are excluded from the update ZIP. Actual Google sign-in and physical-device gestures still need checks on your own deployed site.
 
-```sh
-npm test
-npm run dev
-```
+The app retains only the current name and expiry in memory. It has no login database, saved profiles or usage analytics. See the authentication boundary above for the limits of a static identity gate.
 
-Open `http://localhost:5173`. The renderer uses an ES module worker, so opening index.html directly from disk will not work reliably. Use a real authorized Google client ID to test actual sign-in.
-
-Tests cover seed reproducibility, a navigation corpus, actor clearance at platform approaches, inventory-pile metadata, camera bounds/anchors, authentication claim handling and relative PWA paths. They do not prove balance, every possible seed, or real Google account authorization.
-
-## Updating a deployed PWA
-
-After changing cached app files, bump `VERSION` at the top of `sw.js`. The new worker waits until old app tabs are closed, avoiding a forced reload mid-view. Close all installed/browser windows for this PWA and reopen. The configuration file and page navigation use network-first fetching; static asset versions use app caching. Caches are scoped by project path so another project on the same GitHub Pages hostname is not deleted.
-
-## Structure
-
-- `src/generator.js` — deterministic numeric blueprint and validation, without DOM dependencies.
-- `src/worker.js` — generation worker messages.
-- `src/renderer.js` — raster atlas and vector chunk renderer.
-- `src/camera.js` — bounded horizontal camera and zoom.
-- `src/auth.js` — Google callback parsing, nonce and library loading.
-- `src/app.js` — sign-in flow, controls, pause overlay and status.
-- `config.js` — public client ID only.
-- `assets/` — local reusable artwork and icons.
-- `tests/` — meaningful Node checks.
-
-World coordinates are independent of CSS/device pixels. Browser graphics are separated from generation so the latter can later be run by a match authority. This does not implement multiplayer or the full game simulation yet.
-
-## Art and sources
-
-`woodland-atlas.png` is one AI-generated transparent 4 × 4 sprite atlas created for this POC. It is reused by drawing source frames; it is not a screenshot of a whole pre-made level. Other terrain details and icon shapes are code-native. The artwork is an experimental starting library, not an assertion of unique or exclusive rights. See `ASSET_NOTES.md` for the reusable generation brief.
-
-Official implementation references:
-
-- https://developers.google.com/identity/gsi/web/guides/get-google-api-clientid
-- https://developers.google.com/identity/gsi/web/guides/display-button
-- https://developers.google.com/identity/gsi/web/guides/verify-google-id-token
-- https://developer.mozilla.org/en-US/docs/Web/API/ServiceWorkerContainer/register
-
-## Current verification limits
-
-Real Google sign-in must be checked on your authorized deployed origin with your own client ID. No client ID or Google account access was supplied with this POC. A separate development-only simulated callback may be used for UI testing; it is excluded from the distributable and never enables anonymous access in the shipped app.
-
-## Changes in 0.2.0
-
-- World height increased to 3,000 pixels, with seeded scenery throughout the larger area.
-- Four-direction and diagonal dragging; up/down buttons; two-axis pinch-centre and wheel zoom; arrow keys and WASD.
-- Detail view on generation; Fit height centres the full vertical extent. Width remains partially offscreen.
-- Renderer uses square chunks with opaque overlap gutters, common world-space geometry and conservative object bounds. This replaces the narrow full-height strips that exposed seams.
-- Detail resolution adapts to zoom; an LRU pixel budget bounds the canvas cache at approximately 64 MiB (excluding the visible canvas and artwork).
-- Generator version is now `tf-field-2`. Layouts change with this version; the safe-count domain remains stable, including two platforms for seed 8827.
-- Service-worker cache bumped to 0.2.0.
-
-## Updating your existing repository
-
-Extract this ZIP and copy the **contents** of its `terraform_generator` folder into your existing repository folder. **Keep your own `config.js`** if it already contains your Google Client ID. There is no need to rerun the initial repository-creation script. Commit and push the updated files using GitHub Desktop. Once GitHub Pages finishes, close all open tabs/installed windows for this PWA and reopen so the waiting service worker can activate.
-
-## Verification for this release
-
-All 16 Node tests pass, including both camera axes and seeded upper/lower scenery. Chrome QA checked horizontal/vertical buttons, fractional zoom in day/night, full-height overview, and an 844 × 390 mobile fixture with portrait pause/resume. No visible section grid was seen in those checks. The overlap diagnostic showed only isolated rasterization differences, rather than full edge lines. Browser QA uses a separate development-only fixture excluded from the ZIP. Real Google sign-in and physical mobile pinch behavior still require checks on your own deployed site.
+Main modules: `generator.js` (pure numeric world/validation), `worker.js` (background generation), `renderer.js` (atlas/vector chunks), `camera.js` (bounded pan/zoom), `app.js` (controls/identity/orientation/updates), and `auth.js` (Google callback handling). `sw.js` caches the app shell; `config.js` is your existing public Google Client ID. See `ASSET_NOTES.md` for the reusable artwork brief.

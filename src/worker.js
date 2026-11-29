@@ -1,4 +1,4 @@
-import {generateWorld} from './generator.js';
+import {generateWorld} from './generator.js?v=0.3.0-r2';
 self.onmessage = async event => {
   const {id,seed} = event.data;
   try {
