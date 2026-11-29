@@ -1,10 +1,14 @@
-# New in 0.4.0: hybrid seed lookup
+# v0.4.1 — closer inspection
+
+Double-tap (touch/pen) or double-click (mouse) zooms in 1.6× toward the selected point. Maximum inspection zoom is twice the v0.4.0 limit. Dragging, pinching, cancelled gestures and long holds do not count as taps. Fit height and manual zoom/pan controls remain available. Native finger behaviour still needs a check on your phone. The new 100-element palette remains a separate pack pending integration.
+
+# New in 0.4.1: hybrid seed lookup
 
 A seed registered in `levels/index.json` uses its authored JSON blueprint. Otherwise it uses the system generator. Seed **8827** demonstrates a scripted scene; seeds 0, 1, 3, 4, 8 and 15 remain generated examples. The viewer badge and status show **Scripted JSON** or **System generated**.
 
 Keep the `levels/` folder when copying this update. Your existing `config.js` remains excluded from the update package. The new 100-element art palette is separate and is not wired into this renderer yet. See `levels/README.md` for the initial format and how to add levels.
 
-# terraform_generator 0.4.0
+# terraform_generator 0.4.1
 
 A browser-generated **10,000 × 3,000** landscape laboratory for GitHub Pages. This POC explores terrain generation; it does not implement the Harvest the Berries game yet.
 
@@ -12,7 +16,7 @@ A browser-generated **10,000 × 3,000** landscape laboratory for GitHub Pages. T
 
 The update ZIP omits `config.js` deliberately. Copy the contents of its `terraform_generator` folder into your repository, replacing matching files while leaving your own `config.js` in place. Commit and push; do not rerun the repository-creation installer.
 
-After GitHub Pages publishes, refresh. Choose **Update now** if prompted; this reloads the app and requires sign-in again. The footer should show **v0.4.0**. Release-tagged module and stylesheet URLs prevent an older offline cache from silently supplying an earlier camera/generator.
+After GitHub Pages publishes, refresh. Choose **Update now** if prompted; this reloads the app and requires sign-in again. The footer should show **v0.4.1**. Release-tagged module and stylesheet URLs prevent an older offline cache from silently supplying an earlier camera/generator.
 
 ## Different geography from the seed
 

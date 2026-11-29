@@ -1,4 +1,4 @@
-import {validateBlueprint} from './blueprint.js?v=0.4.0';
+import {validateBlueprint} from './blueprint.js?v=0.4.1';
 /** Deterministic semantic landscape planning. No DOM, network or runtime randomness. */
 export const WORLD_WIDTH=10000, WORLD_HEIGHT=3000, CELL=25;
 export const GENERATOR_VERSION='tf-geography-3';

@@ -9,3 +9,6 @@ test('zoom is bounded and resize preserves relative inspection scale',()=>{const
 
 test('vertical and diagonal pan reach every edge without leaving the world',()=>{const c=cam();c.zoom(3);c.pan(1e9,1e9);assert.ok(Math.abs(c.bounds.left)<1e-8);assert.ok(Math.abs(c.bounds.top)<1e-8);c.pan(-2e9,-2e9);assert.ok(Math.abs(c.bounds.right-10000)<1e-8);assert.ok(Math.abs(c.bounds.bottom-3000)<1e-8);c.fit();assert.ok(Math.abs(c.y-1500)<1e-8);});
 test('zoom preserves both axes of an off-centre anchor',()=>{const c=cam();c.zoom(3);const before=c.worldPoint(200,80);c.zoom(1.4,200,80);const after=c.worldPoint(200,80);assert.ok(Math.abs(before.x-after.x)<1e-8);assert.ok(Math.abs(before.y-after.y)<1e-8);});
+test('inspection zoom reaches twice the previous limit and still clamps both axes',()=>{
+  for(const [w,h] of [[844,270],[1366,650]]){const c=cam(w,h),oldLimit=Math.max(c.minScale*6,1.5);c.zoom(1e6);assert.equal(c.scale,oldLimit*2);c.pan(-1e9,-1e9);assert.ok(Math.abs(c.bounds.right-10000)<1e-8);assert.ok(Math.abs(c.bounds.bottom-3000)<1e-8);c.fit();assert.equal(c.scale,c.minScale);}
+});

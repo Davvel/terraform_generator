@@ -1,14 +1,15 @@
-import {describeLevel,BIOMES,GENERATOR_VERSION,zoneAt} from './generator.js?v=0.4.0';
-import {Camera} from './camera.js?v=0.4.0';
-import {LandscapeRenderer} from './renderer.js?v=0.4.0';
-import {readGoogleCredential,makeNonce,loadGoogleLibrary} from './auth.js?v=0.4.0';
-import {loadLevel} from './level-loader.js?v=0.4.0';
+import {describeLevel,BIOMES,GENERATOR_VERSION,zoneAt} from './generator.js?v=0.4.1';
+import {Camera} from './camera.js?v=0.4.1';
+import {LandscapeRenderer} from './renderer.js?v=0.4.1';
+import {readGoogleCredential,makeNonce,loadGoogleLibrary} from './auth.js?v=0.4.1';
+import {loadLevel} from './level-loader.js?v=0.4.1';
+import {DoubleTap} from './tap-zoom.js?v=0.4.1';
 const $=id=>document.getElementById(id);
-const APP_VERSION='0.4.0';
+const APP_VERSION='0.4.1';
 $('buildLabel').textContent=`Viewer v${APP_VERSION} · no gameplay`;
 const camera=new Camera(), renderer=new LandscapeRenderer($('landscape'),camera);
 let session=null,expiryTimer,nonce='',worker=null,requestId=0,busy=false,paused=false,world=null,frame=0,assetsPromise=null,night=false;
-const pointers=new Map();let pinch=null;
+const pointers=new Map(),doubleTap=new DoubleTap();let pinch=null;
 const clientId=String(window.TERRAFORM_CONFIG?.googleClientId||'').trim();
 function setStatus(text){$('status').textContent=text;}
 function showError(message){$('seedError').textContent=message;$('seedError').hidden=false;}
@@ -35,7 +36,7 @@ function isMobile(){return /Android|iPhone|iPad|iPod|Mobile/i.test(navigator.use
 function orientation(){
   paused=isMobile()&&innerHeight>=innerWidth;
   $('orientationPause').hidden=!paused;$('viewer').inert=paused;$('login').inert=paused;
-  pointers.clear();pinch=null;$('landscape').classList.remove('dragging');
+  pointers.clear();pinch=null;doubleTap.reset();$('landscape').classList.remove('dragging');
   if(paused&&frame){cancelAnimationFrame(frame);frame=0;}
   controls();if(!paused)resize();
 }
@@ -69,7 +70,7 @@ async function credentialResponse(response){
 function signOut(message){
   clearTimeout(expiryTimer);session=null;busy=false;world=null;requestId++;worker?.terminate();worker=null;renderer.setWorld(null);renderer.dispose();
   if(frame){cancelAnimationFrame(frame);frame=0;}
-  pointers.clear();pinch=null;night=false;renderer.setNight(false);document.body.classList.remove('night');
+  pointers.clear();pinch=null;doubleTap.reset();night=false;renderer.setNight(false);document.body.classList.remove('night');
   $('viewer').hidden=true;$('login').hidden=false;$('generation').hidden=true;$('empty').hidden=false;$('worldBadge').hidden=true;$('helpTip').hidden=true;
   $('buildLabel').textContent=`Viewer v${APP_VERSION} · no gameplay`;$('theme').textContent='Night view';$('theme').setAttribute('aria-pressed','false');clearError();
   window.google?.accounts?.id.disableAutoSelect();
@@ -78,7 +79,7 @@ function signOut(message){
 }
 function progress(message,value){$('generationMessage').textContent=message;$('generationProgress').style.width=`${value*100}%`;}
 function runWorker(seed,id){return new Promise((resolve,reject)=>{
-  try{worker=new Worker(new URL('./worker.js?v=0.4.0',import.meta.url),{type:'module'});}catch{loadLevel(seed).then(resolve,reject);return;}
+  try{worker=new Worker(new URL('./worker.js?v=0.4.1',import.meta.url),{type:'module'});}catch{loadLevel(seed).then(resolve,reject);return;}
   worker.onmessage=e=>{if(id!==requestId)return;const data=e.data;if(data.type==='progress')progress(data.message,data.progress);if(data.type==='complete'){worker.terminate();worker=null;resolve(data.world);}if(data.type==='error'){worker.terminate();worker=null;reject(new Error(data.message));}};
   worker.onerror=()=>{worker?.terminate();worker=null;reject(new Error('The landscape worker could not start. Reload the page and check that all project files were uploaded.'));};
   worker.postMessage({id,seed});
@@ -86,6 +87,7 @@ function runWorker(seed,id){return new Promise((resolve,reject)=>{
 async function generate(event){
   event?.preventDefault();if(!ensureSession()||busy||paused)return;clearError();
   let descriptor;try{descriptor=describeLevel($('seed').value);}catch(error){showError(error.message);return;}
+  pointers.clear();pinch=null;doubleTap.reset();
   const id=++requestId,start=performance.now();busy=true;controls();$('generation').hidden=false;progress('Preparing the woodland palette…',.08);
   try {
     await assetLoad();if(id!==requestId)return;
@@ -115,9 +117,14 @@ const canvas=$('landscape');
 const localX=x=>x-canvas.getBoundingClientRect().left;
 const localY=y=>y-canvas.getBoundingClientRect().top;
 function pinchState(){const p=[...pointers.values()];return p.length>=2?{distance:Math.max(1,Math.hypot(p[0].x-p[1].x,p[0].y-p[1].y)),center:(p[0].x+p[1].x)/2,centerY:(p[0].y+p[1].y)/2}:null;}
-canvas.addEventListener('pointerdown',e=>{if(!canInteract())return;canvas.setPointerCapture(e.pointerId);pointers.set(e.pointerId,{x:e.clientX,y:e.clientY});pinch=pinchState();canvas.classList.add('dragging');});
-canvas.addEventListener('pointermove',e=>{if(!pointers.has(e.pointerId)||!canInteract())return;const previous=pointers.get(e.pointerId);pointers.set(e.pointerId,{x:e.clientX,y:e.clientY});if(pointers.size>=2){const next=pinchState();if(pinch){camera.pan(next.center-pinch.center,next.centerY-pinch.centerY);camera.zoom(next.distance/pinch.distance,localX(next.center),localY(next.centerY));}pinch=next;}else camera.pan(e.clientX-previous.x,e.clientY-previous.y);schedule();});
-function endPointer(e){pointers.delete(e.pointerId);pinch=pinchState();if(!pointers.size)canvas.classList.remove('dragging');}
+canvas.addEventListener('pointerdown',e=>{if(!canInteract()||e.button!==0)return;canvas.setPointerCapture(e.pointerId);doubleTap.down(e.pointerId,e.clientX,e.clientY,e.timeStamp,e.pointerType);pointers.set(e.pointerId,{x:e.clientX,y:e.clientY});pinch=pinchState();canvas.classList.add('dragging');});
+canvas.addEventListener('pointermove',e=>{if(!pointers.has(e.pointerId)||!canInteract())return;doubleTap.move(e.pointerId,e.clientX,e.clientY);const previous=pointers.get(e.pointerId);pointers.set(e.pointerId,{x:e.clientX,y:e.clientY});if(pointers.size>=2){const next=pinchState();if(pinch){camera.pan(next.center-pinch.center,next.centerY-pinch.centerY);camera.zoom(next.distance/pinch.distance,localX(next.center),localY(next.centerY));}pinch=next;}else camera.pan(e.clientX-previous.x,e.clientY-previous.y);schedule();});
+function endPointer(e){
+  if(e.type==='pointerup'&&pointers.has(e.pointerId)){
+    if(doubleTap.up(e.pointerId,e.clientX,e.clientY,e.timeStamp)&&canInteract()){camera.zoom(1.6,localX(e.clientX),localY(e.clientY));schedule();}
+  }else doubleTap.cancel(e.pointerId);
+  pointers.delete(e.pointerId);pinch=pinchState();if(!pointers.size)canvas.classList.remove('dragging');
+}
 for(const event of ['pointerup','pointercancel','lostpointercapture'])canvas.addEventListener(event,endPointer);
 canvas.addEventListener('wheel',e=>{if(!canInteract())return;e.preventDefault();camera.zoom(Math.exp(-Math.max(-200,Math.min(200,e.deltaY))*.002),localX(e.clientX),localY(e.clientY));schedule();},{passive:false});
 canvas.addEventListener('keydown',e=>{
@@ -126,8 +133,10 @@ canvas.addEventListener('keydown',e=>{
   if(action&&!e.ctrlKey&&!e.metaKey){e.preventDefault();action();schedule();}
 });
 window.addEventListener('resize',orientation);screen.orientation?.addEventListener('change',orientation);
-window.addEventListener('blur',()=>{pointers.clear();pinch=null;canvas.classList.remove('dragging');});
-document.addEventListener('visibilitychange',()=>{if(document.hidden){if(frame)cancelAnimationFrame(frame);frame=0;pointers.clear();pinch=null;}else if(ensureSession()){orientation();schedule();}});
+window.addEventListener('blur',()=>{pointers.clear();pinch=null;doubleTap.reset();canvas.classList.remove('dragging');});
+document.addEventListener('visibilitychange',()=>{if(document.hidden){if(frame)cancelAnimationFrame(frame);frame=0;pointers.clear();pinch=null;doubleTap.reset();}else if(ensureSession()){orientation();schedule();}});
+window.addEventListener('pagehide',()=>{pointers.clear();pinch=null;doubleTap.reset();canvas.classList.remove('dragging');});
+window.addEventListener('pageshow',()=>{doubleTap.reset();if(session)orientation();});
 window.addEventListener('focus',()=>{if(session)ensureSession();});
 new ResizeObserver(()=>{if(session&&!paused)resize();}).observe($('stage'));
 initializeGoogle();orientation();controls();
@@ -136,7 +145,7 @@ if('serviceWorker' in navigator&&['https:','http:'].includes(location.protocol))
   let pendingWorker=null,applyingUpdate=false;
   navigator.serviceWorker.addEventListener('controllerchange',()=>{if(applyingUpdate)location.reload();});
   $('applyUpdate').onclick=()=>{if(!pendingWorker)return;applyingUpdate=true;$('applyUpdate').disabled=true;$('applyUpdate').textContent='Updating…';pendingWorker.postMessage({type:'ACTIVATE_UPDATE'});};
-  navigator.serviceWorker.register(new URL('../sw.js?v=0.4.0',import.meta.url),{scope:new URL('../',import.meta.url).pathname,updateViaCache:'none'}).then(registration=>{
+  navigator.serviceWorker.register(new URL('../sw.js?v=0.4.1',import.meta.url),{scope:new URL('../',import.meta.url).pathname,updateViaCache:'none'}).then(registration=>{
     const offer=()=>{if(registration.waiting){pendingWorker=registration.waiting;$('updateNotice').hidden=false;}};
     offer();registration.addEventListener('updatefound',()=>{const installing=registration.installing;installing?.addEventListener('statechange',()=>{if(installing.state==='installed'&&navigator.serviceWorker.controller)offer();});});
     registration.update().catch(()=>{});
