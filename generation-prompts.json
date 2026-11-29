@@ -1,0 +1,702 @@
+[
+  {
+    "id": "berry_bush_round_empty",
+    "mode": "built-in image generation",
+    "transparent_background": true,
+    "styleReference": null,
+    "prompt": "Use case: stylized-concept. Asset type: one production sprite for a top-down 2D woodland strategy game called Harvest the Berries. Create ONLY ONE isolated round leafy berry bush with NO FRUIT AT ALL: abundant soft medium-green leaves in an irregular natural round canopy, a few small twig openings, botanically believable but charming painterly game-art finish. Camera is STRICT vertical overhead / orthographic 90 degrees, consistent with a flat board-game landscape. No horizon, no front elevation. Single object centred in a square canvas, occupies about 75% of width and height, ample transparent padding on every side. Fine hand-painted leaf texture readable at small size, restrained warm natural greens, gentle lighting from upper left, minimal soft local shadow. Genuinely transparent alpha background; no ground tile, no grass patch, no white halo, no grid, no text, no labels, no berries of any colour. This is the FRUITLESS HOST onto which separate green or ripe berry sprites will later be placed. Deliver a clean game cutout, preferably 512 by 512 pixels."
+  },
+  {
+    "id": "berry_bush_spreading_empty",
+    "mode": "built-in image generation",
+    "transparent_background": true,
+    "styleReference": "berry_bush_round_empty",
+    "prompt": "Use case: stylized-concept. Asset type: ONE reusable transparent sprite for a flat top-down 2D woodland strategy game. The supplied image is STYLE REFERENCE ONLY, not an edit target: match its naturalistic hand-painted leaf/detail quality, gentle upper-left lighting and clean isolated cutout presentation, but create the new requested subject, not another copy of that bush. Camera: strictly vertical overhead, orthographic 90 degrees, as a board-game map sees the object, no horizon or front-facing elevation. Composition: one centred object, ample clear transparent padding, object fits entirely inside square canvas, no clipping. Detailed but readable at small game scale. Natural woodland colours, no cartoon outlines, no photo background, no text, no labels, no watermark, no white rim. Genuinely transparent alpha background, no rectangular ground tile, no surrounding scenery. No berries unless the requested subject is explicitly berries. Subject: wide spreading light-green berry bush with branching lobes, absolutely no fruit. Deliver only this asset. "
+  },
+  {
+    "id": "berry_bush_dark_empty",
+    "mode": "built-in image generation",
+    "transparent_background": true,
+    "styleReference": "berry_bush_round_empty",
+    "prompt": "Use case: stylized-concept. Asset type: ONE reusable transparent sprite for a flat top-down 2D woodland strategy game. The supplied image is STYLE REFERENCE ONLY, not an edit target: match its naturalistic hand-painted leaf/detail quality, gentle upper-left lighting and clean isolated cutout presentation, but create the new requested subject, not another copy of that bush. Camera: strictly vertical overhead, orthographic 90 degrees, as a board-game map sees the object, no horizon or front-facing elevation. Composition: one centred object, ample clear transparent padding, object fits entirely inside square canvas, no clipping. Detailed but readable at small game scale. Natural woodland colours, no cartoon outlines, no photo background, no text, no labels, no watermark, no white rim. Genuinely transparent alpha background, no rectangular ground tile, no surrounding scenery. No berries unless the requested subject is explicitly berries. Subject: dense dark-green berry bush with small glossy leaves, absolutely no fruit. Deliver only this asset. "
+  },
+  {
+    "id": "berry_bramble_empty",
+    "mode": "built-in image generation",
+    "transparent_background": true,
+    "styleReference": "berry_bush_round_empty",
+    "prompt": "Use case: stylized-concept. Asset type: ONE reusable transparent sprite for a flat top-down 2D woodland strategy game. The supplied image is STYLE REFERENCE ONLY, not an edit target: match its naturalistic hand-painted leaf/detail quality, gentle upper-left lighting and clean isolated cutout presentation, but create the new requested subject, not another copy of that bush. Camera: strictly vertical overhead, orthographic 90 degrees, as a board-game map sees the object, no horizon or front-facing elevation. Composition: one centred object, ample clear transparent padding, object fits entirely inside square canvas, no clipping. Detailed but readable at small game scale. Natural woodland colours, no cartoon outlines, no photo background, no text, no labels, no watermark, no white rim. Genuinely transparent alpha background, no rectangular ground tile, no surrounding scenery. No berries unless the requested subject is explicitly berries. Subject: low tangled thorny bramble with serrated leaves, absolutely no fruit. Deliver only this asset. "
+  },
+  {
+    "id": "berry_gooseberry_empty",
+    "mode": "built-in image generation",
+    "transparent_background": true,
+    "styleReference": "berry_bush_round_empty",
+    "prompt": "Use case: stylized-concept. Asset type: ONE reusable transparent sprite for a flat top-down 2D woodland strategy game. The supplied image is STYLE REFERENCE ONLY, not an edit target: match its naturalistic hand-painted leaf/detail quality, gentle upper-left lighting and clean isolated cutout presentation, but create the new requested subject, not another copy of that bush. Camera: strictly vertical overhead, orthographic 90 degrees, as a board-game map sees the object, no horizon or front-facing elevation. Composition: one centred object, ample clear transparent padding, object fits entirely inside square canvas, no clipping. Detailed but readable at small game scale. Natural woodland colours, no cartoon outlines, no photo background, no text, no labels, no watermark, no white rim. Genuinely transparent alpha background, no rectangular ground tile, no surrounding scenery. No berries unless the requested subject is explicitly berries. Subject: gooseberry bush with lobed leaves and sparse woody twigs, absolutely no fruit. Deliver only this asset. "
+  },
+  {
+    "id": "berry_bush_sparse_empty",
+    "mode": "built-in image generation",
+    "transparent_background": true,
+    "styleReference": "berry_bush_round_empty",
+    "prompt": "Use case: stylized-concept. Asset type: ONE reusable transparent sprite for a flat top-down 2D woodland strategy game. The supplied image is STYLE REFERENCE ONLY, not an edit target: match its naturalistic hand-painted leaf/detail quality, gentle upper-left lighting and clean isolated cutout presentation, but create the new requested subject, not another copy of that bush. Camera: strictly vertical overhead, orthographic 90 degrees, as a board-game map sees the object, no horizon or front-facing elevation. Composition: one centred object, ample clear transparent padding, object fits entirely inside square canvas, no clipping. Detailed but readable at small game scale. Natural woodland colours, no cartoon outlines, no photo background, no text, no labels, no watermark, no white rim. Genuinely transparent alpha background, no rectangular ground tile, no surrounding scenery. No berries unless the requested subject is explicitly berries. Subject: sparse irregular berry bush with exposed brown twigs between leaf clusters, absolutely no fruit. Deliver only this asset. "
+  },
+  {
+    "id": "berry_tree_round_empty",
+    "mode": "built-in image generation",
+    "transparent_background": true,
+    "styleReference": "berry_bush_round_empty",
+    "prompt": "Use case: stylized-concept. Asset type: ONE reusable transparent sprite for a flat top-down 2D woodland strategy game. The supplied image is STYLE REFERENCE ONLY, not an edit target: match its naturalistic hand-painted leaf/detail quality, gentle upper-left lighting and clean isolated cutout presentation, but create the new requested subject, not another copy of that bush. Camera: strictly vertical overhead, orthographic 90 degrees, as a board-game map sees the object, no horizon or front-facing elevation. Composition: one centred object, ample clear transparent padding, object fits entirely inside square canvas, no clipping. Detailed but readable at small game scale. Natural woodland colours, no cartoon outlines, no photo background, no text, no labels, no watermark, no white rim. Genuinely transparent alpha background, no rectangular ground tile, no surrounding scenery. No berries unless the requested subject is explicitly berries. Subject: small round berry-bearing tree canopy with visible branch gaps, absolutely no fruit. Deliver only this asset. "
+  },
+  {
+    "id": "berry_tree_upright_empty",
+    "mode": "built-in image generation",
+    "transparent_background": true,
+    "styleReference": "berry_bush_round_empty",
+    "prompt": "Use case: stylized-concept. Asset type: ONE reusable transparent sprite for a flat top-down 2D woodland strategy game. The supplied image is STYLE REFERENCE ONLY, not an edit target: match its naturalistic hand-painted leaf/detail quality, gentle upper-left lighting and clean isolated cutout presentation, but create the new requested subject, not another copy of that bush. Camera: strictly vertical overhead, orthographic 90 degrees, as a board-game map sees the object, no horizon or front-facing elevation. Composition: one centred object, ample clear transparent padding, object fits entirely inside square canvas, no clipping. Detailed but readable at small game scale. Natural woodland colours, no cartoon outlines, no photo background, no text, no labels, no watermark, no white rim. Genuinely transparent alpha background, no rectangular ground tile, no surrounding scenery. No berries unless the requested subject is explicitly berries. Subject: small slender berry tree canopy with oval footprint and fine leaves, absolutely no fruit. Deliver only this asset. "
+  },
+  {
+    "id": "berry_tree_young_empty",
+    "mode": "built-in image generation",
+    "transparent_background": true,
+    "styleReference": "berry_bush_round_empty",
+    "prompt": "Use case: stylized-concept. Asset type: ONE reusable transparent sprite for a flat top-down 2D woodland strategy game. The supplied image is STYLE REFERENCE ONLY, not an edit target: match its naturalistic hand-painted leaf/detail quality, gentle upper-left lighting and clean isolated cutout presentation, but create the new requested subject, not another copy of that bush. Camera: strictly vertical overhead, orthographic 90 degrees, as a board-game map sees the object, no horizon or front-facing elevation. Composition: one centred object, ample clear transparent padding, object fits entirely inside square canvas, no clipping. Detailed but readable at small game scale. Natural woodland colours, no cartoon outlines, no photo background, no text, no labels, no watermark, no white rim. Genuinely transparent alpha background, no rectangular ground tile, no surrounding scenery. No berries unless the requested subject is explicitly berries. Subject: young compact berry tree with open leaves and delicate branches, absolutely no fruit. Deliver only this asset. "
+  },
+  {
+    "id": "berry_tree_spreading_empty",
+    "mode": "built-in image generation",
+    "transparent_background": true,
+    "styleReference": "berry_bush_round_empty",
+    "prompt": "Use case: stylized-concept. Asset type: ONE reusable transparent sprite for a flat top-down 2D woodland strategy game. The supplied image is STYLE REFERENCE ONLY, not an edit target: match its naturalistic hand-painted leaf/detail quality, gentle upper-left lighting and clean isolated cutout presentation, but create the new requested subject, not another copy of that bush. Camera: strictly vertical overhead, orthographic 90 degrees, as a board-game map sees the object, no horizon or front-facing elevation. Composition: one centred object, ample clear transparent padding, object fits entirely inside square canvas, no clipping. Detailed but readable at small game scale. Natural woodland colours, no cartoon outlines, no photo background, no text, no labels, no watermark, no white rim. Genuinely transparent alpha background, no rectangular ground tile, no surrounding scenery. No berries unless the requested subject is explicitly berries. Subject: broad mature berry tree crown with three leafy lobes, absolutely no fruit. Deliver only this asset. "
+  },
+  {
+    "id": "berry_tree_gnarled_empty",
+    "mode": "built-in image generation",
+    "transparent_background": true,
+    "styleReference": "berry_bush_round_empty",
+    "prompt": "Use case: stylized-concept. Asset type: ONE reusable transparent sprite for a flat top-down 2D woodland strategy game. The supplied image is STYLE REFERENCE ONLY, not an edit target: match its naturalistic hand-painted leaf/detail quality, gentle upper-left lighting and clean isolated cutout presentation, but create the new requested subject, not another copy of that bush. Camera: strictly vertical overhead, orthographic 90 degrees, as a board-game map sees the object, no horizon or front-facing elevation. Composition: one centred object, ample clear transparent padding, object fits entirely inside square canvas, no clipping. Detailed but readable at small game scale. Natural woodland colours, no cartoon outlines, no photo background, no text, no labels, no watermark, no white rim. Genuinely transparent alpha background, no rectangular ground tile, no surrounding scenery. No berries unless the requested subject is explicitly berries. Subject: old gnarled berry tree with twisting branch openings and mossy foliage, absolutely no fruit. Deliver only this asset. "
+  },
+  {
+    "id": "berry_tree_autumn_empty",
+    "mode": "built-in image generation",
+    "transparent_background": true,
+    "styleReference": "berry_bush_round_empty",
+    "prompt": "Use case: stylized-concept. Asset type: ONE reusable transparent sprite for a flat top-down 2D woodland strategy game. The supplied image is STYLE REFERENCE ONLY, not an edit target: match its naturalistic hand-painted leaf/detail quality, gentle upper-left lighting and clean isolated cutout presentation, but create the new requested subject, not another copy of that bush. Camera: strictly vertical overhead, orthographic 90 degrees, as a board-game map sees the object, no horizon or front-facing elevation. Composition: one centred object, ample clear transparent padding, object fits entirely inside square canvas, no clipping. Detailed but readable at small game scale. Natural woodland colours, no cartoon outlines, no photo background, no text, no labels, no watermark, no white rim. Genuinely transparent alpha background, no rectangular ground tile, no surrounding scenery. No berries unless the requested subject is explicitly berries. Subject: small berry tree with golden-green autumn leaves, absolutely no fruit. Deliver only this asset. "
+  },
+  {
+    "id": "berries_currant_green",
+    "mode": "built-in image generation",
+    "transparent_background": true,
+    "styleReference": "berry_bush_round_empty",
+    "prompt": "Use case: stylized-concept. Asset type: ONE reusable transparent sprite for a flat top-down 2D woodland strategy game. The supplied image is STYLE REFERENCE ONLY, not an edit target: match its naturalistic hand-painted leaf/detail quality, gentle upper-left lighting and clean isolated cutout presentation, but create the new requested subject, not another copy of that bush. Camera: strictly vertical overhead, orthographic 90 degrees, as a board-game map sees the object, no horizon or front-facing elevation. Composition: one centred object, ample clear transparent padding, object fits entirely inside square canvas, no clipping. Detailed but readable at small game scale. Natural woodland colours, no cartoon outlines, no photo background, no text, no labels, no watermark, no white rim. Genuinely transparent alpha background, no rectangular ground tile, no surrounding scenery. No berries unless the requested subject is explicitly berries. Subject: one small detached cluster of eight tiny round unripe green currant berries; fruit only, no leaves, no branch, no bush. Deliver only this asset. Overlay asset: ONLY the detached fruit cluster. No stems beyond tiny fruit caps, no leaves, no host foliage."
+  },
+  {
+    "id": "berries_currant_ripe",
+    "mode": "built-in image generation",
+    "transparent_background": true,
+    "styleReference": "berry_bush_round_empty",
+    "prompt": "Use case: stylized-concept. Asset type: ONE reusable transparent sprite for a flat top-down 2D woodland strategy game. The supplied image is STYLE REFERENCE ONLY, not an edit target: match its naturalistic hand-painted leaf/detail quality, gentle upper-left lighting and clean isolated cutout presentation, but create the new requested subject, not another copy of that bush. Camera: strictly vertical overhead, orthographic 90 degrees, as a board-game map sees the object, no horizon or front-facing elevation. Composition: one centred object, ample clear transparent padding, object fits entirely inside square canvas, no clipping. Detailed but readable at small game scale. Natural woodland colours, no cartoon outlines, no photo background, no text, no labels, no watermark, no white rim. Genuinely transparent alpha background, no rectangular ground tile, no surrounding scenery. No berries unless the requested subject is explicitly berries. Subject: one small detached cluster of eight tiny glossy ripe scarlet red currant berries; fruit only, no leaves, no branch, no bush. Deliver only this asset. Overlay asset: ONLY the detached fruit cluster. No stems beyond tiny fruit caps, no leaves, no host foliage."
+  },
+  {
+    "id": "berries_blueberry_green",
+    "mode": "built-in image generation",
+    "transparent_background": true,
+    "styleReference": "berry_bush_round_empty",
+    "prompt": "Use case: stylized-concept. Asset type: ONE reusable transparent sprite for a flat top-down 2D woodland strategy game. The supplied image is STYLE REFERENCE ONLY, not an edit target: match its naturalistic hand-painted leaf/detail quality, gentle upper-left lighting and clean isolated cutout presentation, but create the new requested subject, not another copy of that bush. Camera: strictly vertical overhead, orthographic 90 degrees, as a board-game map sees the object, no horizon or front-facing elevation. Composition: one centred object, ample clear transparent padding, object fits entirely inside square canvas, no clipping. Detailed but readable at small game scale. Natural woodland colours, no cartoon outlines, no photo background, no text, no labels, no watermark, no white rim. Genuinely transparent alpha background, no rectangular ground tile, no surrounding scenery. No berries unless the requested subject is explicitly berries. Subject: one small detached cluster of six round unripe pale-green blueberries; fruit only, no leaves, no branch, no bush. Deliver only this asset. Overlay asset: ONLY the detached fruit cluster. No stems beyond tiny fruit caps, no leaves, no host foliage."
+  },
+  {
+    "id": "berries_blueberry_ripe",
+    "mode": "built-in image generation",
+    "transparent_background": true,
+    "styleReference": "berry_bush_round_empty",
+    "prompt": "Use case: stylized-concept. Asset type: ONE reusable transparent sprite for a flat top-down 2D woodland strategy game. The supplied image is STYLE REFERENCE ONLY, not an edit target: match its naturalistic hand-painted leaf/detail quality, gentle upper-left lighting and clean isolated cutout presentation, but create the new requested subject, not another copy of that bush. Camera: strictly vertical overhead, orthographic 90 degrees, as a board-game map sees the object, no horizon or front-facing elevation. Composition: one centred object, ample clear transparent padding, object fits entirely inside square canvas, no clipping. Detailed but readable at small game scale. Natural woodland colours, no cartoon outlines, no photo background, no text, no labels, no watermark, no white rim. Genuinely transparent alpha background, no rectangular ground tile, no surrounding scenery. No berries unless the requested subject is explicitly berries. Subject: one small detached cluster of six dusky ripe blue blueberries with tiny crown marks; fruit only, no leaves, no branch, no bush. Deliver only this asset. Overlay asset: ONLY the detached fruit cluster. No stems beyond tiny fruit caps, no leaves, no host foliage."
+  },
+  {
+    "id": "berries_blackberry_green",
+    "mode": "built-in image generation",
+    "transparent_background": true,
+    "styleReference": "berry_bush_round_empty",
+    "prompt": "Use case: stylized-concept. Asset type: ONE reusable transparent sprite for a flat top-down 2D woodland strategy game. The supplied image is STYLE REFERENCE ONLY, not an edit target: match its naturalistic hand-painted leaf/detail quality, gentle upper-left lighting and clean isolated cutout presentation, but create the new requested subject, not another copy of that bush. Camera: strictly vertical overhead, orthographic 90 degrees, as a board-game map sees the object, no horizon or front-facing elevation. Composition: one centred object, ample clear transparent padding, object fits entirely inside square canvas, no clipping. Detailed but readable at small game scale. Natural woodland colours, no cartoon outlines, no photo background, no text, no labels, no watermark, no white rim. Genuinely transparent alpha background, no rectangular ground tile, no surrounding scenery. No berries unless the requested subject is explicitly berries. Subject: one small detached cluster of four unripe green blackberries with tiny drupelets; fruit only, no leaves, no branch, no bush. Deliver only this asset. Overlay asset: ONLY the detached fruit cluster. No stems beyond tiny fruit caps, no leaves, no host foliage."
+  },
+  {
+    "id": "berries_blackberry_ripe",
+    "mode": "built-in image generation",
+    "transparent_background": true,
+    "styleReference": "berry_bush_round_empty",
+    "prompt": "Use case: stylized-concept. Asset type: ONE reusable transparent sprite for a flat top-down 2D woodland strategy game. The supplied image is STYLE REFERENCE ONLY, not an edit target: match its naturalistic hand-painted leaf/detail quality, gentle upper-left lighting and clean isolated cutout presentation, but create the new requested subject, not another copy of that bush. Camera: strictly vertical overhead, orthographic 90 degrees, as a board-game map sees the object, no horizon or front-facing elevation. Composition: one centred object, ample clear transparent padding, object fits entirely inside square canvas, no clipping. Detailed but readable at small game scale. Natural woodland colours, no cartoon outlines, no photo background, no text, no labels, no watermark, no white rim. Genuinely transparent alpha background, no rectangular ground tile, no surrounding scenery. No berries unless the requested subject is explicitly berries. Subject: one small detached cluster of four ripe purple-black blackberries with tiny drupelets; fruit only, no leaves, no branch, no bush. Deliver only this asset. Overlay asset: ONLY the detached fruit cluster. No stems beyond tiny fruit caps, no leaves, no host foliage."
+  },
+  {
+    "id": "berries_raspberry_green",
+    "mode": "built-in image generation",
+    "transparent_background": true,
+    "styleReference": "berry_bush_round_empty",
+    "prompt": "Use case: stylized-concept. Asset type: ONE reusable transparent sprite for a flat top-down 2D woodland strategy game. The supplied image is STYLE REFERENCE ONLY, not an edit target: match its naturalistic hand-painted leaf/detail quality, gentle upper-left lighting and clean isolated cutout presentation, but create the new requested subject, not another copy of that bush. Camera: strictly vertical overhead, orthographic 90 degrees, as a board-game map sees the object, no horizon or front-facing elevation. Composition: one centred object, ample clear transparent padding, object fits entirely inside square canvas, no clipping. Detailed but readable at small game scale. Natural woodland colours, no cartoon outlines, no photo background, no text, no labels, no watermark, no white rim. Genuinely transparent alpha background, no rectangular ground tile, no surrounding scenery. No berries unless the requested subject is explicitly berries. Subject: one small detached cluster of five immature pale-green raspberries with fine drupelets; fruit only, no leaves, no branch, no bush. Deliver only this asset. Overlay asset: ONLY the detached fruit cluster. No stems beyond tiny fruit caps, no leaves, no host foliage."
+  },
+  {
+    "id": "berries_raspberry_ripe",
+    "mode": "built-in image generation",
+    "transparent_background": true,
+    "styleReference": "berry_bush_round_empty",
+    "prompt": "Use case: stylized-concept. Asset type: ONE reusable transparent sprite for a flat top-down 2D woodland strategy game. The supplied image is STYLE REFERENCE ONLY, not an edit target: match its naturalistic hand-painted leaf/detail quality, gentle upper-left lighting and clean isolated cutout presentation, but create the new requested subject, not another copy of that bush. Camera: strictly vertical overhead, orthographic 90 degrees, as a board-game map sees the object, no horizon or front-facing elevation. Composition: one centred object, ample clear transparent padding, object fits entirely inside square canvas, no clipping. Detailed but readable at small game scale. Natural woodland colours, no cartoon outlines, no photo background, no text, no labels, no watermark, no white rim. Genuinely transparent alpha background, no rectangular ground tile, no surrounding scenery. No berries unless the requested subject is explicitly berries. Subject: one small detached cluster of five ripe warm red raspberries with fine drupelets; fruit only, no leaves, no branch, no bush. Deliver only this asset. Overlay asset: ONLY the detached fruit cluster. No stems beyond tiny fruit caps, no leaves, no host foliage."
+  },
+  {
+    "id": "berries_gooseberry_green",
+    "mode": "built-in image generation",
+    "transparent_background": true,
+    "styleReference": "berry_bush_round_empty",
+    "prompt": "Use case: stylized-concept. Asset type: ONE reusable transparent sprite for a flat top-down 2D woodland strategy game. The supplied image is STYLE REFERENCE ONLY, not an edit target: match its naturalistic hand-painted leaf/detail quality, gentle upper-left lighting and clean isolated cutout presentation, but create the new requested subject, not another copy of that bush. Camera: strictly vertical overhead, orthographic 90 degrees, as a board-game map sees the object, no horizon or front-facing elevation. Composition: one centred object, ample clear transparent padding, object fits entirely inside square canvas, no clipping. Detailed but readable at small game scale. Natural woodland colours, no cartoon outlines, no photo background, no text, no labels, no watermark, no white rim. Genuinely transparent alpha background, no rectangular ground tile, no surrounding scenery. No berries unless the requested subject is explicitly berries. Subject: one small detached cluster of five unripe green gooseberries with faint stripes; fruit only, no leaves, no branch, no bush. Deliver only this asset. Overlay asset: ONLY the detached fruit cluster. No stems beyond tiny fruit caps, no leaves, no host foliage."
+  },
+  {
+    "id": "berries_gooseberry_ripe",
+    "mode": "built-in image generation",
+    "transparent_background": true,
+    "styleReference": "berry_bush_round_empty",
+    "prompt": "Use case: stylized-concept. Asset type: ONE reusable transparent sprite for a flat top-down 2D woodland strategy game. The supplied image is STYLE REFERENCE ONLY, not an edit target: match its naturalistic hand-painted leaf/detail quality, gentle upper-left lighting and clean isolated cutout presentation, but create the new requested subject, not another copy of that bush. Camera: strictly vertical overhead, orthographic 90 degrees, as a board-game map sees the object, no horizon or front-facing elevation. Composition: one centred object, ample clear transparent padding, object fits entirely inside square canvas, no clipping. Detailed but readable at small game scale. Natural woodland colours, no cartoon outlines, no photo background, no text, no labels, no watermark, no white rim. Genuinely transparent alpha background, no rectangular ground tile, no surrounding scenery. No berries unless the requested subject is explicitly berries. Subject: one small detached cluster of five ripe ruby-purple gooseberries with faint stripes; fruit only, no leaves, no branch, no bush. Deliver only this asset. Overlay asset: ONLY the detached fruit cluster. No stems beyond tiny fruit caps, no leaves, no host foliage."
+  },
+  {
+    "id": "berries_gold_green",
+    "mode": "built-in image generation",
+    "transparent_background": true,
+    "styleReference": "berry_bush_round_empty",
+    "prompt": "Use case: stylized-concept. Asset type: ONE reusable transparent sprite for a flat top-down 2D woodland strategy game. The supplied image is STYLE REFERENCE ONLY, not an edit target: match its naturalistic hand-painted leaf/detail quality, gentle upper-left lighting and clean isolated cutout presentation, but create the new requested subject, not another copy of that bush. Camera: strictly vertical overhead, orthographic 90 degrees, as a board-game map sees the object, no horizon or front-facing elevation. Composition: one centred object, ample clear transparent padding, object fits entirely inside square canvas, no clipping. Detailed but readable at small game scale. Natural woodland colours, no cartoon outlines, no photo background, no text, no labels, no watermark, no white rim. Genuinely transparent alpha background, no rectangular ground tile, no surrounding scenery. No berries unless the requested subject is explicitly berries. Subject: one small detached cluster of seven unripe green round berries for a fictional golden berry variety; fruit only, no leaves, no branch, no bush. Deliver only this asset. Overlay asset: ONLY the detached fruit cluster. No stems beyond tiny fruit caps, no leaves, no host foliage."
+  },
+  {
+    "id": "berries_gold_ripe",
+    "mode": "built-in image generation",
+    "transparent_background": true,
+    "styleReference": "berry_bush_round_empty",
+    "prompt": "Use case: stylized-concept. Asset type: ONE reusable transparent sprite for a flat top-down 2D woodland strategy game. The supplied image is STYLE REFERENCE ONLY, not an edit target: match its naturalistic hand-painted leaf/detail quality, gentle upper-left lighting and clean isolated cutout presentation, but create the new requested subject, not another copy of that bush. Camera: strictly vertical overhead, orthographic 90 degrees, as a board-game map sees the object, no horizon or front-facing elevation. Composition: one centred object, ample clear transparent padding, object fits entirely inside square canvas, no clipping. Detailed but readable at small game scale. Natural woodland colours, no cartoon outlines, no photo background, no text, no labels, no watermark, no white rim. Genuinely transparent alpha background, no rectangular ground tile, no surrounding scenery. No berries unless the requested subject is explicitly berries. Subject: one small detached cluster of seven ripe golden-yellow round berries for a fictional golden berry variety; fruit only, no leaves, no branch, no bush. Deliver only this asset. Overlay asset: ONLY the detached fruit cluster. No stems beyond tiny fruit caps, no leaves, no host foliage."
+  },
+  {
+    "id": "tree_oak",
+    "mode": "built-in image generation",
+    "transparent_background": true,
+    "styleReference": "berry_bush_round_empty",
+    "prompt": "Use case: stylized-concept. Asset type: ONE reusable transparent sprite for a flat top-down 2D woodland strategy game. The supplied image is STYLE REFERENCE ONLY, not an edit target: match its naturalistic hand-painted leaf/detail quality, gentle upper-left lighting and clean isolated cutout presentation, but create the new requested subject, not another copy of that bush. Camera: strictly vertical overhead, orthographic 90 degrees, as a board-game map sees the object, no horizon or front-facing elevation. Composition: one centred object, ample clear transparent padding, object fits entirely inside square canvas, no clipping. Detailed but readable at small game scale. Natural woodland colours, no cartoon outlines, no photo background, no text, no labels, no watermark, no white rim. Genuinely transparent alpha background, no rectangular ground tile, no surrounding scenery. No berries unless the requested subject is explicitly berries. Subject: broad mature oak canopy with deep green lobed leaves. Deliver only this asset. "
+  },
+  {
+    "id": "tree_birch",
+    "mode": "built-in image generation",
+    "transparent_background": true,
+    "styleReference": "berry_bush_round_empty",
+    "prompt": "Use case: stylized-concept. Asset type: ONE reusable transparent sprite for a flat top-down 2D woodland strategy game. The supplied image is STYLE REFERENCE ONLY, not an edit target: match its naturalistic hand-painted leaf/detail quality, gentle upper-left lighting and clean isolated cutout presentation, but create the new requested subject, not another copy of that bush. Camera: strictly vertical overhead, orthographic 90 degrees, as a board-game map sees the object, no horizon or front-facing elevation. Composition: one centred object, ample clear transparent padding, object fits entirely inside square canvas, no clipping. Detailed but readable at small game scale. Natural woodland colours, no cartoon outlines, no photo background, no text, no labels, no watermark, no white rim. Genuinely transparent alpha background, no rectangular ground tile, no surrounding scenery. No berries unless the requested subject is explicitly berries. Subject: airy birch canopy with pale green leaves and glimpses of white branches. Deliver only this asset. "
+  },
+  {
+    "id": "tree_willow",
+    "mode": "built-in image generation",
+    "transparent_background": true,
+    "styleReference": "berry_bush_round_empty",
+    "prompt": "Use case: stylized-concept. Asset type: ONE reusable transparent sprite for a flat top-down 2D woodland strategy game. The supplied image is STYLE REFERENCE ONLY, not an edit target: match its naturalistic hand-painted leaf/detail quality, gentle upper-left lighting and clean isolated cutout presentation, but create the new requested subject, not another copy of that bush. Camera: strictly vertical overhead, orthographic 90 degrees, as a board-game map sees the object, no horizon or front-facing elevation. Composition: one centred object, ample clear transparent padding, object fits entirely inside square canvas, no clipping. Detailed but readable at small game scale. Natural woodland colours, no cartoon outlines, no photo background, no text, no labels, no watermark, no white rim. Genuinely transparent alpha background, no rectangular ground tile, no surrounding scenery. No berries unless the requested subject is explicitly berries. Subject: spreading willow canopy with drooping narrow green leaf masses. Deliver only this asset. "
+  },
+  {
+    "id": "tree_pine",
+    "mode": "built-in image generation",
+    "transparent_background": true,
+    "styleReference": "berry_bush_round_empty",
+    "prompt": "Use case: stylized-concept. Asset type: ONE reusable transparent sprite for a flat top-down 2D woodland strategy game. The supplied image is STYLE REFERENCE ONLY, not an edit target: match its naturalistic hand-painted leaf/detail quality, gentle upper-left lighting and clean isolated cutout presentation, but create the new requested subject, not another copy of that bush. Camera: strictly vertical overhead, orthographic 90 degrees, as a board-game map sees the object, no horizon or front-facing elevation. Composition: one centred object, ample clear transparent padding, object fits entirely inside square canvas, no clipping. Detailed but readable at small game scale. Natural woodland colours, no cartoon outlines, no photo background, no text, no labels, no watermark, no white rim. Genuinely transparent alpha background, no rectangular ground tile, no surrounding scenery. No berries unless the requested subject is explicitly berries. Subject: Scots pine crown with irregular tufted needle clusters. Deliver only this asset. "
+  },
+  {
+    "id": "tree_spruce",
+    "mode": "built-in image generation",
+    "transparent_background": true,
+    "styleReference": "berry_bush_round_empty",
+    "prompt": "Use case: stylized-concept. Asset type: ONE reusable transparent sprite for a flat top-down 2D woodland strategy game. The supplied image is STYLE REFERENCE ONLY, not an edit target: match its naturalistic hand-painted leaf/detail quality, gentle upper-left lighting and clean isolated cutout presentation, but create the new requested subject, not another copy of that bush. Camera: strictly vertical overhead, orthographic 90 degrees, as a board-game map sees the object, no horizon or front-facing elevation. Composition: one centred object, ample clear transparent padding, object fits entirely inside square canvas, no clipping. Detailed but readable at small game scale. Natural woodland colours, no cartoon outlines, no photo background, no text, no labels, no watermark, no white rim. Genuinely transparent alpha background, no rectangular ground tile, no surrounding scenery. No berries unless the requested subject is explicitly berries. Subject: dense radial spruce seen from directly overhead, dark green needle whorls. Deliver only this asset. "
+  },
+  {
+    "id": "tree_maple_autumn",
+    "mode": "built-in image generation",
+    "transparent_background": true,
+    "styleReference": "berry_bush_round_empty",
+    "prompt": "Use case: stylized-concept. Asset type: ONE reusable transparent sprite for a flat top-down 2D woodland strategy game. The supplied image is STYLE REFERENCE ONLY, not an edit target: match its naturalistic hand-painted leaf/detail quality, gentle upper-left lighting and clean isolated cutout presentation, but create the new requested subject, not another copy of that bush. Camera: strictly vertical overhead, orthographic 90 degrees, as a board-game map sees the object, no horizon or front-facing elevation. Composition: one centred object, ample clear transparent padding, object fits entirely inside square canvas, no clipping. Detailed but readable at small game scale. Natural woodland colours, no cartoon outlines, no photo background, no text, no labels, no watermark, no white rim. Genuinely transparent alpha background, no rectangular ground tile, no surrounding scenery. No berries unless the requested subject is explicitly berries. Subject: maple crown with glowing orange and red autumn leaves. Deliver only this asset. "
+  },
+  {
+    "id": "tree_beech_autumn",
+    "mode": "built-in image generation",
+    "transparent_background": true,
+    "styleReference": "berry_bush_round_empty",
+    "prompt": "Use case: stylized-concept. Asset type: ONE reusable transparent sprite for a flat top-down 2D woodland strategy game. The supplied image is STYLE REFERENCE ONLY, not an edit target: match its naturalistic hand-painted leaf/detail quality, gentle upper-left lighting and clean isolated cutout presentation, but create the new requested subject, not another copy of that bush. Camera: strictly vertical overhead, orthographic 90 degrees, as a board-game map sees the object, no horizon or front-facing elevation. Composition: one centred object, ample clear transparent padding, object fits entirely inside square canvas, no clipping. Detailed but readable at small game scale. Natural woodland colours, no cartoon outlines, no photo background, no text, no labels, no watermark, no white rim. Genuinely transparent alpha background, no rectangular ground tile, no surrounding scenery. No berries unless the requested subject is explicitly berries. Subject: beech crown with warm copper and amber leaves. Deliver only this asset. "
+  },
+  {
+    "id": "tree_dead_snag",
+    "mode": "built-in image generation",
+    "transparent_background": true,
+    "styleReference": "berry_bush_round_empty",
+    "prompt": "Use case: stylized-concept. Asset type: ONE reusable transparent sprite for a flat top-down 2D woodland strategy game. The supplied image is STYLE REFERENCE ONLY, not an edit target: match its naturalistic hand-painted leaf/detail quality, gentle upper-left lighting and clean isolated cutout presentation, but create the new requested subject, not another copy of that bush. Camera: strictly vertical overhead, orthographic 90 degrees, as a board-game map sees the object, no horizon or front-facing elevation. Composition: one centred object, ample clear transparent padding, object fits entirely inside square canvas, no clipping. Detailed but readable at small game scale. Natural woodland colours, no cartoon outlines, no photo background, no text, no labels, no watermark, no white rim. Genuinely transparent alpha background, no rectangular ground tile, no surrounding scenery. No berries unless the requested subject is explicitly berries. Subject: dead standing tree seen from overhead, a clear radial pattern of weathered bare branches, no leaves. Deliver only this asset. "
+  },
+  {
+    "id": "tree_sapling",
+    "mode": "built-in image generation",
+    "transparent_background": true,
+    "styleReference": "berry_bush_round_empty",
+    "prompt": "Use case: stylized-concept. Asset type: ONE reusable transparent sprite for a flat top-down 2D woodland strategy game. The supplied image is STYLE REFERENCE ONLY, not an edit target: match its naturalistic hand-painted leaf/detail quality, gentle upper-left lighting and clean isolated cutout presentation, but create the new requested subject, not another copy of that bush. Camera: strictly vertical overhead, orthographic 90 degrees, as a board-game map sees the object, no horizon or front-facing elevation. Composition: one centred object, ample clear transparent padding, object fits entirely inside square canvas, no clipping. Detailed but readable at small game scale. Natural woodland colours, no cartoon outlines, no photo background, no text, no labels, no watermark, no white rim. Genuinely transparent alpha background, no rectangular ground tile, no surrounding scenery. No berries unless the requested subject is explicitly berries. Subject: small young leafy sapling crown with delicate spring foliage. Deliver only this asset. "
+  },
+  {
+    "id": "tree_rowan_empty",
+    "mode": "built-in image generation",
+    "transparent_background": true,
+    "styleReference": "berry_bush_round_empty",
+    "prompt": "Use case: stylized-concept. Asset type: ONE reusable transparent sprite for a flat top-down 2D woodland strategy game. The supplied image is STYLE REFERENCE ONLY, not an edit target: match its naturalistic hand-painted leaf/detail quality, gentle upper-left lighting and clean isolated cutout presentation, but create the new requested subject, not another copy of that bush. Camera: strictly vertical overhead, orthographic 90 degrees, as a board-game map sees the object, no horizon or front-facing elevation. Composition: one centred object, ample clear transparent padding, object fits entirely inside square canvas, no clipping. Detailed but readable at small game scale. Natural woodland colours, no cartoon outlines, no photo background, no text, no labels, no watermark, no white rim. Genuinely transparent alpha background, no rectangular ground tile, no surrounding scenery. No berries unless the requested subject is explicitly berries. Subject: rowan crown with fine pinnate leaves, no fruit or berries. Deliver only this asset. "
+  },
+  {
+    "id": "tree_cypress",
+    "mode": "built-in image generation",
+    "transparent_background": true,
+    "styleReference": "berry_bush_round_empty",
+    "prompt": "Use case: stylized-concept. Asset type: ONE reusable transparent sprite for a flat top-down 2D woodland strategy game. The supplied image is STYLE REFERENCE ONLY, not an edit target: match its naturalistic hand-painted leaf/detail quality, gentle upper-left lighting and clean isolated cutout presentation, but create the new requested subject, not another copy of that bush. Camera: strictly vertical overhead, orthographic 90 degrees, as a board-game map sees the object, no horizon or front-facing elevation. Composition: one centred object, ample clear transparent padding, object fits entirely inside square canvas, no clipping. Detailed but readable at small game scale. Natural woodland colours, no cartoon outlines, no photo background, no text, no labels, no watermark, no white rim. Genuinely transparent alpha background, no rectangular ground tile, no surrounding scenery. No berries unless the requested subject is explicitly berries. Subject: compact Mediterranean cypress crown seen straight overhead, dark fine evergreen texture. Deliver only this asset. "
+  },
+  {
+    "id": "tree_larch",
+    "mode": "built-in image generation",
+    "transparent_background": true,
+    "styleReference": "berry_bush_round_empty",
+    "prompt": "Use case: stylized-concept. Asset type: ONE reusable transparent sprite for a flat top-down 2D woodland strategy game. The supplied image is STYLE REFERENCE ONLY, not an edit target: match its naturalistic hand-painted leaf/detail quality, gentle upper-left lighting and clean isolated cutout presentation, but create the new requested subject, not another copy of that bush. Camera: strictly vertical overhead, orthographic 90 degrees, as a board-game map sees the object, no horizon or front-facing elevation. Composition: one centred object, ample clear transparent padding, object fits entirely inside square canvas, no clipping. Detailed but readable at small game scale. Natural woodland colours, no cartoon outlines, no photo background, no text, no labels, no watermark, no white rim. Genuinely transparent alpha background, no rectangular ground tile, no surrounding scenery. No berries unless the requested subject is explicitly berries. Subject: larch crown with soft golden-green needle tufts and open branching. Deliver only this asset. "
+  },
+  {
+    "id": "cabin_moss_roof",
+    "mode": "built-in image generation",
+    "transparent_background": true,
+    "styleReference": "berry_bush_round_empty",
+    "prompt": "Use case: stylized-concept. Asset type: ONE reusable transparent sprite for a flat top-down 2D woodland strategy game. The supplied image is STYLE REFERENCE ONLY, not an edit target: match its naturalistic hand-painted leaf/detail quality, gentle upper-left lighting and clean isolated cutout presentation, but create the new requested subject, not another copy of that bush. Camera: strictly vertical overhead, orthographic 90 degrees, as a board-game map sees the object, no horizon or front-facing elevation. Composition: one centred object, ample clear transparent padding, object fits entirely inside square canvas, no clipping. Detailed but readable at small game scale. Natural woodland colours, no cartoon outlines, no photo background, no text, no labels, no watermark, no white rim. Genuinely transparent alpha background, no rectangular ground tile, no surrounding scenery. No berries unless the requested subject is explicitly berries. Subject: small rustic log cabin roof plan, weathered wooden shingles with moss, stone chimney, tiny doorstep; top-down roof is dominant, no visible tall front wall. Deliver only this asset. "
+  },
+  {
+    "id": "cabin_shingle_roof",
+    "mode": "built-in image generation",
+    "transparent_background": true,
+    "styleReference": "berry_bush_round_empty",
+    "prompt": "Use case: stylized-concept. Asset type: ONE reusable transparent sprite for a flat top-down 2D woodland strategy game. The supplied image is STYLE REFERENCE ONLY, not an edit target: match its naturalistic hand-painted leaf/detail quality, gentle upper-left lighting and clean isolated cutout presentation, but create the new requested subject, not another copy of that bush. Camera: strictly vertical overhead, orthographic 90 degrees, as a board-game map sees the object, no horizon or front-facing elevation. Composition: one centred object, ample clear transparent padding, object fits entirely inside square canvas, no clipping. Detailed but readable at small game scale. Natural woodland colours, no cartoon outlines, no photo background, no text, no labels, no watermark, no white rim. Genuinely transparent alpha background, no rectangular ground tile, no surrounding scenery. No berries unless the requested subject is explicitly berries. Subject: small cosy log cabin roof plan with honey-brown wood shingles and a stone chimney; top-down roof dominant. Deliver only this asset. "
+  },
+  {
+    "id": "cabin_red_roof",
+    "mode": "built-in image generation",
+    "transparent_background": true,
+    "styleReference": "berry_bush_round_empty",
+    "prompt": "Use case: stylized-concept. Asset type: ONE reusable transparent sprite for a flat top-down 2D woodland strategy game. The supplied image is STYLE REFERENCE ONLY, not an edit target: match its naturalistic hand-painted leaf/detail quality, gentle upper-left lighting and clean isolated cutout presentation, but create the new requested subject, not another copy of that bush. Camera: strictly vertical overhead, orthographic 90 degrees, as a board-game map sees the object, no horizon or front-facing elevation. Composition: one centred object, ample clear transparent padding, object fits entirely inside square canvas, no clipping. Detailed but readable at small game scale. Natural woodland colours, no cartoon outlines, no photo background, no text, no labels, no watermark, no white rim. Genuinely transparent alpha background, no rectangular ground tile, no surrounding scenery. No berries unless the requested subject is explicitly berries. Subject: small log cabin roof plan with muted terracotta-red tiles, stone chimney and tiny wood entry steps; top-down roof dominant. Deliver only this asset. "
+  },
+  {
+    "id": "cabin_dark_roof",
+    "mode": "built-in image generation",
+    "transparent_background": true,
+    "styleReference": "berry_bush_round_empty",
+    "prompt": "Use case: stylized-concept. Asset type: ONE reusable transparent sprite for a flat top-down 2D woodland strategy game. The supplied image is STYLE REFERENCE ONLY, not an edit target: match its naturalistic hand-painted leaf/detail quality, gentle upper-left lighting and clean isolated cutout presentation, but create the new requested subject, not another copy of that bush. Camera: strictly vertical overhead, orthographic 90 degrees, as a board-game map sees the object, no horizon or front-facing elevation. Composition: one centred object, ample clear transparent padding, object fits entirely inside square canvas, no clipping. Detailed but readable at small game scale. Natural woodland colours, no cartoon outlines, no photo background, no text, no labels, no watermark, no white rim. Genuinely transparent alpha background, no rectangular ground tile, no surrounding scenery. No berries unless the requested subject is explicitly berries. Subject: compact forester log cabin roof plan with dark slate roof and a little covered porch; top-down roof dominant. Deliver only this asset. "
+  },
+  {
+    "id": "cabin_ruined",
+    "mode": "built-in image generation",
+    "transparent_background": true,
+    "styleReference": "berry_bush_round_empty",
+    "prompt": "Use case: stylized-concept. Asset type: ONE reusable transparent sprite for a flat top-down 2D woodland strategy game. The supplied image is STYLE REFERENCE ONLY, not an edit target: match its naturalistic hand-painted leaf/detail quality, gentle upper-left lighting and clean isolated cutout presentation, but create the new requested subject, not another copy of that bush. Camera: strictly vertical overhead, orthographic 90 degrees, as a board-game map sees the object, no horizon or front-facing elevation. Composition: one centred object, ample clear transparent padding, object fits entirely inside square canvas, no clipping. Detailed but readable at small game scale. Natural woodland colours, no cartoon outlines, no photo background, no text, no labels, no watermark, no white rim. Genuinely transparent alpha background, no rectangular ground tile, no surrounding scenery. No berries unless the requested subject is explicitly berries. Subject: abandoned partly collapsed log cabin roof plan, exposed rafters and broken mossy stone foundation; top-down. Deliver only this asset. "
+  },
+  {
+    "id": "building_toolshed",
+    "mode": "built-in image generation",
+    "transparent_background": true,
+    "styleReference": "berry_bush_round_empty",
+    "prompt": "Use case: stylized-concept. Asset type: ONE reusable transparent sprite for a flat top-down 2D woodland strategy game. The supplied image is STYLE REFERENCE ONLY, not an edit target: match its naturalistic hand-painted leaf/detail quality, gentle upper-left lighting and clean isolated cutout presentation, but create the new requested subject, not another copy of that bush. Camera: strictly vertical overhead, orthographic 90 degrees, as a board-game map sees the object, no horizon or front-facing elevation. Composition: one centred object, ample clear transparent padding, object fits entirely inside square canvas, no clipping. Detailed but readable at small game scale. Natural woodland colours, no cartoon outlines, no photo background, no text, no labels, no watermark, no white rim. Genuinely transparent alpha background, no rectangular ground tile, no surrounding scenery. No berries unless the requested subject is explicitly berries. Subject: small wooden tool shed roof plan with patched plank roof and tiny stacked firewood at one side; top-down. Deliver only this asset. "
+  },
+  {
+    "id": "building_guard_hut",
+    "mode": "built-in image generation",
+    "transparent_background": true,
+    "styleReference": "berry_bush_round_empty",
+    "prompt": "Use case: stylized-concept. Asset type: ONE reusable transparent sprite for a flat top-down 2D woodland strategy game. The supplied image is STYLE REFERENCE ONLY, not an edit target: match its naturalistic hand-painted leaf/detail quality, gentle upper-left lighting and clean isolated cutout presentation, but create the new requested subject, not another copy of that bush. Camera: strictly vertical overhead, orthographic 90 degrees, as a board-game map sees the object, no horizon or front-facing elevation. Composition: one centred object, ample clear transparent padding, object fits entirely inside square canvas, no clipping. Detailed but readable at small game scale. Natural woodland colours, no cartoon outlines, no photo background, no text, no labels, no watermark, no white rim. Genuinely transparent alpha background, no rectangular ground tile, no surrounding scenery. No berries unless the requested subject is explicitly berries. Subject: tiny woodland guard hut roof plan with green metal roof, small external lantern, visible little doorway canopy; top-down. Deliver only this asset. "
+  },
+  {
+    "id": "building_barn",
+    "mode": "built-in image generation",
+    "transparent_background": true,
+    "styleReference": "berry_bush_round_empty",
+    "prompt": "Use case: stylized-concept. Asset type: ONE reusable transparent sprite for a flat top-down 2D woodland strategy game. The supplied image is STYLE REFERENCE ONLY, not an edit target: match its naturalistic hand-painted leaf/detail quality, gentle upper-left lighting and clean isolated cutout presentation, but create the new requested subject, not another copy of that bush. Camera: strictly vertical overhead, orthographic 90 degrees, as a board-game map sees the object, no horizon or front-facing elevation. Composition: one centred object, ample clear transparent padding, object fits entirely inside square canvas, no clipping. Detailed but readable at small game scale. Natural woodland colours, no cartoon outlines, no photo background, no text, no labels, no watermark, no white rim. Genuinely transparent alpha background, no rectangular ground tile, no surrounding scenery. No berries unless the requested subject is explicitly berries. Subject: small old timber barn roof plan with weathered red-brown roof and wide door canopy; top-down. Deliver only this asset. "
+  },
+  {
+    "id": "building_watermill",
+    "mode": "built-in image generation",
+    "transparent_background": true,
+    "styleReference": "berry_bush_round_empty",
+    "prompt": "Use case: stylized-concept. Asset type: ONE reusable transparent sprite for a flat top-down 2D woodland strategy game. The supplied image is STYLE REFERENCE ONLY, not an edit target: match its naturalistic hand-painted leaf/detail quality, gentle upper-left lighting and clean isolated cutout presentation, but create the new requested subject, not another copy of that bush. Camera: strictly vertical overhead, orthographic 90 degrees, as a board-game map sees the object, no horizon or front-facing elevation. Composition: one centred object, ample clear transparent padding, object fits entirely inside square canvas, no clipping. Detailed but readable at small game scale. Natural woodland colours, no cartoon outlines, no photo background, no text, no labels, no watermark, no white rim. Genuinely transparent alpha background, no rectangular ground tile, no surrounding scenery. No berries unless the requested subject is explicitly berries. Subject: small wooden watermill roof plan with mossy shingles and a visible waterwheel attached to one side, no river or ground; top-down. Deliver only this asset. "
+  },
+  {
+    "id": "building_greenhouse",
+    "mode": "built-in image generation",
+    "transparent_background": true,
+    "styleReference": "berry_bush_round_empty",
+    "prompt": "Use case: stylized-concept. Asset type: ONE reusable transparent sprite for a flat top-down 2D woodland strategy game. The supplied image is STYLE REFERENCE ONLY, not an edit target: match its naturalistic hand-painted leaf/detail quality, gentle upper-left lighting and clean isolated cutout presentation, but create the new requested subject, not another copy of that bush. Camera: strictly vertical overhead, orthographic 90 degrees, as a board-game map sees the object, no horizon or front-facing elevation. Composition: one centred object, ample clear transparent padding, object fits entirely inside square canvas, no clipping. Detailed but readable at small game scale. Natural woodland colours, no cartoon outlines, no photo background, no text, no labels, no watermark, no white rim. Genuinely transparent alpha background, no rectangular ground tile, no surrounding scenery. No berries unless the requested subject is explicitly berries. Subject: small Victorian-style greenhouse roof plan, glass panes with subtle green planting beds visible beneath, wood frame; top-down. Deliver only this asset. "
+  },
+  {
+    "id": "bridge_wood_short",
+    "mode": "built-in image generation",
+    "transparent_background": true,
+    "styleReference": "berry_bush_round_empty",
+    "prompt": "Use case: stylized-concept. Asset type: ONE reusable transparent sprite for a flat top-down 2D woodland strategy game. The supplied image is STYLE REFERENCE ONLY, not an edit target: match its naturalistic hand-painted leaf/detail quality, gentle upper-left lighting and clean isolated cutout presentation, but create the new requested subject, not another copy of that bush. Camera: strictly vertical overhead, orthographic 90 degrees, as a board-game map sees the object, no horizon or front-facing elevation. Composition: one centred object, ample clear transparent padding, object fits entirely inside square canvas, no clipping. Detailed but readable at small game scale. Natural woodland colours, no cartoon outlines, no photo background, no text, no labels, no watermark, no white rim. Genuinely transparent alpha background, no rectangular ground tile, no surrounding scenery. No berries unless the requested subject is explicitly berries. Subject: short straight wooden plank footbridge, north-south crossing, light timber deck, low side rails, subtle corner posts; no water or banks. Deliver only this asset. "
+  },
+  {
+    "id": "bridge_wood_long",
+    "mode": "built-in image generation",
+    "transparent_background": true,
+    "styleReference": "berry_bush_round_empty",
+    "prompt": "Use case: stylized-concept. Asset type: ONE reusable transparent sprite for a flat top-down 2D woodland strategy game. The supplied image is STYLE REFERENCE ONLY, not an edit target: match its naturalistic hand-painted leaf/detail quality, gentle upper-left lighting and clean isolated cutout presentation, but create the new requested subject, not another copy of that bush. Camera: strictly vertical overhead, orthographic 90 degrees, as a board-game map sees the object, no horizon or front-facing elevation. Composition: one centred object, ample clear transparent padding, object fits entirely inside square canvas, no clipping. Detailed but readable at small game scale. Natural woodland colours, no cartoon outlines, no photo background, no text, no labels, no watermark, no white rim. Genuinely transparent alpha background, no rectangular ground tile, no surrounding scenery. No berries unless the requested subject is explicitly berries. Subject: long straight wooden plank footbridge, north-south crossing, honey-brown deck and low side rails; no water or banks. Deliver only this asset. "
+  },
+  {
+    "id": "bridge_rope",
+    "mode": "built-in image generation",
+    "transparent_background": true,
+    "styleReference": "berry_bush_round_empty",
+    "prompt": "Use case: stylized-concept. Asset type: ONE reusable transparent sprite for a flat top-down 2D woodland strategy game. The supplied image is STYLE REFERENCE ONLY, not an edit target: match its naturalistic hand-painted leaf/detail quality, gentle upper-left lighting and clean isolated cutout presentation, but create the new requested subject, not another copy of that bush. Camera: strictly vertical overhead, orthographic 90 degrees, as a board-game map sees the object, no horizon or front-facing elevation. Composition: one centred object, ample clear transparent padding, object fits entirely inside square canvas, no clipping. Detailed but readable at small game scale. Natural woodland colours, no cartoon outlines, no photo background, no text, no labels, no watermark, no white rim. Genuinely transparent alpha background, no rectangular ground tile, no surrounding scenery. No berries unless the requested subject is explicitly berries. Subject: rustic rope suspension footbridge deck seen directly overhead, north-south crossing, weathered planks and rope rails; no water or banks. Deliver only this asset. "
+  },
+  {
+    "id": "bridge_stone_arch",
+    "mode": "built-in image generation",
+    "transparent_background": true,
+    "styleReference": "berry_bush_round_empty",
+    "prompt": "Use case: stylized-concept. Asset type: ONE reusable transparent sprite for a flat top-down 2D woodland strategy game. The supplied image is STYLE REFERENCE ONLY, not an edit target: match its naturalistic hand-painted leaf/detail quality, gentle upper-left lighting and clean isolated cutout presentation, but create the new requested subject, not another copy of that bush. Camera: strictly vertical overhead, orthographic 90 degrees, as a board-game map sees the object, no horizon or front-facing elevation. Composition: one centred object, ample clear transparent padding, object fits entirely inside square canvas, no clipping. Detailed but readable at small game scale. Natural woodland colours, no cartoon outlines, no photo background, no text, no labels, no watermark, no white rim. Genuinely transparent alpha background, no rectangular ground tile, no surrounding scenery. No berries unless the requested subject is explicitly berries. Subject: old pale limestone footbridge seen directly overhead, north-south crossing, gently bowed plan with stone parapets; no water or banks. Deliver only this asset. "
+  },
+  {
+    "id": "bridge_stone_moss",
+    "mode": "built-in image generation",
+    "transparent_background": true,
+    "styleReference": "berry_bush_round_empty",
+    "prompt": "Use case: stylized-concept. Asset type: ONE reusable transparent sprite for a flat top-down 2D woodland strategy game. The supplied image is STYLE REFERENCE ONLY, not an edit target: match its naturalistic hand-painted leaf/detail quality, gentle upper-left lighting and clean isolated cutout presentation, but create the new requested subject, not another copy of that bush. Camera: strictly vertical overhead, orthographic 90 degrees, as a board-game map sees the object, no horizon or front-facing elevation. Composition: one centred object, ample clear transparent padding, object fits entirely inside square canvas, no clipping. Detailed but readable at small game scale. Natural woodland colours, no cartoon outlines, no photo background, no text, no labels, no watermark, no white rim. Genuinely transparent alpha background, no rectangular ground tile, no surrounding scenery. No berries unless the requested subject is explicitly berries. Subject: ancient moss-covered stone footbridge seen overhead, north-south crossing, irregular grey stones and low parapets; no water or banks. Deliver only this asset. "
+  },
+  {
+    "id": "bridge_logs",
+    "mode": "built-in image generation",
+    "transparent_background": true,
+    "styleReference": "berry_bush_round_empty",
+    "prompt": "Use case: stylized-concept. Asset type: ONE reusable transparent sprite for a flat top-down 2D woodland strategy game. The supplied image is STYLE REFERENCE ONLY, not an edit target: match its naturalistic hand-painted leaf/detail quality, gentle upper-left lighting and clean isolated cutout presentation, but create the new requested subject, not another copy of that bush. Camera: strictly vertical overhead, orthographic 90 degrees, as a board-game map sees the object, no horizon or front-facing elevation. Composition: one centred object, ample clear transparent padding, object fits entirely inside square canvas, no clipping. Detailed but readable at small game scale. Natural woodland colours, no cartoon outlines, no photo background, no text, no labels, no watermark, no white rim. Genuinely transparent alpha background, no rectangular ground tile, no surrounding scenery. No berries unless the requested subject is explicitly berries. Subject: primitive footbridge made of three joined long logs, north-south crossing, short cross ties; no water or banks. Deliver only this asset. "
+  },
+  {
+    "id": "bridge_broken",
+    "mode": "built-in image generation",
+    "transparent_background": true,
+    "styleReference": "berry_bush_round_empty",
+    "prompt": "Use case: stylized-concept. Asset type: ONE reusable transparent sprite for a flat top-down 2D woodland strategy game. The supplied image is STYLE REFERENCE ONLY, not an edit target: match its naturalistic hand-painted leaf/detail quality, gentle upper-left lighting and clean isolated cutout presentation, but create the new requested subject, not another copy of that bush. Camera: strictly vertical overhead, orthographic 90 degrees, as a board-game map sees the object, no horizon or front-facing elevation. Composition: one centred object, ample clear transparent padding, object fits entirely inside square canvas, no clipping. Detailed but readable at small game scale. Natural woodland colours, no cartoon outlines, no photo background, no text, no labels, no watermark, no white rim. Genuinely transparent alpha background, no rectangular ground tile, no surrounding scenery. No berries unless the requested subject is explicitly berries. Subject: broken wooden footbridge north-south, deck interrupted in its centre with splintered boards and a clear transparent gap, intact ends; no water or banks. Deliver only this asset. "
+  },
+  {
+    "id": "bridge_rebuilding",
+    "mode": "built-in image generation",
+    "transparent_background": true,
+    "styleReference": "berry_bush_round_empty",
+    "prompt": "Use case: stylized-concept. Asset type: ONE reusable transparent sprite for a flat top-down 2D woodland strategy game. The supplied image is STYLE REFERENCE ONLY, not an edit target: match its naturalistic hand-painted leaf/detail quality, gentle upper-left lighting and clean isolated cutout presentation, but create the new requested subject, not another copy of that bush. Camera: strictly vertical overhead, orthographic 90 degrees, as a board-game map sees the object, no horizon or front-facing elevation. Composition: one centred object, ample clear transparent padding, object fits entirely inside square canvas, no clipping. Detailed but readable at small game scale. Natural woodland colours, no cartoon outlines, no photo background, no text, no labels, no watermark, no white rim. Genuinely transparent alpha background, no rectangular ground tile, no surrounding scenery. No berries unless the requested subject is explicitly berries. Subject: partly rebuilt wooden footbridge north-south, completed deck at one end, visible timber frame at other end, no workers or people; no water or banks. Deliver only this asset. "
+  },
+  {
+    "id": "bridge_wood_middle",
+    "mode": "built-in image generation",
+    "transparent_background": true,
+    "styleReference": "berry_bush_round_empty",
+    "prompt": "Use case: stylized-concept. Asset type: ONE reusable transparent sprite for a flat top-down 2D woodland strategy game. The supplied image is STYLE REFERENCE ONLY, not an edit target: match its naturalistic hand-painted leaf/detail quality, gentle upper-left lighting and clean isolated cutout presentation, but create the new requested subject, not another copy of that bush. Camera: strictly vertical overhead, orthographic 90 degrees, as a board-game map sees the object, no horizon or front-facing elevation. Composition: one centred object, ample clear transparent padding, object fits entirely inside square canvas, no clipping. Detailed but readable at small game scale. Natural woodland colours, no cartoon outlines, no photo background, no text, no labels, no watermark, no white rim. Genuinely transparent alpha background, no rectangular ground tile, no surrounding scenery. No berries unless the requested subject is explicitly berries. Subject: modular straight middle deck section of a wooden footbridge north-south; parallel straight cut ends at top and bottom, no end posts, repeatable plank spacing, side rails. Deliver only this asset. "
+  },
+  {
+    "id": "bridge_wood_end",
+    "mode": "built-in image generation",
+    "transparent_background": true,
+    "styleReference": "berry_bush_round_empty",
+    "prompt": "Use case: stylized-concept. Asset type: ONE reusable transparent sprite for a flat top-down 2D woodland strategy game. The supplied image is STYLE REFERENCE ONLY, not an edit target: match its naturalistic hand-painted leaf/detail quality, gentle upper-left lighting and clean isolated cutout presentation, but create the new requested subject, not another copy of that bush. Camera: strictly vertical overhead, orthographic 90 degrees, as a board-game map sees the object, no horizon or front-facing elevation. Composition: one centred object, ample clear transparent padding, object fits entirely inside square canvas, no clipping. Detailed but readable at small game scale. Natural woodland colours, no cartoon outlines, no photo background, no text, no labels, no watermark, no white rim. Genuinely transparent alpha background, no rectangular ground tile, no surrounding scenery. No berries unless the requested subject is explicitly berries. Subject: modular wooden bridge end section north-south; straight cut attachment at top, rounded entry with two posts at bottom; no water or ground. Deliver only this asset. "
+  },
+  {
+    "id": "bridge_stone_middle",
+    "mode": "built-in image generation",
+    "transparent_background": true,
+    "styleReference": "berry_bush_round_empty",
+    "prompt": "Use case: stylized-concept. Asset type: ONE reusable transparent sprite for a flat top-down 2D woodland strategy game. The supplied image is STYLE REFERENCE ONLY, not an edit target: match its naturalistic hand-painted leaf/detail quality, gentle upper-left lighting and clean isolated cutout presentation, but create the new requested subject, not another copy of that bush. Camera: strictly vertical overhead, orthographic 90 degrees, as a board-game map sees the object, no horizon or front-facing elevation. Composition: one centred object, ample clear transparent padding, object fits entirely inside square canvas, no clipping. Detailed but readable at small game scale. Natural woodland colours, no cartoon outlines, no photo background, no text, no labels, no watermark, no white rim. Genuinely transparent alpha background, no rectangular ground tile, no surrounding scenery. No berries unless the requested subject is explicitly berries. Subject: modular stone bridge middle section north-south, flat straight cut top and bottom edges, stone paving and parallel parapets; no water or ground. Deliver only this asset. "
+  },
+  {
+    "id": "bridge_wood_rails",
+    "mode": "built-in image generation",
+    "transparent_background": true,
+    "styleReference": "berry_bush_round_empty",
+    "prompt": "Use case: stylized-concept. Asset type: ONE reusable transparent sprite for a flat top-down 2D woodland strategy game. The supplied image is STYLE REFERENCE ONLY, not an edit target: match its naturalistic hand-painted leaf/detail quality, gentle upper-left lighting and clean isolated cutout presentation, but create the new requested subject, not another copy of that bush. Camera: strictly vertical overhead, orthographic 90 degrees, as a board-game map sees the object, no horizon or front-facing elevation. Composition: one centred object, ample clear transparent padding, object fits entirely inside square canvas, no clipping. Detailed but readable at small game scale. Natural woodland colours, no cartoon outlines, no photo background, no text, no labels, no watermark, no white rim. Genuinely transparent alpha background, no rectangular ground tile, no surrounding scenery. No berries unless the requested subject is explicitly berries. Subject: one matching pair of rustic bridge side rail assemblies oriented north-south as a single transparent sprite, centre completely empty for the deck; no water or ground. Deliver only this asset. "
+  },
+  {
+    "id": "fallen_log",
+    "mode": "built-in image generation",
+    "transparent_background": true,
+    "styleReference": "berry_bush_round_empty",
+    "prompt": "Use case: stylized-concept. Asset type: ONE reusable transparent sprite for a flat top-down 2D woodland strategy game. The supplied image is STYLE REFERENCE ONLY, not an edit target: match its naturalistic hand-painted leaf/detail quality, gentle upper-left lighting and clean isolated cutout presentation, but create the new requested subject, not another copy of that bush. Camera: strictly vertical overhead, orthographic 90 degrees, as a board-game map sees the object, no horizon or front-facing elevation. Composition: one centred object, ample clear transparent padding, object fits entirely inside square canvas, no clipping. Detailed but readable at small game scale. Natural woodland colours, no cartoon outlines, no photo background, no text, no labels, no watermark, no white rim. Genuinely transparent alpha background, no rectangular ground tile, no surrounding scenery. No berries unless the requested subject is explicitly berries. Subject: one weathered fallen oak log lying horizontally, bark and exposed pale broken ends, no surrounding ground. Deliver only this asset. "
+  },
+  {
+    "id": "hollow_log",
+    "mode": "built-in image generation",
+    "transparent_background": true,
+    "styleReference": "berry_bush_round_empty",
+    "prompt": "Use case: stylized-concept. Asset type: ONE reusable transparent sprite for a flat top-down 2D woodland strategy game. The supplied image is STYLE REFERENCE ONLY, not an edit target: match its naturalistic hand-painted leaf/detail quality, gentle upper-left lighting and clean isolated cutout presentation, but create the new requested subject, not another copy of that bush. Camera: strictly vertical overhead, orthographic 90 degrees, as a board-game map sees the object, no horizon or front-facing elevation. Composition: one centred object, ample clear transparent padding, object fits entirely inside square canvas, no clipping. Detailed but readable at small game scale. Natural woodland colours, no cartoon outlines, no photo background, no text, no labels, no watermark, no white rim. Genuinely transparent alpha background, no rectangular ground tile, no surrounding scenery. No berries unless the requested subject is explicitly berries. Subject: one hollow fallen tree log lying diagonally with a dark opening and mossy bark, no ground. Deliver only this asset. "
+  },
+  {
+    "id": "stump_fresh",
+    "mode": "built-in image generation",
+    "transparent_background": true,
+    "styleReference": "berry_bush_round_empty",
+    "prompt": "Use case: stylized-concept. Asset type: ONE reusable transparent sprite for a flat top-down 2D woodland strategy game. The supplied image is STYLE REFERENCE ONLY, not an edit target: match its naturalistic hand-painted leaf/detail quality, gentle upper-left lighting and clean isolated cutout presentation, but create the new requested subject, not another copy of that bush. Camera: strictly vertical overhead, orthographic 90 degrees, as a board-game map sees the object, no horizon or front-facing elevation. Composition: one centred object, ample clear transparent padding, object fits entirely inside square canvas, no clipping. Detailed but readable at small game scale. Natural woodland colours, no cartoon outlines, no photo background, no text, no labels, no watermark, no white rim. Genuinely transparent alpha background, no rectangular ground tile, no surrounding scenery. No berries unless the requested subject is explicitly berries. Subject: one freshly cut tree stump viewed overhead, clear growth rings and rough bark rim. Deliver only this asset. "
+  },
+  {
+    "id": "stump_moss",
+    "mode": "built-in image generation",
+    "transparent_background": true,
+    "styleReference": "berry_bush_round_empty",
+    "prompt": "Use case: stylized-concept. Asset type: ONE reusable transparent sprite for a flat top-down 2D woodland strategy game. The supplied image is STYLE REFERENCE ONLY, not an edit target: match its naturalistic hand-painted leaf/detail quality, gentle upper-left lighting and clean isolated cutout presentation, but create the new requested subject, not another copy of that bush. Camera: strictly vertical overhead, orthographic 90 degrees, as a board-game map sees the object, no horizon or front-facing elevation. Composition: one centred object, ample clear transparent padding, object fits entirely inside square canvas, no clipping. Detailed but readable at small game scale. Natural woodland colours, no cartoon outlines, no photo background, no text, no labels, no watermark, no white rim. Genuinely transparent alpha background, no rectangular ground tile, no surrounding scenery. No berries unless the requested subject is explicitly berries. Subject: one old tree stump viewed overhead, dark cracked wood with soft moss on the rim. Deliver only this asset. "
+  },
+  {
+    "id": "root_snag",
+    "mode": "built-in image generation",
+    "transparent_background": true,
+    "styleReference": "berry_bush_round_empty",
+    "prompt": "Use case: stylized-concept. Asset type: ONE reusable transparent sprite for a flat top-down 2D woodland strategy game. The supplied image is STYLE REFERENCE ONLY, not an edit target: match its naturalistic hand-painted leaf/detail quality, gentle upper-left lighting and clean isolated cutout presentation, but create the new requested subject, not another copy of that bush. Camera: strictly vertical overhead, orthographic 90 degrees, as a board-game map sees the object, no horizon or front-facing elevation. Composition: one centred object, ample clear transparent padding, object fits entirely inside square canvas, no clipping. Detailed but readable at small game scale. Natural woodland colours, no cartoon outlines, no photo background, no text, no labels, no watermark, no white rim. Genuinely transparent alpha background, no rectangular ground tile, no surrounding scenery. No berries unless the requested subject is explicitly berries. Subject: one exposed tangled weathered tree-root snag with a few moss patches, overhead. Deliver only this asset. "
+  },
+  {
+    "id": "log_stack",
+    "mode": "built-in image generation",
+    "transparent_background": true,
+    "styleReference": "berry_bush_round_empty",
+    "prompt": "Use case: stylized-concept. Asset type: ONE reusable transparent sprite for a flat top-down 2D woodland strategy game. The supplied image is STYLE REFERENCE ONLY, not an edit target: match its naturalistic hand-painted leaf/detail quality, gentle upper-left lighting and clean isolated cutout presentation, but create the new requested subject, not another copy of that bush. Camera: strictly vertical overhead, orthographic 90 degrees, as a board-game map sees the object, no horizon or front-facing elevation. Composition: one centred object, ample clear transparent padding, object fits entirely inside square canvas, no clipping. Detailed but readable at small game scale. Natural woodland colours, no cartoon outlines, no photo background, no text, no labels, no watermark, no white rim. Genuinely transparent alpha background, no rectangular ground tile, no surrounding scenery. No berries unless the requested subject is explicitly berries. Subject: small tidy stack of chopped woodland logs seen overhead, six logs with bark and ringed ends. Deliver only this asset. "
+  },
+  {
+    "id": "mushrooms_red",
+    "mode": "built-in image generation",
+    "transparent_background": true,
+    "styleReference": "berry_bush_round_empty",
+    "prompt": "Use case: stylized-concept. Asset type: ONE reusable transparent sprite for a flat top-down 2D woodland strategy game. The supplied image is STYLE REFERENCE ONLY, not an edit target: match its naturalistic hand-painted leaf/detail quality, gentle upper-left lighting and clean isolated cutout presentation, but create the new requested subject, not another copy of that bush. Camera: strictly vertical overhead, orthographic 90 degrees, as a board-game map sees the object, no horizon or front-facing elevation. Composition: one centred object, ample clear transparent padding, object fits entirely inside square canvas, no clipping. Detailed but readable at small game scale. Natural woodland colours, no cartoon outlines, no photo background, no text, no labels, no watermark, no white rim. Genuinely transparent alpha background, no rectangular ground tile, no surrounding scenery. No berries unless the requested subject is explicitly berries. Subject: one compact cluster of three red woodland mushrooms with subtle pale spots, viewed straight overhead. Deliver only this asset. "
+  },
+  {
+    "id": "mushrooms_brown",
+    "mode": "built-in image generation",
+    "transparent_background": true,
+    "styleReference": "berry_bush_round_empty",
+    "prompt": "Use case: stylized-concept. Asset type: ONE reusable transparent sprite for a flat top-down 2D woodland strategy game. The supplied image is STYLE REFERENCE ONLY, not an edit target: match its naturalistic hand-painted leaf/detail quality, gentle upper-left lighting and clean isolated cutout presentation, but create the new requested subject, not another copy of that bush. Camera: strictly vertical overhead, orthographic 90 degrees, as a board-game map sees the object, no horizon or front-facing elevation. Composition: one centred object, ample clear transparent padding, object fits entirely inside square canvas, no clipping. Detailed but readable at small game scale. Natural woodland colours, no cartoon outlines, no photo background, no text, no labels, no watermark, no white rim. Genuinely transparent alpha background, no rectangular ground tile, no surrounding scenery. No berries unless the requested subject is explicitly berries. Subject: one compact cluster of five little brown woodland mushrooms, viewed straight overhead. Deliver only this asset. "
+  },
+  {
+    "id": "rock_granite",
+    "mode": "built-in image generation",
+    "transparent_background": true,
+    "styleReference": "berry_bush_round_empty",
+    "prompt": "Use case: stylized-concept. Asset type: ONE reusable transparent sprite for a flat top-down 2D woodland strategy game. The supplied image is STYLE REFERENCE ONLY, not an edit target: match its naturalistic hand-painted leaf/detail quality, gentle upper-left lighting and clean isolated cutout presentation, but create the new requested subject, not another copy of that bush. Camera: strictly vertical overhead, orthographic 90 degrees, as a board-game map sees the object, no horizon or front-facing elevation. Composition: one centred object, ample clear transparent padding, object fits entirely inside square canvas, no clipping. Detailed but readable at small game scale. Natural woodland colours, no cartoon outlines, no photo background, no text, no labels, no watermark, no white rim. Genuinely transparent alpha background, no rectangular ground tile, no surrounding scenery. No berries unless the requested subject is explicitly berries. Subject: one rounded grey granite boulder viewed overhead, subtle cracks and natural mineral texture. Deliver only this asset. "
+  },
+  {
+    "id": "rock_limestone",
+    "mode": "built-in image generation",
+    "transparent_background": true,
+    "styleReference": "berry_bush_round_empty",
+    "prompt": "Use case: stylized-concept. Asset type: ONE reusable transparent sprite for a flat top-down 2D woodland strategy game. The supplied image is STYLE REFERENCE ONLY, not an edit target: match its naturalistic hand-painted leaf/detail quality, gentle upper-left lighting and clean isolated cutout presentation, but create the new requested subject, not another copy of that bush. Camera: strictly vertical overhead, orthographic 90 degrees, as a board-game map sees the object, no horizon or front-facing elevation. Composition: one centred object, ample clear transparent padding, object fits entirely inside square canvas, no clipping. Detailed but readable at small game scale. Natural woodland colours, no cartoon outlines, no photo background, no text, no labels, no watermark, no white rim. Genuinely transparent alpha background, no rectangular ground tile, no surrounding scenery. No berries unless the requested subject is explicitly berries. Subject: one pale warm limestone boulder with weathered irregular edges, overhead. Deliver only this asset. "
+  },
+  {
+    "id": "rock_slate",
+    "mode": "built-in image generation",
+    "transparent_background": true,
+    "styleReference": "berry_bush_round_empty",
+    "prompt": "Use case: stylized-concept. Asset type: ONE reusable transparent sprite for a flat top-down 2D woodland strategy game. The supplied image is STYLE REFERENCE ONLY, not an edit target: match its naturalistic hand-painted leaf/detail quality, gentle upper-left lighting and clean isolated cutout presentation, but create the new requested subject, not another copy of that bush. Camera: strictly vertical overhead, orthographic 90 degrees, as a board-game map sees the object, no horizon or front-facing elevation. Composition: one centred object, ample clear transparent padding, object fits entirely inside square canvas, no clipping. Detailed but readable at small game scale. Natural woodland colours, no cartoon outlines, no photo background, no text, no labels, no watermark, no white rim. Genuinely transparent alpha background, no rectangular ground tile, no surrounding scenery. No berries unless the requested subject is explicitly berries. Subject: one angular dark blue-grey slate rock, layered texture, overhead. Deliver only this asset. "
+  },
+  {
+    "id": "rock_moss",
+    "mode": "built-in image generation",
+    "transparent_background": true,
+    "styleReference": "berry_bush_round_empty",
+    "prompt": "Use case: stylized-concept. Asset type: ONE reusable transparent sprite for a flat top-down 2D woodland strategy game. The supplied image is STYLE REFERENCE ONLY, not an edit target: match its naturalistic hand-painted leaf/detail quality, gentle upper-left lighting and clean isolated cutout presentation, but create the new requested subject, not another copy of that bush. Camera: strictly vertical overhead, orthographic 90 degrees, as a board-game map sees the object, no horizon or front-facing elevation. Composition: one centred object, ample clear transparent padding, object fits entirely inside square canvas, no clipping. Detailed but readable at small game scale. Natural woodland colours, no cartoon outlines, no photo background, no text, no labels, no watermark, no white rim. Genuinely transparent alpha background, no rectangular ground tile, no surrounding scenery. No berries unless the requested subject is explicitly berries. Subject: one grey boulder partly covered by lush green moss, overhead. Deliver only this asset. "
+  },
+  {
+    "id": "rocks_granite_cluster",
+    "mode": "built-in image generation",
+    "transparent_background": true,
+    "styleReference": "berry_bush_round_empty",
+    "prompt": "Use case: stylized-concept. Asset type: ONE reusable transparent sprite for a flat top-down 2D woodland strategy game. The supplied image is STYLE REFERENCE ONLY, not an edit target: match its naturalistic hand-painted leaf/detail quality, gentle upper-left lighting and clean isolated cutout presentation, but create the new requested subject, not another copy of that bush. Camera: strictly vertical overhead, orthographic 90 degrees, as a board-game map sees the object, no horizon or front-facing elevation. Composition: one centred object, ample clear transparent padding, object fits entirely inside square canvas, no clipping. Detailed but readable at small game scale. Natural woodland colours, no cartoon outlines, no photo background, no text, no labels, no watermark, no white rim. Genuinely transparent alpha background, no rectangular ground tile, no surrounding scenery. No berries unless the requested subject is explicitly berries. Subject: one compact grouping of four differently sized grey granite rocks, overhead, no ground. Deliver only this asset. "
+  },
+  {
+    "id": "rocks_limestone_cluster",
+    "mode": "built-in image generation",
+    "transparent_background": true,
+    "styleReference": "berry_bush_round_empty",
+    "prompt": "Use case: stylized-concept. Asset type: ONE reusable transparent sprite for a flat top-down 2D woodland strategy game. The supplied image is STYLE REFERENCE ONLY, not an edit target: match its naturalistic hand-painted leaf/detail quality, gentle upper-left lighting and clean isolated cutout presentation, but create the new requested subject, not another copy of that bush. Camera: strictly vertical overhead, orthographic 90 degrees, as a board-game map sees the object, no horizon or front-facing elevation. Composition: one centred object, ample clear transparent padding, object fits entirely inside square canvas, no clipping. Detailed but readable at small game scale. Natural woodland colours, no cartoon outlines, no photo background, no text, no labels, no watermark, no white rim. Genuinely transparent alpha background, no rectangular ground tile, no surrounding scenery. No berries unless the requested subject is explicitly berries. Subject: one compact grouping of five pale weathered limestone rocks, overhead, no ground. Deliver only this asset. "
+  },
+  {
+    "id": "stone_stepping_flat",
+    "mode": "built-in image generation",
+    "transparent_background": true,
+    "styleReference": "berry_bush_round_empty",
+    "prompt": "Use case: stylized-concept. Asset type: ONE reusable transparent sprite for a flat top-down 2D woodland strategy game. The supplied image is STYLE REFERENCE ONLY, not an edit target: match its naturalistic hand-painted leaf/detail quality, gentle upper-left lighting and clean isolated cutout presentation, but create the new requested subject, not another copy of that bush. Camera: strictly vertical overhead, orthographic 90 degrees, as a board-game map sees the object, no horizon or front-facing elevation. Composition: one centred object, ample clear transparent padding, object fits entirely inside square canvas, no clipping. Detailed but readable at small game scale. Natural woodland colours, no cartoon outlines, no photo background, no text, no labels, no watermark, no white rim. Genuinely transparent alpha background, no rectangular ground tile, no surrounding scenery. No berries unless the requested subject is explicitly berries. Subject: one broad flat stepping stone with softly irregular edges and fine cracks, overhead. Deliver only this asset. "
+  },
+  {
+    "id": "pebbles_patch",
+    "mode": "built-in image generation",
+    "transparent_background": true,
+    "styleReference": "berry_bush_round_empty",
+    "prompt": "Use case: stylized-concept. Asset type: ONE reusable transparent sprite for a flat top-down 2D woodland strategy game. The supplied image is STYLE REFERENCE ONLY, not an edit target: match its naturalistic hand-painted leaf/detail quality, gentle upper-left lighting and clean isolated cutout presentation, but create the new requested subject, not another copy of that bush. Camera: strictly vertical overhead, orthographic 90 degrees, as a board-game map sees the object, no horizon or front-facing elevation. Composition: one centred object, ample clear transparent padding, object fits entirely inside square canvas, no clipping. Detailed but readable at small game scale. Natural woodland colours, no cartoon outlines, no photo background, no text, no labels, no watermark, no white rim. Genuinely transparent alpha background, no rectangular ground tile, no surrounding scenery. No berries unless the requested subject is explicitly berries. Subject: one small loose cluster of twelve rounded river pebbles, muted grey and cream, transparent spaces between stones, no ground. Deliver only this asset. "
+  },
+  {
+    "id": "rock_natural_arch",
+    "mode": "built-in image generation",
+    "transparent_background": true,
+    "styleReference": "berry_bush_round_empty",
+    "prompt": "Use case: stylized-concept. Asset type: ONE reusable transparent sprite for a flat top-down 2D woodland strategy game. The supplied image is STYLE REFERENCE ONLY, not an edit target: match its naturalistic hand-painted leaf/detail quality, gentle upper-left lighting and clean isolated cutout presentation, but create the new requested subject, not another copy of that bush. Camera: strictly vertical overhead, orthographic 90 degrees, as a board-game map sees the object, no horizon or front-facing elevation. Composition: one centred object, ample clear transparent padding, object fits entirely inside square canvas, no clipping. Detailed but readable at small game scale. Natural woodland colours, no cartoon outlines, no photo background, no text, no labels, no watermark, no white rim. Genuinely transparent alpha background, no rectangular ground tile, no surrounding scenery. No berries unless the requested subject is explicitly berries. Subject: one low natural stone arch formation viewed vertically from above, weathered grey stone with an open transparent centre gap. Deliver only this asset. "
+  },
+  {
+    "id": "rock_low_ridge",
+    "mode": "built-in image generation",
+    "transparent_background": true,
+    "styleReference": "berry_bush_round_empty",
+    "prompt": "Use case: stylized-concept. Asset type: ONE reusable transparent sprite for a flat top-down 2D woodland strategy game. The supplied image is STYLE REFERENCE ONLY, not an edit target: match its naturalistic hand-painted leaf/detail quality, gentle upper-left lighting and clean isolated cutout presentation, but create the new requested subject, not another copy of that bush. Camera: strictly vertical overhead, orthographic 90 degrees, as a board-game map sees the object, no horizon or front-facing elevation. Composition: one centred object, ample clear transparent padding, object fits entirely inside square canvas, no clipping. Detailed but readable at small game scale. Natural woodland colours, no cartoon outlines, no photo background, no text, no labels, no watermark, no white rim. Genuinely transparent alpha background, no rectangular ground tile, no surrounding scenery. No berries unless the requested subject is explicitly berries. Subject: one short irregular low rocky ridge in plan view, grey stone crest with subtle moss, horizontal elongated footprint, no terrain base. Deliver only this asset. "
+  },
+  {
+    "id": "reeds_clump",
+    "mode": "built-in image generation",
+    "transparent_background": true,
+    "styleReference": "berry_bush_round_empty",
+    "prompt": "Use case: stylized-concept. Asset type: ONE reusable transparent sprite for a flat top-down 2D woodland strategy game. The supplied image is STYLE REFERENCE ONLY, not an edit target: match its naturalistic hand-painted leaf/detail quality, gentle upper-left lighting and clean isolated cutout presentation, but create the new requested subject, not another copy of that bush. Camera: strictly vertical overhead, orthographic 90 degrees, as a board-game map sees the object, no horizon or front-facing elevation. Composition: one centred object, ample clear transparent padding, object fits entirely inside square canvas, no clipping. Detailed but readable at small game scale. Natural woodland colours, no cartoon outlines, no photo background, no text, no labels, no watermark, no white rim. Genuinely transparent alpha background, no rectangular ground tile, no surrounding scenery. No berries unless the requested subject is explicitly berries. Subject: one clump of tall marsh reeds seen overhead, slender olive-green leaves radiating naturally, no ground. Deliver only this asset. "
+  },
+  {
+    "id": "cattails_clump",
+    "mode": "built-in image generation",
+    "transparent_background": true,
+    "styleReference": "berry_bush_round_empty",
+    "prompt": "Use case: stylized-concept. Asset type: ONE reusable transparent sprite for a flat top-down 2D woodland strategy game. The supplied image is STYLE REFERENCE ONLY, not an edit target: match its naturalistic hand-painted leaf/detail quality, gentle upper-left lighting and clean isolated cutout presentation, but create the new requested subject, not another copy of that bush. Camera: strictly vertical overhead, orthographic 90 degrees, as a board-game map sees the object, no horizon or front-facing elevation. Composition: one centred object, ample clear transparent padding, object fits entirely inside square canvas, no clipping. Detailed but readable at small game scale. Natural woodland colours, no cartoon outlines, no photo background, no text, no labels, no watermark, no white rim. Genuinely transparent alpha background, no rectangular ground tile, no surrounding scenery. No berries unless the requested subject is explicitly berries. Subject: one small cattail clump seen overhead, slender green leaves and a few brown seed heads, no ground. Deliver only this asset. "
+  },
+  {
+    "id": "fern_clump",
+    "mode": "built-in image generation",
+    "transparent_background": true,
+    "styleReference": "berry_bush_round_empty",
+    "prompt": "Use case: stylized-concept. Asset type: ONE reusable transparent sprite for a flat top-down 2D woodland strategy game. The supplied image is STYLE REFERENCE ONLY, not an edit target: match its naturalistic hand-painted leaf/detail quality, gentle upper-left lighting and clean isolated cutout presentation, but create the new requested subject, not another copy of that bush. Camera: strictly vertical overhead, orthographic 90 degrees, as a board-game map sees the object, no horizon or front-facing elevation. Composition: one centred object, ample clear transparent padding, object fits entirely inside square canvas, no clipping. Detailed but readable at small game scale. Natural woodland colours, no cartoon outlines, no photo background, no text, no labels, no watermark, no white rim. Genuinely transparent alpha background, no rectangular ground tile, no surrounding scenery. No berries unless the requested subject is explicitly berries. Subject: one woodland fern rosette viewed directly overhead, detailed curved fronds, no ground. Deliver only this asset. "
+  },
+  {
+    "id": "grass_tuft",
+    "mode": "built-in image generation",
+    "transparent_background": true,
+    "styleReference": "berry_bush_round_empty",
+    "prompt": "Use case: stylized-concept. Asset type: ONE reusable transparent sprite for a flat top-down 2D woodland strategy game. The supplied image is STYLE REFERENCE ONLY, not an edit target: match its naturalistic hand-painted leaf/detail quality, gentle upper-left lighting and clean isolated cutout presentation, but create the new requested subject, not another copy of that bush. Camera: strictly vertical overhead, orthographic 90 degrees, as a board-game map sees the object, no horizon or front-facing elevation. Composition: one centred object, ample clear transparent padding, object fits entirely inside square canvas, no clipping. Detailed but readable at small game scale. Natural woodland colours, no cartoon outlines, no photo background, no text, no labels, no watermark, no white rim. Genuinely transparent alpha background, no rectangular ground tile, no surrounding scenery. No berries unless the requested subject is explicitly berries. Subject: one irregular tuft of fine long meadow grass seen overhead, varied green blades, no ground. Deliver only this asset. "
+  },
+  {
+    "id": "lilypad_single",
+    "mode": "built-in image generation",
+    "transparent_background": true,
+    "styleReference": "berry_bush_round_empty",
+    "prompt": "Use case: stylized-concept. Asset type: ONE reusable transparent sprite for a flat top-down 2D woodland strategy game. The supplied image is STYLE REFERENCE ONLY, not an edit target: match its naturalistic hand-painted leaf/detail quality, gentle upper-left lighting and clean isolated cutout presentation, but create the new requested subject, not another copy of that bush. Camera: strictly vertical overhead, orthographic 90 degrees, as a board-game map sees the object, no horizon or front-facing elevation. Composition: one centred object, ample clear transparent padding, object fits entirely inside square canvas, no clipping. Detailed but readable at small game scale. Natural woodland colours, no cartoon outlines, no photo background, no text, no labels, no watermark, no white rim. Genuinely transparent alpha background, no rectangular ground tile, no surrounding scenery. No berries unless the requested subject is explicitly berries. Subject: one round green floating lily pad seen directly overhead, natural radial veins and a small notch, no water. Deliver only this asset. "
+  },
+  {
+    "id": "lilypad_cluster",
+    "mode": "built-in image generation",
+    "transparent_background": true,
+    "styleReference": "berry_bush_round_empty",
+    "prompt": "Use case: stylized-concept. Asset type: ONE reusable transparent sprite for a flat top-down 2D woodland strategy game. The supplied image is STYLE REFERENCE ONLY, not an edit target: match its naturalistic hand-painted leaf/detail quality, gentle upper-left lighting and clean isolated cutout presentation, but create the new requested subject, not another copy of that bush. Camera: strictly vertical overhead, orthographic 90 degrees, as a board-game map sees the object, no horizon or front-facing elevation. Composition: one centred object, ample clear transparent padding, object fits entirely inside square canvas, no clipping. Detailed but readable at small game scale. Natural woodland colours, no cartoon outlines, no photo background, no text, no labels, no watermark, no white rim. Genuinely transparent alpha background, no rectangular ground tile, no surrounding scenery. No berries unless the requested subject is explicitly berries. Subject: one cluster of four overlapping green lily pads seen overhead, varied sizes, no water. Deliver only this asset. "
+  },
+  {
+    "id": "waterlily_flower",
+    "mode": "built-in image generation",
+    "transparent_background": true,
+    "styleReference": "berry_bush_round_empty",
+    "prompt": "Use case: stylized-concept. Asset type: ONE reusable transparent sprite for a flat top-down 2D woodland strategy game. The supplied image is STYLE REFERENCE ONLY, not an edit target: match its naturalistic hand-painted leaf/detail quality, gentle upper-left lighting and clean isolated cutout presentation, but create the new requested subject, not another copy of that bush. Camera: strictly vertical overhead, orthographic 90 degrees, as a board-game map sees the object, no horizon or front-facing elevation. Composition: one centred object, ample clear transparent padding, object fits entirely inside square canvas, no clipping. Detailed but readable at small game scale. Natural woodland colours, no cartoon outlines, no photo background, no text, no labels, no watermark, no white rim. Genuinely transparent alpha background, no rectangular ground tile, no surrounding scenery. No berries unless the requested subject is explicitly berries. Subject: one pale cream and soft pink waterlily flower on a small round green pad, viewed overhead, no water. Deliver only this asset. "
+  },
+  {
+    "id": "driftwood",
+    "mode": "built-in image generation",
+    "transparent_background": true,
+    "styleReference": "berry_bush_round_empty",
+    "prompt": "Use case: stylized-concept. Asset type: ONE reusable transparent sprite for a flat top-down 2D woodland strategy game. The supplied image is STYLE REFERENCE ONLY, not an edit target: match its naturalistic hand-painted leaf/detail quality, gentle upper-left lighting and clean isolated cutout presentation, but create the new requested subject, not another copy of that bush. Camera: strictly vertical overhead, orthographic 90 degrees, as a board-game map sees the object, no horizon or front-facing elevation. Composition: one centred object, ample clear transparent padding, object fits entirely inside square canvas, no clipping. Detailed but readable at small game scale. Natural woodland colours, no cartoon outlines, no photo background, no text, no labels, no watermark, no white rim. Genuinely transparent alpha background, no rectangular ground tile, no surrounding scenery. No berries unless the requested subject is explicitly berries. Subject: one smooth pale driftwood branch with two irregular forks, viewed overhead, no beach or ground. Deliver only this asset. "
+  },
+  {
+    "id": "supply_sticks",
+    "mode": "built-in image generation",
+    "transparent_background": true,
+    "styleReference": "berry_bush_round_empty",
+    "prompt": "Use case: stylized-concept. Asset type: ONE reusable transparent sprite for a flat top-down 2D woodland strategy game. The supplied image is STYLE REFERENCE ONLY, not an edit target: match its naturalistic hand-painted leaf/detail quality, gentle upper-left lighting and clean isolated cutout presentation, but create the new requested subject, not another copy of that bush. Camera: strictly vertical overhead, orthographic 90 degrees, as a board-game map sees the object, no horizon or front-facing elevation. Composition: one centred object, ample clear transparent padding, object fits entirely inside square canvas, no clipping. Detailed but readable at small game scale. Natural woodland colours, no cartoon outlines, no photo background, no text, no labels, no watermark, no white rim. Genuinely transparent alpha background, no rectangular ground tile, no surrounding scenery. No berries unless the requested subject is explicitly berries. Subject: one small clearly readable pile of ten dry straight wooden sticks, overhead, no ground. Deliver only this asset. "
+  },
+  {
+    "id": "supply_stones",
+    "mode": "built-in image generation",
+    "transparent_background": true,
+    "styleReference": "berry_bush_round_empty",
+    "prompt": "Use case: stylized-concept. Asset type: ONE reusable transparent sprite for a flat top-down 2D woodland strategy game. The supplied image is STYLE REFERENCE ONLY, not an edit target: match its naturalistic hand-painted leaf/detail quality, gentle upper-left lighting and clean isolated cutout presentation, but create the new requested subject, not another copy of that bush. Camera: strictly vertical overhead, orthographic 90 degrees, as a board-game map sees the object, no horizon or front-facing elevation. Composition: one centred object, ample clear transparent padding, object fits entirely inside square canvas, no clipping. Detailed but readable at small game scale. Natural woodland colours, no cartoon outlines, no photo background, no text, no labels, no watermark, no white rim. Genuinely transparent alpha background, no rectangular ground tile, no surrounding scenery. No berries unless the requested subject is explicitly berries. Subject: one small clearly readable pile of twenty small throwable stones, overhead, no ground. Deliver only this asset. "
+  },
+  {
+    "id": "trap_armed",
+    "mode": "built-in image generation",
+    "transparent_background": true,
+    "styleReference": "berry_bush_round_empty",
+    "prompt": "Use case: stylized-concept. Asset type: ONE reusable transparent sprite for a flat top-down 2D woodland strategy game. The supplied image is STYLE REFERENCE ONLY, not an edit target: match its naturalistic hand-painted leaf/detail quality, gentle upper-left lighting and clean isolated cutout presentation, but create the new requested subject, not another copy of that bush. Camera: strictly vertical overhead, orthographic 90 degrees, as a board-game map sees the object, no horizon or front-facing elevation. Composition: one centred object, ample clear transparent padding, object fits entirely inside square canvas, no clipping. Detailed but readable at small game scale. Natural woodland colours, no cartoon outlines, no photo background, no text, no labels, no watermark, no white rim. Genuinely transparent alpha background, no rectangular ground tile, no surrounding scenery. No berries unless the requested subject is explicitly berries. Subject: one small stylized mechanical woodland trap in armed open state, subdued metal spring and open curved jaws, no bait, no people, no gore, overhead. Deliver only this asset. "
+  },
+  {
+    "id": "trap_sprung",
+    "mode": "built-in image generation",
+    "transparent_background": true,
+    "styleReference": "berry_bush_round_empty",
+    "prompt": "Use case: stylized-concept. Asset type: ONE reusable transparent sprite for a flat top-down 2D woodland strategy game. The supplied image is STYLE REFERENCE ONLY, not an edit target: match its naturalistic hand-painted leaf/detail quality, gentle upper-left lighting and clean isolated cutout presentation, but create the new requested subject, not another copy of that bush. Camera: strictly vertical overhead, orthographic 90 degrees, as a board-game map sees the object, no horizon or front-facing elevation. Composition: one centred object, ample clear transparent padding, object fits entirely inside square canvas, no clipping. Detailed but readable at small game scale. Natural woodland colours, no cartoon outlines, no photo background, no text, no labels, no watermark, no white rim. Genuinely transparent alpha background, no rectangular ground tile, no surrounding scenery. No berries unless the requested subject is explicitly berries. Subject: one small stylized mechanical woodland trap in snapped closed state, subdued metal spring and closed curved jaws, no people, no gore, overhead. Deliver only this asset. "
+  },
+  {
+    "id": "drone_topdown",
+    "mode": "built-in image generation",
+    "transparent_background": true,
+    "styleReference": "berry_bush_round_empty",
+    "prompt": "Use case: stylized-concept. Asset type: ONE reusable transparent sprite for a flat top-down 2D woodland strategy game. The supplied image is STYLE REFERENCE ONLY, not an edit target: match its naturalistic hand-painted leaf/detail quality, gentle upper-left lighting and clean isolated cutout presentation, but create the new requested subject, not another copy of that bush. Camera: strictly vertical overhead, orthographic 90 degrees, as a board-game map sees the object, no horizon or front-facing elevation. Composition: one centred object, ample clear transparent padding, object fits entirely inside square canvas, no clipping. Detailed but readable at small game scale. Natural woodland colours, no cartoon outlines, no photo background, no text, no labels, no watermark, no white rim. Genuinely transparent alpha background, no rectangular ground tile, no surrounding scenery. No berries unless the requested subject is explicitly berries. Subject: one small friendly four-rotor berry courier drone seen directly overhead, neutral cream body with muted blue trim, four circular rotor guards, no text, no ground. Deliver only this asset. "
+  },
+  {
+    "id": "drone_landing_pad",
+    "mode": "built-in image generation",
+    "transparent_background": true,
+    "styleReference": "berry_bush_round_empty",
+    "prompt": "Use case: stylized-concept. Asset type: ONE reusable transparent sprite for a flat top-down 2D woodland strategy game. The supplied image is STYLE REFERENCE ONLY, not an edit target: match its naturalistic hand-painted leaf/detail quality, gentle upper-left lighting and clean isolated cutout presentation, but create the new requested subject, not another copy of that bush. Camera: strictly vertical overhead, orthographic 90 degrees, as a board-game map sees the object, no horizon or front-facing elevation. Composition: one centred object, ample clear transparent padding, object fits entirely inside square canvas, no clipping. Detailed but readable at small game scale. Natural woodland colours, no cartoon outlines, no photo background, no text, no labels, no watermark, no white rim. Genuinely transparent alpha background, no rectangular ground tile, no surrounding scenery. No berries unless the requested subject is explicitly berries. Subject: one small round woodland drone landing pad seen overhead, weathered wood outer ring, neutral metal centre with a simple ring marking, no letters or text. Deliver only this asset. "
+  },
+  {
+    "id": "safe_platform_locked",
+    "mode": "built-in image generation",
+    "transparent_background": true,
+    "styleReference": "berry_bush_round_empty",
+    "prompt": "Use case: stylized-concept. Asset type: ONE reusable transparent sprite for a flat top-down 2D woodland strategy game. The supplied image is STYLE REFERENCE ONLY, not an edit target: match its naturalistic hand-painted leaf/detail quality, gentle upper-left lighting and clean isolated cutout presentation, but create the new requested subject, not another copy of that bush. Camera: strictly vertical overhead, orthographic 90 degrees, as a board-game map sees the object, no horizon or front-facing elevation. Composition: one centred object, ample clear transparent padding, object fits entirely inside square canvas, no clipping. Detailed but readable at small game scale. Natural woodland colours, no cartoon outlines, no photo background, no text, no labels, no watermark, no white rim. Genuinely transparent alpha background, no rectangular ground tile, no surrounding scenery. No berries unless the requested subject is explicitly berries. Subject: one circular safe refuge platform seen strictly overhead, pale stone floor inside a CLOSED circular segmented glass enclosure, blue-grey glass doors form a complete perimeter ring, no person, no ground. Deliver only this asset. "
+  },
+  {
+    "id": "safe_platform_open",
+    "mode": "built-in image generation",
+    "transparent_background": true,
+    "styleReference": "berry_bush_round_empty",
+    "prompt": "Use case: stylized-concept. Asset type: ONE reusable transparent sprite for a flat top-down 2D woodland strategy game. The supplied image is STYLE REFERENCE ONLY, not an edit target: match its naturalistic hand-painted leaf/detail quality, gentle upper-left lighting and clean isolated cutout presentation, but create the new requested subject, not another copy of that bush. Camera: strictly vertical overhead, orthographic 90 degrees, as a board-game map sees the object, no horizon or front-facing elevation. Composition: one centred object, ample clear transparent padding, object fits entirely inside square canvas, no clipping. Detailed but readable at small game scale. Natural woodland colours, no cartoon outlines, no photo background, no text, no labels, no watermark, no white rim. Genuinely transparent alpha background, no rectangular ground tile, no surrounding scenery. No berries unless the requested subject is explicitly berries. Subject: one circular safe refuge platform seen strictly overhead, pale stone floor inside a circular glass enclosure whose curved door panels have retracted to leave wide entrances all around the perimeter, no person, no ground. Deliver only this asset. "
+  },
+  {
+    "id": "campfire_unlit",
+    "mode": "built-in image generation",
+    "transparent_background": true,
+    "styleReference": "berry_bush_round_empty",
+    "prompt": "Use case: stylized-concept. Asset type: ONE reusable transparent sprite for a flat top-down 2D woodland strategy game. The supplied image is STYLE REFERENCE ONLY, not an edit target: match its naturalistic hand-painted leaf/detail quality, gentle upper-left lighting and clean isolated cutout presentation, but create the new requested subject, not another copy of that bush. Camera: strictly vertical overhead, orthographic 90 degrees, as a board-game map sees the object, no horizon or front-facing elevation. Composition: one centred object, ample clear transparent padding, object fits entirely inside square canvas, no clipping. Detailed but readable at small game scale. Natural woodland colours, no cartoon outlines, no photo background, no text, no labels, no watermark, no white rim. Genuinely transparent alpha background, no rectangular ground tile, no surrounding scenery. No berries unless the requested subject is explicitly berries. Subject: one small unlit campfire ring of stones surrounding arranged dry firewood, overhead, no ground. Deliver only this asset. "
+  },
+  {
+    "id": "campfire_lit",
+    "mode": "built-in image generation",
+    "transparent_background": true,
+    "styleReference": "berry_bush_round_empty",
+    "prompt": "Use case: stylized-concept. Asset type: ONE reusable transparent sprite for a flat top-down 2D woodland strategy game. The supplied image is STYLE REFERENCE ONLY, not an edit target: match its naturalistic hand-painted leaf/detail quality, gentle upper-left lighting and clean isolated cutout presentation, but create the new requested subject, not another copy of that bush. Camera: strictly vertical overhead, orthographic 90 degrees, as a board-game map sees the object, no horizon or front-facing elevation. Composition: one centred object, ample clear transparent padding, object fits entirely inside square canvas, no clipping. Detailed but readable at small game scale. Natural woodland colours, no cartoon outlines, no photo background, no text, no labels, no watermark, no white rim. Genuinely transparent alpha background, no rectangular ground tile, no surrounding scenery. No berries unless the requested subject is explicitly berries. Subject: one small lit campfire ring of stones surrounding burning firewood, warm small flames visible from overhead, no ground. Deliver only this asset. "
+  },
+  {
+    "id": "tent_small",
+    "mode": "built-in image generation",
+    "transparent_background": true,
+    "styleReference": "berry_bush_round_empty",
+    "prompt": "Use case: stylized-concept. Asset type: ONE reusable transparent sprite for a flat top-down 2D woodland strategy game. The supplied image is STYLE REFERENCE ONLY, not an edit target: match its naturalistic hand-painted leaf/detail quality, gentle upper-left lighting and clean isolated cutout presentation, but create the new requested subject, not another copy of that bush. Camera: strictly vertical overhead, orthographic 90 degrees, as a board-game map sees the object, no horizon or front-facing elevation. Composition: one centred object, ample clear transparent padding, object fits entirely inside square canvas, no clipping. Detailed but readable at small game scale. Natural woodland colours, no cartoon outlines, no photo background, no text, no labels, no watermark, no white rim. Genuinely transparent alpha background, no rectangular ground tile, no surrounding scenery. No berries unless the requested subject is explicitly berries. Subject: one small woodland canvas tent seen directly overhead, muted olive and tan canvas, taut roof and tiny guy ropes, no campsite ground. Deliver only this asset. "
+  },
+  {
+    "id": "well_stone",
+    "mode": "built-in image generation",
+    "transparent_background": true,
+    "styleReference": "berry_bush_round_empty",
+    "prompt": "Use case: stylized-concept. Asset type: ONE reusable transparent sprite for a flat top-down 2D woodland strategy game. The supplied image is STYLE REFERENCE ONLY, not an edit target: match its naturalistic hand-painted leaf/detail quality, gentle upper-left lighting and clean isolated cutout presentation, but create the new requested subject, not another copy of that bush. Camera: strictly vertical overhead, orthographic 90 degrees, as a board-game map sees the object, no horizon or front-facing elevation. Composition: one centred object, ample clear transparent padding, object fits entirely inside square canvas, no clipping. Detailed but readable at small game scale. Natural woodland colours, no cartoon outlines, no photo background, no text, no labels, no watermark, no white rim. Genuinely transparent alpha background, no rectangular ground tile, no surrounding scenery. No berries unless the requested subject is explicitly berries. Subject: one old round stone well seen directly overhead, stone circular rim, dark centre, rustic wooden crossbeam, no ground. Deliver only this asset. "
+  },
+  {
+    "id": "wall_ruined",
+    "mode": "built-in image generation",
+    "transparent_background": true,
+    "styleReference": "berry_bush_round_empty",
+    "prompt": "Use case: stylized-concept. Asset type: ONE reusable transparent sprite for a flat top-down 2D woodland strategy game. The supplied image is STYLE REFERENCE ONLY, not an edit target: match its naturalistic hand-painted leaf/detail quality, gentle upper-left lighting and clean isolated cutout presentation, but create the new requested subject, not another copy of that bush. Camera: strictly vertical overhead, orthographic 90 degrees, as a board-game map sees the object, no horizon or front-facing elevation. Composition: one centred object, ample clear transparent padding, object fits entirely inside square canvas, no clipping. Detailed but readable at small game scale. Natural woodland colours, no cartoon outlines, no photo background, no text, no labels, no watermark, no white rim. Genuinely transparent alpha background, no rectangular ground tile, no surrounding scenery. No berries unless the requested subject is explicitly berries. Subject: one short L-shaped ruined mossy stone wall in overhead plan, broken ends and a few adjacent fallen blocks, no ground. Deliver only this asset. "
+  },
+  {
+    "id": "signpost_wood",
+    "mode": "built-in image generation",
+    "transparent_background": true,
+    "styleReference": "berry_bush_round_empty",
+    "prompt": "Use case: stylized-concept. Asset type: ONE reusable transparent sprite for a flat top-down 2D woodland strategy game. The supplied image is STYLE REFERENCE ONLY, not an edit target: match its naturalistic hand-painted leaf/detail quality, gentle upper-left lighting and clean isolated cutout presentation, but create the new requested subject, not another copy of that bush. Camera: strictly vertical overhead, orthographic 90 degrees, as a board-game map sees the object, no horizon or front-facing elevation. Composition: one centred object, ample clear transparent padding, object fits entirely inside square canvas, no clipping. Detailed but readable at small game scale. Natural woodland colours, no cartoon outlines, no photo background, no text, no labels, no watermark, no white rim. Genuinely transparent alpha background, no rectangular ground tile, no surrounding scenery. No berries unless the requested subject is explicitly berries. Subject: one rustic wooden signpost viewed mostly from overhead, two blank wooden directional boards, no lettering, no ground. Deliver only this asset. "
+  },
+  {
+    "id": "fence_gate_wood",
+    "mode": "built-in image generation",
+    "transparent_background": true,
+    "styleReference": "berry_bush_round_empty",
+    "prompt": "Use case: stylized-concept. Asset type: ONE reusable transparent sprite for a flat top-down 2D woodland strategy game. The supplied image is STYLE REFERENCE ONLY, not an edit target: match its naturalistic hand-painted leaf/detail quality, gentle upper-left lighting and clean isolated cutout presentation, but create the new requested subject, not another copy of that bush. Camera: strictly vertical overhead, orthographic 90 degrees, as a board-game map sees the object, no horizon or front-facing elevation. Composition: one centred object, ample clear transparent padding, object fits entirely inside square canvas, no clipping. Detailed but readable at small game scale. Natural woodland colours, no cartoon outlines, no photo background, no text, no labels, no watermark, no white rim. Genuinely transparent alpha background, no rectangular ground tile, no surrounding scenery. No berries unless the requested subject is explicitly berries. Subject: one small rustic wooden fence gateway in overhead plan, two short fence wings and an open central gate, no ground. Deliver only this asset. "
+  },
+  {
+    "id": "crate_stack",
+    "mode": "built-in image generation",
+    "transparent_background": true,
+    "styleReference": "berry_bush_round_empty",
+    "prompt": "Use case: stylized-concept. Asset type: ONE reusable transparent sprite for a flat top-down 2D woodland strategy game. The supplied image is STYLE REFERENCE ONLY, not an edit target: match its naturalistic hand-painted leaf/detail quality, gentle upper-left lighting and clean isolated cutout presentation, but create the new requested subject, not another copy of that bush. Camera: strictly vertical overhead, orthographic 90 degrees, as a board-game map sees the object, no horizon or front-facing elevation. Composition: one centred object, ample clear transparent padding, object fits entirely inside square canvas, no clipping. Detailed but readable at small game scale. Natural woodland colours, no cartoon outlines, no photo background, no text, no labels, no watermark, no white rim. Genuinely transparent alpha background, no rectangular ground tile, no surrounding scenery. No berries unless the requested subject is explicitly berries. Subject: one small grouping of three weathered wooden crates and one tiny barrel seen directly overhead, no ground. Deliver only this asset. "
+  }
+]

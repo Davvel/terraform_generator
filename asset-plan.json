@@ -1,0 +1,705 @@
+{
+  "paletteVersion": "berry-palette-v1",
+  "assets": [
+    {
+      "number": 1,
+      "id": "berry_bush_round_empty",
+      "category": "berry_hosts",
+      "subject": "round medium-green berry bush with natural twig openings, absolutely no fruit",
+      "worldSizeHint": 90
+    },
+    {
+      "number": 2,
+      "id": "berry_bush_spreading_empty",
+      "category": "berry_hosts",
+      "subject": "wide spreading light-green berry bush with branching lobes, absolutely no fruit",
+      "worldSizeHint": 110
+    },
+    {
+      "number": 3,
+      "id": "berry_bush_dark_empty",
+      "category": "berry_hosts",
+      "subject": "dense dark-green berry bush with small glossy leaves, absolutely no fruit",
+      "worldSizeHint": 95
+    },
+    {
+      "number": 4,
+      "id": "berry_bramble_empty",
+      "category": "berry_hosts",
+      "subject": "low tangled thorny bramble with serrated leaves, absolutely no fruit",
+      "worldSizeHint": 100
+    },
+    {
+      "number": 5,
+      "id": "berry_gooseberry_empty",
+      "category": "berry_hosts",
+      "subject": "gooseberry bush with lobed leaves and sparse woody twigs, absolutely no fruit",
+      "worldSizeHint": 85
+    },
+    {
+      "number": 6,
+      "id": "berry_bush_sparse_empty",
+      "category": "berry_hosts",
+      "subject": "sparse irregular berry bush with exposed brown twigs between leaf clusters, absolutely no fruit",
+      "worldSizeHint": 80
+    },
+    {
+      "number": 7,
+      "id": "berry_tree_round_empty",
+      "category": "berry_hosts",
+      "subject": "small round berry-bearing tree canopy with visible branch gaps, absolutely no fruit",
+      "worldSizeHint": 130
+    },
+    {
+      "number": 8,
+      "id": "berry_tree_upright_empty",
+      "category": "berry_hosts",
+      "subject": "small slender berry tree canopy with oval footprint and fine leaves, absolutely no fruit",
+      "worldSizeHint": 120
+    },
+    {
+      "number": 9,
+      "id": "berry_tree_young_empty",
+      "category": "berry_hosts",
+      "subject": "young compact berry tree with open leaves and delicate branches, absolutely no fruit",
+      "worldSizeHint": 100
+    },
+    {
+      "number": 10,
+      "id": "berry_tree_spreading_empty",
+      "category": "berry_hosts",
+      "subject": "broad mature berry tree crown with three leafy lobes, absolutely no fruit",
+      "worldSizeHint": 160
+    },
+    {
+      "number": 11,
+      "id": "berry_tree_gnarled_empty",
+      "category": "berry_hosts",
+      "subject": "old gnarled berry tree with twisting branch openings and mossy foliage, absolutely no fruit",
+      "worldSizeHint": 150
+    },
+    {
+      "number": 12,
+      "id": "berry_tree_autumn_empty",
+      "category": "berry_hosts",
+      "subject": "small berry tree with golden-green autumn leaves, absolutely no fruit",
+      "worldSizeHint": 130
+    },
+    {
+      "number": 13,
+      "id": "berries_currant_green",
+      "category": "berry_overlays",
+      "subject": "one small detached cluster of eight tiny round unripe green currant berries; fruit only, no leaves, no branch, no bush",
+      "worldSizeHint": 22
+    },
+    {
+      "number": 14,
+      "id": "berries_currant_ripe",
+      "category": "berry_overlays",
+      "subject": "one small detached cluster of eight tiny glossy ripe scarlet red currant berries; fruit only, no leaves, no branch, no bush",
+      "worldSizeHint": 22
+    },
+    {
+      "number": 15,
+      "id": "berries_blueberry_green",
+      "category": "berry_overlays",
+      "subject": "one small detached cluster of six round unripe pale-green blueberries; fruit only, no leaves, no branch, no bush",
+      "worldSizeHint": 25
+    },
+    {
+      "number": 16,
+      "id": "berries_blueberry_ripe",
+      "category": "berry_overlays",
+      "subject": "one small detached cluster of six dusky ripe blue blueberries with tiny crown marks; fruit only, no leaves, no branch, no bush",
+      "worldSizeHint": 25
+    },
+    {
+      "number": 17,
+      "id": "berries_blackberry_green",
+      "category": "berry_overlays",
+      "subject": "one small detached cluster of four unripe green blackberries with tiny drupelets; fruit only, no leaves, no branch, no bush",
+      "worldSizeHint": 28
+    },
+    {
+      "number": 18,
+      "id": "berries_blackberry_ripe",
+      "category": "berry_overlays",
+      "subject": "one small detached cluster of four ripe purple-black blackberries with tiny drupelets; fruit only, no leaves, no branch, no bush",
+      "worldSizeHint": 28
+    },
+    {
+      "number": 19,
+      "id": "berries_raspberry_green",
+      "category": "berry_overlays",
+      "subject": "one small detached cluster of five immature pale-green raspberries with fine drupelets; fruit only, no leaves, no branch, no bush",
+      "worldSizeHint": 25
+    },
+    {
+      "number": 20,
+      "id": "berries_raspberry_ripe",
+      "category": "berry_overlays",
+      "subject": "one small detached cluster of five ripe warm red raspberries with fine drupelets; fruit only, no leaves, no branch, no bush",
+      "worldSizeHint": 25
+    },
+    {
+      "number": 21,
+      "id": "berries_gooseberry_green",
+      "category": "berry_overlays",
+      "subject": "one small detached cluster of five unripe green gooseberries with faint stripes; fruit only, no leaves, no branch, no bush",
+      "worldSizeHint": 27
+    },
+    {
+      "number": 22,
+      "id": "berries_gooseberry_ripe",
+      "category": "berry_overlays",
+      "subject": "one small detached cluster of five ripe ruby-purple gooseberries with faint stripes; fruit only, no leaves, no branch, no bush",
+      "worldSizeHint": 27
+    },
+    {
+      "number": 23,
+      "id": "berries_gold_green",
+      "category": "berry_overlays",
+      "subject": "one small detached cluster of seven unripe green round berries for a fictional golden berry variety; fruit only, no leaves, no branch, no bush",
+      "worldSizeHint": 24
+    },
+    {
+      "number": 24,
+      "id": "berries_gold_ripe",
+      "category": "berry_overlays",
+      "subject": "one small detached cluster of seven ripe golden-yellow round berries for a fictional golden berry variety; fruit only, no leaves, no branch, no bush",
+      "worldSizeHint": 24
+    },
+    {
+      "number": 25,
+      "id": "tree_oak",
+      "category": "trees",
+      "subject": "broad mature oak canopy with deep green lobed leaves",
+      "worldSizeHint": 180
+    },
+    {
+      "number": 26,
+      "id": "tree_birch",
+      "category": "trees",
+      "subject": "airy birch canopy with pale green leaves and glimpses of white branches",
+      "worldSizeHint": 150
+    },
+    {
+      "number": 27,
+      "id": "tree_willow",
+      "category": "trees",
+      "subject": "spreading willow canopy with drooping narrow green leaf masses",
+      "worldSizeHint": 190
+    },
+    {
+      "number": 28,
+      "id": "tree_pine",
+      "category": "trees",
+      "subject": "Scots pine crown with irregular tufted needle clusters",
+      "worldSizeHint": 155
+    },
+    {
+      "number": 29,
+      "id": "tree_spruce",
+      "category": "trees",
+      "subject": "dense radial spruce seen from directly overhead, dark green needle whorls",
+      "worldSizeHint": 150
+    },
+    {
+      "number": 30,
+      "id": "tree_maple_autumn",
+      "category": "trees",
+      "subject": "maple crown with glowing orange and red autumn leaves",
+      "worldSizeHint": 175
+    },
+    {
+      "number": 31,
+      "id": "tree_beech_autumn",
+      "category": "trees",
+      "subject": "beech crown with warm copper and amber leaves",
+      "worldSizeHint": 170
+    },
+    {
+      "number": 32,
+      "id": "tree_dead_snag",
+      "category": "trees",
+      "subject": "dead standing tree seen from overhead, a clear radial pattern of weathered bare branches, no leaves",
+      "worldSizeHint": 140
+    },
+    {
+      "number": 33,
+      "id": "tree_sapling",
+      "category": "trees",
+      "subject": "small young leafy sapling crown with delicate spring foliage",
+      "worldSizeHint": 75
+    },
+    {
+      "number": 34,
+      "id": "tree_rowan_empty",
+      "category": "trees",
+      "subject": "rowan crown with fine pinnate leaves, no fruit or berries",
+      "worldSizeHint": 145
+    },
+    {
+      "number": 35,
+      "id": "tree_cypress",
+      "category": "trees",
+      "subject": "compact Mediterranean cypress crown seen straight overhead, dark fine evergreen texture",
+      "worldSizeHint": 110
+    },
+    {
+      "number": 36,
+      "id": "tree_larch",
+      "category": "trees",
+      "subject": "larch crown with soft golden-green needle tufts and open branching",
+      "worldSizeHint": 150
+    },
+    {
+      "number": 37,
+      "id": "cabin_moss_roof",
+      "category": "buildings",
+      "subject": "small rustic log cabin roof plan, weathered wooden shingles with moss, stone chimney, tiny doorstep; top-down roof is dominant, no visible tall front wall",
+      "worldSizeHint": 220
+    },
+    {
+      "number": 38,
+      "id": "cabin_shingle_roof",
+      "category": "buildings",
+      "subject": "small cosy log cabin roof plan with honey-brown wood shingles and a stone chimney; top-down roof dominant",
+      "worldSizeHint": 220
+    },
+    {
+      "number": 39,
+      "id": "cabin_red_roof",
+      "category": "buildings",
+      "subject": "small log cabin roof plan with muted terracotta-red tiles, stone chimney and tiny wood entry steps; top-down roof dominant",
+      "worldSizeHint": 220
+    },
+    {
+      "number": 40,
+      "id": "cabin_dark_roof",
+      "category": "buildings",
+      "subject": "compact forester log cabin roof plan with dark slate roof and a little covered porch; top-down roof dominant",
+      "worldSizeHint": 220
+    },
+    {
+      "number": 41,
+      "id": "cabin_ruined",
+      "category": "buildings",
+      "subject": "abandoned partly collapsed log cabin roof plan, exposed rafters and broken mossy stone foundation; top-down",
+      "worldSizeHint": 230
+    },
+    {
+      "number": 42,
+      "id": "building_toolshed",
+      "category": "buildings",
+      "subject": "small wooden tool shed roof plan with patched plank roof and tiny stacked firewood at one side; top-down",
+      "worldSizeHint": 150
+    },
+    {
+      "number": 43,
+      "id": "building_guard_hut",
+      "category": "buildings",
+      "subject": "tiny woodland guard hut roof plan with green metal roof, small external lantern, visible little doorway canopy; top-down",
+      "worldSizeHint": 145
+    },
+    {
+      "number": 44,
+      "id": "building_barn",
+      "category": "buildings",
+      "subject": "small old timber barn roof plan with weathered red-brown roof and wide door canopy; top-down",
+      "worldSizeHint": 270
+    },
+    {
+      "number": 45,
+      "id": "building_watermill",
+      "category": "buildings",
+      "subject": "small wooden watermill roof plan with mossy shingles and a visible waterwheel attached to one side, no river or ground; top-down",
+      "worldSizeHint": 270
+    },
+    {
+      "number": 46,
+      "id": "building_greenhouse",
+      "category": "buildings",
+      "subject": "small Victorian-style greenhouse roof plan, glass panes with subtle green planting beds visible beneath, wood frame; top-down",
+      "worldSizeHint": 240
+    },
+    {
+      "number": 47,
+      "id": "bridge_wood_short",
+      "category": "bridges",
+      "subject": "short straight wooden plank footbridge, north-south crossing, light timber deck, low side rails, subtle corner posts; no water or banks",
+      "worldSizeHint": 90
+    },
+    {
+      "number": 48,
+      "id": "bridge_wood_long",
+      "category": "bridges",
+      "subject": "long straight wooden plank footbridge, north-south crossing, honey-brown deck and low side rails; no water or banks",
+      "worldSizeHint": 160
+    },
+    {
+      "number": 49,
+      "id": "bridge_rope",
+      "category": "bridges",
+      "subject": "rustic rope suspension footbridge deck seen directly overhead, north-south crossing, weathered planks and rope rails; no water or banks",
+      "worldSizeHint": 160
+    },
+    {
+      "number": 50,
+      "id": "bridge_stone_arch",
+      "category": "bridges",
+      "subject": "old pale limestone footbridge seen directly overhead, north-south crossing, gently bowed plan with stone parapets; no water or banks",
+      "worldSizeHint": 150
+    },
+    {
+      "number": 51,
+      "id": "bridge_stone_moss",
+      "category": "bridges",
+      "subject": "ancient moss-covered stone footbridge seen overhead, north-south crossing, irregular grey stones and low parapets; no water or banks",
+      "worldSizeHint": 150
+    },
+    {
+      "number": 52,
+      "id": "bridge_logs",
+      "category": "bridges",
+      "subject": "primitive footbridge made of three joined long logs, north-south crossing, short cross ties; no water or banks",
+      "worldSizeHint": 130
+    },
+    {
+      "number": 53,
+      "id": "bridge_broken",
+      "category": "bridges",
+      "subject": "broken wooden footbridge north-south, deck interrupted in its centre with splintered boards and a clear transparent gap, intact ends; no water or banks",
+      "worldSizeHint": 150
+    },
+    {
+      "number": 54,
+      "id": "bridge_rebuilding",
+      "category": "bridges",
+      "subject": "partly rebuilt wooden footbridge north-south, completed deck at one end, visible timber frame at other end, no workers or people; no water or banks",
+      "worldSizeHint": 150
+    },
+    {
+      "number": 55,
+      "id": "bridge_wood_middle",
+      "category": "bridges",
+      "subject": "modular straight middle deck section of a wooden footbridge north-south; parallel straight cut ends at top and bottom, no end posts, repeatable plank spacing, side rails",
+      "worldSizeHint": 100
+    },
+    {
+      "number": 56,
+      "id": "bridge_wood_end",
+      "category": "bridges",
+      "subject": "modular wooden bridge end section north-south; straight cut attachment at top, rounded entry with two posts at bottom; no water or ground",
+      "worldSizeHint": 90
+    },
+    {
+      "number": 57,
+      "id": "bridge_stone_middle",
+      "category": "bridges",
+      "subject": "modular stone bridge middle section north-south, flat straight cut top and bottom edges, stone paving and parallel parapets; no water or ground",
+      "worldSizeHint": 100
+    },
+    {
+      "number": 58,
+      "id": "bridge_wood_rails",
+      "category": "bridges",
+      "subject": "one matching pair of rustic bridge side rail assemblies oriented north-south as a single transparent sprite, centre completely empty for the deck; no water or ground",
+      "worldSizeHint": 120
+    },
+    {
+      "number": 59,
+      "id": "fallen_log",
+      "category": "forest_floor",
+      "subject": "one fallen oak log lying horizontally, bark, a few attached moss patches",
+      "worldSizeHint": 110
+    },
+    {
+      "number": 60,
+      "id": "hollow_log",
+      "category": "forest_floor",
+      "subject": "one hollow fallen tree log lying diagonally with a dark opening and mossy bark, no ground",
+      "worldSizeHint": 115
+    },
+    {
+      "number": 61,
+      "id": "stump_fresh",
+      "category": "forest_floor",
+      "subject": "one freshly cut tree stump viewed overhead, clear growth rings and rough bark rim",
+      "worldSizeHint": 65
+    },
+    {
+      "number": 62,
+      "id": "stump_moss",
+      "category": "forest_floor",
+      "subject": "one old tree stump viewed overhead, dark cracked wood with soft moss on the rim",
+      "worldSizeHint": 70
+    },
+    {
+      "number": 63,
+      "id": "root_snag",
+      "category": "forest_floor",
+      "subject": "one exposed tangled weathered tree-root snag with a few moss patches, overhead",
+      "worldSizeHint": 100
+    },
+    {
+      "number": 64,
+      "id": "log_stack",
+      "category": "forest_floor",
+      "subject": "small tidy stack of chopped woodland logs seen overhead, six logs with bark and ringed ends",
+      "worldSizeHint": 100
+    },
+    {
+      "number": 65,
+      "id": "mushrooms_red",
+      "category": "forest_floor",
+      "subject": "one compact cluster of three red woodland mushrooms with subtle pale spots, viewed straight overhead",
+      "worldSizeHint": 35
+    },
+    {
+      "number": 66,
+      "id": "mushrooms_brown",
+      "category": "forest_floor",
+      "subject": "one compact cluster of five little brown woodland mushrooms, viewed straight overhead",
+      "worldSizeHint": 35
+    },
+    {
+      "number": 67,
+      "id": "rock_granite",
+      "category": "rocks",
+      "subject": "one rounded grey granite boulder viewed overhead, subtle cracks and natural mineral texture",
+      "worldSizeHint": 95
+    },
+    {
+      "number": 68,
+      "id": "rock_limestone",
+      "category": "rocks",
+      "subject": "one pale warm limestone boulder with weathered irregular edges, overhead",
+      "worldSizeHint": 100
+    },
+    {
+      "number": 69,
+      "id": "rock_slate",
+      "category": "rocks",
+      "subject": "one angular dark blue-grey slate rock, layered texture, overhead",
+      "worldSizeHint": 90
+    },
+    {
+      "number": 70,
+      "id": "rock_moss",
+      "category": "rocks",
+      "subject": "one grey boulder partly covered by lush green moss, overhead",
+      "worldSizeHint": 100
+    },
+    {
+      "number": 71,
+      "id": "rocks_granite_cluster",
+      "category": "rocks",
+      "subject": "one compact grouping of four differently sized grey granite rocks, overhead, no ground",
+      "worldSizeHint": 135
+    },
+    {
+      "number": 72,
+      "id": "rocks_limestone_cluster",
+      "category": "rocks",
+      "subject": "one compact grouping of five pale weathered limestone rocks, overhead, no ground",
+      "worldSizeHint": 135
+    },
+    {
+      "number": 73,
+      "id": "stone_stepping_flat",
+      "category": "rocks",
+      "subject": "one broad flat stepping stone with softly irregular edges and fine cracks, overhead",
+      "worldSizeHint": 60
+    },
+    {
+      "number": 74,
+      "id": "pebbles_patch",
+      "category": "rocks",
+      "subject": "one small loose cluster of twelve rounded river pebbles, muted grey and cream, transparent spaces between stones, no ground",
+      "worldSizeHint": 75
+    },
+    {
+      "number": 75,
+      "id": "rock_natural_arch",
+      "category": "rocks",
+      "subject": "one low natural stone arch formation viewed vertically from above, weathered grey stone with an open transparent centre gap",
+      "worldSizeHint": 145
+    },
+    {
+      "number": 76,
+      "id": "rock_low_ridge",
+      "category": "rocks",
+      "subject": "one short irregular low rocky ridge in plan view, grey stone crest with subtle moss, horizontal elongated footprint, no terrain base",
+      "worldSizeHint": 180
+    },
+    {
+      "number": 77,
+      "id": "reeds_clump",
+      "category": "shore_plants",
+      "subject": "one clump of tall marsh reeds seen overhead, slender olive-green leaves radiating naturally, no ground",
+      "worldSizeHint": 85
+    },
+    {
+      "number": 78,
+      "id": "cattails_clump",
+      "category": "shore_plants",
+      "subject": "one small cattail clump seen overhead, slender green leaves and a few brown seed heads, no ground",
+      "worldSizeHint": 85
+    },
+    {
+      "number": 79,
+      "id": "fern_clump",
+      "category": "shore_plants",
+      "subject": "one woodland fern rosette viewed directly overhead, detailed curved fronds, no ground",
+      "worldSizeHint": 70
+    },
+    {
+      "number": 80,
+      "id": "grass_tuft",
+      "category": "shore_plants",
+      "subject": "one irregular tuft of fine long meadow grass seen overhead, varied green blades, no ground",
+      "worldSizeHint": 60
+    },
+    {
+      "number": 81,
+      "id": "lilypad_single",
+      "category": "shore_plants",
+      "subject": "one round green floating lily pad seen directly overhead, natural radial veins and a small notch, no water",
+      "worldSizeHint": 45
+    },
+    {
+      "number": 82,
+      "id": "lilypad_cluster",
+      "category": "shore_plants",
+      "subject": "one cluster of four overlapping green lily pads seen overhead, varied sizes, no water",
+      "worldSizeHint": 80
+    },
+    {
+      "number": 83,
+      "id": "waterlily_flower",
+      "category": "shore_plants",
+      "subject": "one pale cream and soft pink waterlily flower on a small round green pad, viewed overhead, no water",
+      "worldSizeHint": 45
+    },
+    {
+      "number": 84,
+      "id": "driftwood",
+      "category": "shore_plants",
+      "subject": "one smooth pale driftwood branch with two irregular forks, viewed overhead, no beach or ground",
+      "worldSizeHint": 100
+    },
+    {
+      "number": 85,
+      "id": "supply_sticks",
+      "category": "game_props",
+      "subject": "one small clearly readable pile of ten dry straight wooden sticks, overhead, no ground",
+      "worldSizeHint": 55
+    },
+    {
+      "number": 86,
+      "id": "supply_stones",
+      "category": "game_props",
+      "subject": "one small clearly readable pile of twenty small throwable stones, overhead, no ground",
+      "worldSizeHint": 55
+    },
+    {
+      "number": 87,
+      "id": "trap_armed",
+      "category": "game_props",
+      "subject": "one small stylized mechanical woodland trap in armed open state, subdued metal spring and open curved jaws, no bait, no people, no gore, overhead",
+      "worldSizeHint": 55
+    },
+    {
+      "number": 88,
+      "id": "trap_sprung",
+      "category": "game_props",
+      "subject": "one harmless wooden circular fantasy pressure button in its depressed state, a blue gem in its centre, no jaws or spikes",
+      "worldSizeHint": 55
+    },
+    {
+      "number": 89,
+      "id": "drone_topdown",
+      "category": "game_props",
+      "subject": "one small friendly four-rotor berry courier drone seen directly overhead, neutral cream body with muted blue trim, four circular rotor guards, no text, no ground",
+      "worldSizeHint": 65
+    },
+    {
+      "number": 90,
+      "id": "drone_landing_pad",
+      "category": "game_props",
+      "subject": "one small round woodland drone landing pad seen overhead, weathered wood outer ring, neutral metal centre with a simple ring marking, no letters or text",
+      "worldSizeHint": 110
+    },
+    {
+      "number": 91,
+      "id": "safe_platform_locked",
+      "category": "game_props",
+      "subject": "one circular safe refuge platform seen strictly overhead, pale stone floor inside a CLOSED circular segmented glass enclosure, blue-grey glass doors form a complete perimeter ring, no person, no ground",
+      "worldSizeHint": 160
+    },
+    {
+      "number": 92,
+      "id": "safe_platform_open",
+      "category": "game_props",
+      "subject": "one circular safe refuge platform seen strictly overhead, pale stone floor inside a circular glass enclosure whose curved door panels have retracted to leave wide entrances all around the perimeter, no person, no ground",
+      "worldSizeHint": 160
+    },
+    {
+      "number": 93,
+      "id": "campfire_unlit",
+      "category": "landmarks",
+      "subject": "one small unlit campfire ring of stones surrounding arranged dry firewood, overhead, no ground",
+      "worldSizeHint": 65
+    },
+    {
+      "number": 94,
+      "id": "campfire_lit",
+      "category": "landmarks",
+      "subject": "one small lit campfire ring of stones surrounding burning firewood, warm small flames visible from overhead, no ground",
+      "worldSizeHint": 65
+    },
+    {
+      "number": 95,
+      "id": "tent_small",
+      "category": "landmarks",
+      "subject": "one small woodland canvas tent seen directly overhead, muted olive and tan canvas, taut roof and tiny guy ropes, no campsite ground",
+      "worldSizeHint": 140
+    },
+    {
+      "number": 96,
+      "id": "well_stone",
+      "category": "landmarks",
+      "subject": "one old round stone well seen directly overhead, stone circular rim, dark centre, rustic wooden crossbeam, no ground",
+      "worldSizeHint": 100
+    },
+    {
+      "number": 97,
+      "id": "wall_ruined",
+      "category": "landmarks",
+      "subject": "one short L-shaped ruined mossy stone wall in overhead plan, broken ends and a few adjacent fallen blocks, no ground",
+      "worldSizeHint": 150
+    },
+    {
+      "number": 98,
+      "id": "signpost_wood",
+      "category": "landmarks",
+      "subject": "one rustic wooden signpost viewed mostly from overhead, two blank wooden directional boards, no lettering, no ground",
+      "worldSizeHint": 65
+    },
+    {
+      "number": 99,
+      "id": "fence_gate_wood",
+      "category": "landmarks",
+      "subject": "one little wooden fence gate viewed vertically from above, two posts and horizontal boards",
+      "worldSizeHint": 125
+    },
+    {
+      "number": 100,
+      "id": "crate_stack",
+      "category": "landmarks",
+      "subject": "one small grouping of three weathered wooden crates and one tiny barrel seen directly overhead, no ground",
+      "worldSizeHint": 85
+    }
+  ]
+}

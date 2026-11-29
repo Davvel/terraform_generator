@@ -1,0 +1,8 @@
+[
+  {
+    "id": "rock_natural_arch",
+    "mode": "built-in image edit",
+    "transparent_background": true,
+    "prompt": "Edit this game sprite: remove ALL of the white cloudy background, haze, white halo and rectangular surrounding pixels. Retain only the mossy U-shaped stone formation and the leaves attached to it, with clean antialiased edges. The hollow inside the U and every pixel outside the rocks must be genuinely transparent alpha, not white or grey. No ground, no cast glow, no fog, no text. Preserve the shape, colours and detailed painting of the rocks. One isolated reusable game cutout."
+  }
+]

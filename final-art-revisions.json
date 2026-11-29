@@ -1,0 +1,33 @@
+[
+  {
+    "id": "rock_natural_arch",
+    "mode": "built-in image edit",
+    "prompt": "Edit this game sprite: remove ALL of the white cloudy background, haze, white halo and rectangular surrounding pixels. Retain only the mossy U-shaped stone formation and the leaves attached to it, with clean antialiased edges. The hollow inside the U and every pixel outside the rocks must be genuinely transparent alpha, not white or grey. No ground, no cast glow, no fog, no text. Preserve the shape, colours and detailed painting of the rocks. One isolated reusable game cutout."
+  },
+  {
+    "id": "signpost_wood",
+    "mode": "built-in image edit",
+    "prompt": "Edit this isolated wooden sign game sprite: remove ALL white haze, grey fog, white background, surrounding glow and halo. Preserve the wooden signpost, two blank arrow boards, bolts, moss and attached leaves. EVERY pixel outside the actual wood and attached leaves, including gaps between boards, must be genuinely transparent alpha. No ground shadow, no fog, no background shape. Keep detailed painterly wood and warm natural colours. One clean cutout sprite."
+  },
+  {
+    "id": "fallen_log",
+    "path": "/workspace/scratch/7871285018ef/generated_images/exec-e06cd9b3-166b-4096-a7d6-0c4f733eac22.png",
+    "prompt": "A square transparent game sprite. Strict vertical top-down camera. Subject: one fallen oak log lying horizontally, bark, a few attached moss patches. Clean isolated painterly game cutout, natural colours. Object centred with wide empty margin. Absolutely no background, no ground, no vignette, no haze, no surrounding glow or shadow. Transparent alpha outside the physical object. No text. Square composition.",
+    "subject": "one fallen oak log lying horizontally, bark, a few attached moss patches",
+    "mode": "built-in image generation"
+  },
+  {
+    "id": "fence_gate_wood",
+    "path": "/workspace/scratch/7871285018ef/generated_images/exec-808cede0-60ff-4eec-bc4a-93165614442e.png",
+    "prompt": "A square transparent game sprite. Strict vertical top-down camera. Subject: one little wooden fence gate viewed vertically from above, two posts and horizontal boards. Clean isolated painterly game cutout, natural colours. Object centred with wide empty margin. Absolutely no background, no ground, no vignette, no haze, no surrounding glow or shadow. Transparent alpha outside the physical object. No text. Square composition.",
+    "subject": "one little wooden fence gate viewed vertically from above, two posts and horizontal boards",
+    "mode": "built-in image generation"
+  },
+  {
+    "id": "trap_sprung",
+    "path": "/workspace/scratch/7871285018ef/generated_images/exec-0c045837-bc80-4db9-a47b-e367ec5a7a57.png",
+    "prompt": "A square transparent game sprite. Strict vertical top-down camera. Subject: one harmless wooden circular fantasy pressure button in its depressed state, a blue gem in its centre, no jaws or spikes. Clean isolated painterly game cutout, natural colours. Object centred with wide empty margin. Absolutely no background, no ground, no vignette, no haze, no surrounding glow or shadow. Transparent alpha outside the physical object. No text. Square composition.",
+    "subject": "one harmless wooden circular fantasy pressure button in its depressed state, a blue gem in its centre, no jaws or spikes",
+    "mode": "built-in image generation"
+  }
+]
