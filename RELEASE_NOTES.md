@@ -1,5 +1,5 @@
-# v0.11.0 • Two woodland crossings
+# v0.12.0 · Woodland starting bases
 
-Level 1 opens at the damaged Willow Crossing. Further west, the Old Stone Arch provides a second route across the stream. Select a crossing to inspect it, then toggle its state. Both states have their own artwork and deck footprint. Each crossing remembers its state while you explore the current scene.
+Level 1 has eight permanent turf bases. Show walkability reveals their numbered crosshairs. Each foot position is recorded in level revision 4 in world coordinates.
 
-The ground mask follows the rocky banks and excludes additional boulders, bushes and bridge supports. The walkability display opens on demand.
+The cottage, safe platform, camp and berry hosts are baked into the woodland painting. Night lights, berry states and both bridge variants use their Level 1 JSON records.

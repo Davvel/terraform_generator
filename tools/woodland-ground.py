@@ -5,7 +5,7 @@ from PIL import Image, ImageDraw
 
 ROOT = Path(__file__).resolve().parents[1]
 TRACE = json.loads((ROOT / 'levels/1.ground.trace.json').read_text())
-SCENE = json.loads((ROOT / 'levels/1.v3.json').read_text())
+SCENE = json.loads((ROOT / 'levels/1.v4.json').read_text())
 width, height = SCENE['walkability']['width'], SCENE['walkability']['height']
 world_width, world_height = SCENE['size']
 ref_width, ref_height = TRACE['referenceSize']
@@ -21,6 +21,9 @@ for polygon in TRACE['obstacles']:
     trace(polygon, 0)
 for placement in SCENE['placements']:
     if not (block := placement.get('groundBlock')):
+        continue
+    if 'polygon' in block:
+        draw.polygon([(x*width/world_width, y*height/world_height) for x,y in block['polygon']], fill=0)
         continue
     x, y = placement['x'] + block.get('dx', 0), placement['y'] + block.get('dy', 0)
     rx, ry = block['rx'], block['ry']

@@ -1,4 +1,4 @@
-# Terraform Generator v0.11.0 — Willow Crossing
+# Terraform Generator v0.12.0 — Willow Crossing
 
 A static landscape PWA proof of concept for GitHub Pages. Google sign-in is required for each visit; the app adds no login database or usage tracking. Generate and explore a deterministic 10,000 × 3,000 world. Pan in four directions, double-tap/double-click toward a point, pinch/scroll or use +/−, and switch between day and night.
 
@@ -15,7 +15,7 @@ The renderer still uses the existing 100 named assets from seven WebP sheets. Sc
 
 ## Install this update
 
-Extract `terraform_generator_v0.11.0_Update.zip`. Copy the **contents** of `terraform_generator/` over your existing repository root. Keep your existing `config.js`: it is deliberately omitted. Include the whole `assets/palette/` folder and `src/scenery.js`. Commit and push, wait for GitHub Pages, choose **Update now** if offered, then check the footer reads **v0.11.0**. Simulated sign-in fixtures are excluded from the ZIP.
+Extract `terraform_generator_v0.12.0_Update.zip`. Copy the **contents** of `terraform_generator/` over your existing repository root. Keep your existing `config.js`: it is deliberately omitted. Include the whole `assets/palette/` folder and `src/scenery.js`. Commit and push, wait for GitHub Pages, choose **Update now** if offered, then check the footer reads **v0.12.0**. Simulated sign-in fixtures are excluded from the ZIP.
 
 Try 1 (woodland backdrop), 8827 (scripted lakes), 13 (riverlands), 23 (wetlands), 11 (highlands), 15 (orchards) and 14 (autumn valleys). The initial view favours a composed place near the centre of the map. Double-tap for closer inspection; Fit height returns to the overview.
 
@@ -78,7 +78,7 @@ PWA installation depends on the browser. Use its install/Add to Home Screen comm
 
 ## Level 1 crossings
 
-Seed 1 loads `levels/1.v3.json`. Each entry in `bridges` has a stable ID, a world rectangle, two landings, a default state and paired artwork and walk masks. The viewer opens with Willow Crossing broken and the Old Stone Arch intact. Choose a crossing to centre the camera, then toggle the selected crossing.
+Seed 1 loads `levels/1.v4.json`. Each entry in `bridges` has a stable ID, a world rectangle, two landings, a default state and paired artwork and walk masks. The viewer opens with Willow Crossing broken and the Old Stone Arch intact. Choose a crossing to centre the camera, then toggle the selected crossing.
 
 Use `renderer.setBridgeState('willow-crossing', 'broken')` or change `defaultState` in JSON to set the starting state. The other crossing has ID `ruins-arch`. The point query `isSceneWalkable(scene, masks, x, y, renderer.bridgeStates)` accepts the loaded scene, a map of mask filenames to decoded ImageData, and the player’s world-space feet position. Use the same state map for drawing and collision. Broken masks allow feet on the surviving ends only. This viewer supplies data for a future character controller.
 

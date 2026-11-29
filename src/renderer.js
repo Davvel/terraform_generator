@@ -1,15 +1,15 @@
-import {BIOMES, WORLD_WIDTH, WORLD_HEIGHT, profileFor} from './generator.js?v=0.11.0';
+import {BIOMES, WORLD_WIDTH, WORLD_HEIGHT, profileFor} from './generator.js?v=0.12.0';
 const CHUNK=512, PAD=32, MAX_CACHE_PIXELS=16*1024*1024;
 export class LandscapeRenderer {
   constructor(canvas,camera){this.canvas=canvas;this.camera=camera;this.cache=new Map();this.night=false;this.world=null;this.atlases=new Map();this.catalog=new Map();this.sceneImages=new Map();this.bridgeStates={};this.walkabilityVisible=false;}
   async loadAssets(){
     const base=new URL('../assets/palette/',import.meta.url);
-    const response=await fetch(new URL('catalog.json?v=0.11.0',base));
+    const response=await fetch(new URL('catalog.json?v=0.12.0',base));
     if(!response.ok)throw new Error('The scenery catalogue could not load. Upload assets/palette and reload.');
     const catalog=await response.json();
     if(catalog.version!=='berry-palette-v1'||catalog.assets.length!==100)throw new Error('The scenery catalogue is not the expected 100-element palette.');
     const loaded=await Promise.all(catalog.atlases.map(async name=>{
-      const img=new Image();img.src=new URL(name+'?v=0.11.0',base).href;
+      const img=new Image();img.src=new URL(name+'?v=0.12.0',base).href;
       await new Promise((resolve,reject)=>{img.onload=resolve;img.onerror=()=>reject(new Error('A scenery sheet could not load. Check assets/palette and retry.'));});
       return [name,img];
     }));
@@ -29,7 +29,7 @@ export class LandscapeRenderer {
       await new Promise((resolve,reject)=>{
         img.onload=resolve;
         img.onerror=()=>reject(new Error('Could not load the scene asset: '+file));
-        img.src=new URL('../assets/landscapes/'+file+'?v=0.11.0',import.meta.url).href;
+        img.src=new URL('../assets/landscapes/'+file+'?v=0.12.0',import.meta.url).href;
       });
       if(file===world.walkability?.image&&(img.naturalWidth!==world.walkability.width||img.naturalHeight!==world.walkability.height))
         throw new Error('The ground mask does not match the scene dimensions.');
@@ -57,9 +57,10 @@ export class LandscapeRenderer {
     ctx.drawImage(img,sx,sy,sw,sh,-sw*factor/2,-sh*factor/2,sw*factor,sh*factor);ctx.restore();
   }
   object(ctx,a){
-    this.sprite(ctx,a.assetId,a.x,a.y,a.size,a.angle);
-    if(a.overlay){const anchors=[[-.20,-.15],[.19,-.11],[-.05,.14],[.23,.22],[-.25,.20]];
-      for(const [dx,dy] of anchors.slice(0,a.clusters))this.sprite(ctx,a.overlay,a.x+dx*a.size,a.y+dy*a.size,a.size*.17);
+    if(!a.baked)this.sprite(ctx,a.assetId,a.x,a.y,a.size,a.angle);
+    const overlay=a.berryImages ? a.berryImages[a.berryState] : a.overlay;
+    if(overlay){const anchors=[[-.20,-.15],[.19,-.11],[-.05,.14],[.23,.22],[-.25,.20]];
+      for(const [dx,dy] of anchors.slice(0,a.clusters))this.sprite(ctx,overlay,a.x+dx*a.size,a.y+dy*a.size,a.size*.17);
     }
   }
   line(ctx,points,color,width,dash=[]){ctx.beginPath();points.forEach(([x,y],i)=>i?ctx.lineTo(x,y):ctx.moveTo(x,y));ctx.lineWidth=width;ctx.strokeStyle=color;ctx.lineJoin='round';ctx.lineCap='round';ctx.setLineDash(dash);ctx.stroke();ctx.setLineDash([]);}
@@ -90,12 +91,6 @@ export class LandscapeRenderer {
         if(a.lighting==='warm')ctx.filter='sepia(.16) saturate(1.12)';
         else if(a.lighting==='night')ctx.filter='brightness(.72) saturate(.8)';
         this.object(ctx,a);ctx.restore();
-      }
-      for(const a of (w.startPositions||[])){
-        if(a.x<left-40||a.x>right+40||a.y<top-40||a.y>bottom+40)continue;
-        ctx.beginPath();ctx.arc(a.x,a.y,Math.max(26,a.radius||24),0,Math.PI*2);ctx.fillStyle='#efe7ca';ctx.fill();
-        ctx.strokeStyle='#345744';ctx.lineWidth=5;ctx.stroke();ctx.fillStyle='#274b3d';
-        ctx.font='700 24px system-ui';ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillText('S',a.x,a.y);
       }
       if(this.night){ctx.fillStyle='rgba(10,25,53,.42)';ctx.fillRect(left,top,right-left,bottom-top);}
       if(this.walkabilityVisible){
@@ -187,6 +182,33 @@ export class LandscapeRenderer {
       if(!this.cache.has(key))this.cache.set(key,this.paintChunk(x,y,quality));
       const tile=this.cache.get(key);this.cache.delete(key);this.cache.set(key,tile);
       ctx.drawImage(tile,x*CHUNK-PAD,y*CHUNK-PAD,CHUNK+PAD*2,CHUNK+PAD*2);
+    }
+    if(this.night){
+      const pulse=.88+.12*Math.sin(performance.now()/760);
+      for(const light of this.world.effects??[]){
+        ctx.save();ctx.translate(light.x,light.y);ctx.scale(light.rx,light.ry);
+        if(light.kind==='spill'){
+          // Project the four window panes onto the grass, leaving the mullion in shadow.
+          ctx.transform(1,.12,-.42,.8,0,0);ctx.beginPath();
+          for(const x of [-.94,.045])for(const y of [-.94,.045])ctx.rect(x,y,.89,.89);
+          ctx.clip();
+        }
+        const glow=ctx.createRadialGradient(0,0,0,0,0,1);
+        glow.addColorStop(0,`rgba(${light.color},${pulse*(light.kind==='spill'?.32:.75)})`);
+        glow.addColorStop(1,`rgba(${light.color},0)`);
+        ctx.fillStyle=glow;ctx.fillRect(-1,-1,2,2);ctx.restore();
+      }
+    }
+    if(this.walkabilityVisible){
+      for(const base of this.world.startPositions??[]){
+        ctx.save();ctx.translate(base.x,base.y);ctx.scale(1/cam.scale,1/cam.scale);
+        ctx.strokeStyle='#182e25';ctx.lineWidth=4;
+        ctx.beginPath();ctx.moveTo(-6,0);ctx.lineTo(6,0);ctx.moveTo(0,-6);ctx.lineTo(0,6);ctx.stroke();
+        ctx.strokeStyle='#fff7cf';ctx.lineWidth=2;ctx.stroke();
+        ctx.font='bold 13px system-ui';ctx.textAlign='center';
+        ctx.lineWidth=3;ctx.strokeStyle='#182e25';ctx.strokeText(base.label,0,-10);
+        ctx.fillStyle='#fff7cf';ctx.fillText(base.label,0,-10);ctx.restore();
+      }
     }
     let pixels=[...this.cache.values()].reduce((sum,c)=>sum+c.width*c.height,0);
     while(pixels>MAX_CACHE_PIXELS&&this.cache.size>1){const key=this.cache.keys().next().value,c=this.cache.get(key);pixels-=c.width*c.height;c.width=c.height=1;this.cache.delete(key);}
