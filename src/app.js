@@ -1,9 +1,10 @@
-import {describeLevel,generateWorld,BIOMES,GENERATOR_VERSION,zoneAt} from './generator.js?v=0.3.0-r2';
-import {Camera} from './camera.js?v=0.3.0-r2';
-import {LandscapeRenderer} from './renderer.js?v=0.3.0-r2';
-import {readGoogleCredential,makeNonce,loadGoogleLibrary} from './auth.js?v=0.3.0-r2';
+import {describeLevel,BIOMES,GENERATOR_VERSION,zoneAt} from './generator.js?v=0.4.0';
+import {Camera} from './camera.js?v=0.4.0';
+import {LandscapeRenderer} from './renderer.js?v=0.4.0';
+import {readGoogleCredential,makeNonce,loadGoogleLibrary} from './auth.js?v=0.4.0';
+import {loadLevel} from './level-loader.js?v=0.4.0';
 const $=id=>document.getElementById(id);
-const APP_VERSION='0.3.0';
+const APP_VERSION='0.4.0';
 $('buildLabel').textContent=`Viewer v${APP_VERSION} · no gameplay`;
 const camera=new Camera(), renderer=new LandscapeRenderer($('landscape'),camera);
 let session=null,expiryTimer,nonce='',worker=null,requestId=0,busy=false,paused=false,world=null,frame=0,assetsPromise=null,night=false;
@@ -18,13 +19,14 @@ function metrics(){
   const b=camera.bounds,zone=zoneAt(world,camera.x,camera.y);
   $('regionIndex').textContent=BIOMES[zone.biome].name.toUpperCase();
   $('regionName').textContent=world.name;
+  $('sourceLabel').textContent=world.sourceLabel;
   $('safeCount').textContent=`${world.safeCount} safe ${world.safeCount===1?'platform':'platforms'}`;
   $('buildLabel').textContent=`v${APP_VERSION} · Y ${Math.round(b.top).toLocaleString('en-GB')}–${Math.round(b.bottom).toLocaleString('en-GB')} / 3,000`;
   $('position').textContent=`${Math.round(b.left).toLocaleString('en-GB')}–${Math.round(b.right).toLocaleString('en-GB')} / 10,000`;
   $('panUp').disabled=$('panDown').disabled=!canInteract()||camera.bounds.bottom-camera.bounds.top>=camera.worldHeight-.01;
   $('zoomValue').textContent=`${Math.round(camera.scale/camera.minScale*100)}%`;
   $('pan').value=String(Math.round(camera.progress*1000));
-  const c=$('landscape');c.dataset.left=String(b.left);c.dataset.right=String(b.right);c.dataset.scale=String(camera.scale);c.dataset.worldWidth='10000';c.dataset.top=String(b.top);c.dataset.bottom=String(b.bottom);c.dataset.worldHeight='3000';c.dataset.checksum=world.checksum;
+  const c=$('landscape');c.dataset.left=String(b.left);c.dataset.right=String(b.right);c.dataset.scale=String(camera.scale);c.dataset.worldWidth='10000';c.dataset.top=String(b.top);c.dataset.bottom=String(b.bottom);c.dataset.worldHeight='3000';c.dataset.checksum=world.checksum;c.dataset.source=world.sourceType;
 }
 function draw(){frame=0;if(paused||!session||!world)return;renderer.draw();metrics();}
 function schedule(){if(!frame&&!paused)frame=requestAnimationFrame(draw);}
@@ -76,7 +78,7 @@ function signOut(message){
 }
 function progress(message,value){$('generationMessage').textContent=message;$('generationProgress').style.width=`${value*100}%`;}
 function runWorker(seed,id){return new Promise((resolve,reject)=>{
-  try{worker=new Worker(new URL('./worker.js?v=0.3.0-r2',import.meta.url),{type:'module'});}catch{return resolve(generateWorld(seed));}
+  try{worker=new Worker(new URL('./worker.js?v=0.4.0',import.meta.url),{type:'module'});}catch{loadLevel(seed).then(resolve,reject);return;}
   worker.onmessage=e=>{if(id!==requestId)return;const data=e.data;if(data.type==='progress')progress(data.message,data.progress);if(data.type==='complete'){worker.terminate();worker=null;resolve(data.world);}if(data.type==='error'){worker.terminate();worker=null;reject(new Error(data.message));}};
   worker.onerror=()=>{worker?.terminate();worker=null;reject(new Error('The landscape worker could not start. Reload the page and check that all project files were uploaded.'));};
   worker.postMessage({id,seed});
@@ -95,7 +97,7 @@ async function generate(event){
     if(id!==requestId||!session)return;
     if(!paused){renderer.draw();metrics();}
     $('generation').hidden=true;busy=false;controls();
-    setStatus(`Seed ${world.seed} · formed in ${((performance.now()-start)/1000).toFixed(2)}s · paths checked`);
+    setStatus(`Seed ${world.seed} · ${world.sourceLabel} · formed in ${((performance.now()-start)/1000).toFixed(2)}s · paths checked`);
     $('landscape').focus({preventScroll:true});
   }catch(error){if(id===requestId){$('generation').hidden=true;busy=false;controls();showError(error.message);setStatus(world?'Previous landscape retained.':'Choose a seed to try again.');}}
 }
@@ -134,7 +136,7 @@ if('serviceWorker' in navigator&&['https:','http:'].includes(location.protocol))
   let pendingWorker=null,applyingUpdate=false;
   navigator.serviceWorker.addEventListener('controllerchange',()=>{if(applyingUpdate)location.reload();});
   $('applyUpdate').onclick=()=>{if(!pendingWorker)return;applyingUpdate=true;$('applyUpdate').disabled=true;$('applyUpdate').textContent='Updating…';pendingWorker.postMessage({type:'ACTIVATE_UPDATE'});};
-  navigator.serviceWorker.register(new URL('../sw.js?v=0.3.0-r2',import.meta.url),{scope:new URL('../',import.meta.url).pathname,updateViaCache:'none'}).then(registration=>{
+  navigator.serviceWorker.register(new URL('../sw.js?v=0.4.0',import.meta.url),{scope:new URL('../',import.meta.url).pathname,updateViaCache:'none'}).then(registration=>{
     const offer=()=>{if(registration.waiting){pendingWorker=registration.waiting;$('updateNotice').hidden=false;}};
     offer();registration.addEventListener('updatefound',()=>{const installing=registration.installing;installing?.addEventListener('statechange',()=>{if(installing.state==='installed'&&navigator.serviceWorker.controller)offer();});});
     registration.update().catch(()=>{});

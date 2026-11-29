@@ -1,11 +1,13 @@
-# Update to Terraform Generator 0.3.0
+# Update to Terraform Generator 0.4.0
 
 1. Extract this ZIP.
 2. Copy the contents inside `terraform_generator` into your existing repository folder. Replace matching files; do not add an extra nested folder.
 3. Leave your existing `config.js` in place. It is deliberately omitted to preserve your Google Client ID.
 4. In GitHub Desktop, commit as `Add diverse seeded geography and natural path networks`, then Push origin.
-5. Wait for Pages, refresh, and choose **Update now** if prompted. This reload requires sign-in again. Check for **v0.3.0** in the footer. If needed, close all tabs/installed windows of this PWA and reopen.
+5. Wait for Pages, refresh, and choose **Update now** if prompted. This reload requires sign-in again. Check for **v0.4.0** in the footer. If needed, close all tabs/installed windows of this PWA and reopen.
 6. Compare the **Try a landscape…** options beside Generate.
+
+Seed 8827 now uses the bundled Quietwater Refuge JSON. Other unlisted seeds remain procedural. Copy the new `levels/` folder along with the rest of this update.
 
 Examples: 8 riverlands; 1 lakes; 3 wetlands; 0 highlands; 15 orchards; 4 amberwood.
 

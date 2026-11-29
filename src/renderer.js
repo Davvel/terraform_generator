@@ -1,4 +1,4 @@
-import {BIOMES, WORLD_WIDTH, WORLD_HEIGHT, profileFor} from './generator.js?v=0.3.0-r2';
+import {BIOMES, WORLD_WIDTH, WORLD_HEIGHT, profileFor} from './generator.js?v=0.4.0';
 const CHUNK=512, PAD=32, MAX_CACHE_PIXELS=16*1024*1024;
 export class LandscapeRenderer {
   constructor(canvas,camera){this.canvas=canvas;this.camera=camera;this.cache=new Map();this.night=false;this.world=null;this.atlas=null;}

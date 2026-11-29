@@ -1,0 +1,20 @@
+{
+  "schemaVersion": 1,
+  "revision": 1,
+  "id": "8827",
+  "name": "Quietwater Refuge",
+  "generatorVersion": "tf-geography-3",
+  "paletteVersion": "woodland-v1",
+  "detailSeed": "1533",
+  "profile": "lakes",
+  "size": [10000, 3000],
+  "water": [
+    { "id": "quiet_water", "kind": "lake", "center": [6400, 1500], "radius": [1200, 1000] },
+    { "id": "orchard_pool", "kind": "lake", "center": [2200, 650], "radius": [360, 240] },
+    { "id": "western_pool", "kind": "lake", "center": [1200, 2200], "radius": [260, 210] }
+  ],
+  "islands": [
+    { "id": "refuge", "in": "quiet_water", "center": [6400, 1500], "radius": [350, 330] }
+  ],
+  "safePlatforms": [[6400, 1500], [3000, 2300]]
+}

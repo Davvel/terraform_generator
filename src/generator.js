@@ -1,3 +1,4 @@
+import {validateBlueprint} from './blueprint.js?v=0.4.0';
 /** Deterministic semantic landscape planning. No DOM, network or runtime randomness. */
 export const WORLD_WIDTH=10000, WORLD_HEIGHT=3000, CELL=25;
 export const GENERATOR_VERSION='tf-geography-3';
@@ -61,12 +62,15 @@ function planWater(w,r){const id=profileFor(w).id;
  if(id==='orchards'){for(let i=0;i<3;i++)addWater(w,organic(800+r()*8400,400+r()*2200,110+r()*200,80+r()*150,r,r()*6));if(r()<.6)channel(w,r,{vertical:true,offset:2000+r()*6500,width:60+r()*45,amplitude:250+r()*250});}
  if(id==='amber'){channel(w,r,{offset:1100+r()*700,width:90+r()*110,amplitude:550+r()*300});addWater(w,organic(1500+r()*7000,500+r()*1800,350+r()*350,220+r()*200,r,r()*6));}
  if(id==='lakes'||id==='marsh')for(const lake of w.water){const x=(lake.left+lake.right)/2,y=(lake.top+lake.bottom)/2;if(lake.right-lake.left<700||lake.bottom-lake.top<600)continue;const points=organic(x+(r()-.5)*100,y+(r()-.5)*80,95+r()*90,85+r()*55,r,r()*6);if(points.every(([px,py])=>contains(lake.points,px,py)))w.islands.push({points,...bounds(points)});}
+ rasterizeWater(w);
+}
+function rasterizeWater(w){
  const cols=WORLD_WIDTH/CELL,rows=WORLD_HEIGHT/CELL;w.waterMask=new Uint8Array(cols*rows);
  for(const a of w.water)for(let cy=Math.max(0,Math.floor(a.top/CELL));cy<Math.min(rows,Math.ceil(a.bottom/CELL));cy++)for(let cx=Math.max(0,Math.floor(a.left/CELL));cx<Math.min(cols,Math.ceil(a.right/CELL));cx++)if(contains(a.points,cx*CELL+CELL/2,cy*CELL+CELL/2)&&!w.islands.some(island=>contains(island.points,cx*CELL+CELL/2,cy*CELL+CELL/2)))w.waterMask[cy*cols+cx]=1;
 }
 function dryCircle(w,x,y,r=100){for(let a=0;a<Math.PI*2;a+=Math.PI/6)if(wetAt(w,x+Math.cos(a)*r,y+Math.sin(a)*r))return false;return !wetAt(w,x,y);}
-function makeNodes(w,r){for(let i=0;i<20;i++){let n;for(let attempt=0;attempt<5000;attempt++){const x=q(230+r()*9540),y=q(210+r()*2580);if(dryCircle(w,x,y,100)&&!w.nodes.some(p=>Math.hypot(x-p.x,y-p.y)<390)){n={id:i,x,y,type:'start'};break;}}if(!n)throw new Error('Could not place clear starting areas.');w.nodes.push(n);w.starts.push({...n,id:i+1,r:27});w.reservations.push({x:n.x,y:n.y,r:110});}
- for(let i=0;i<w.safeCount;i++){let n;for(let attempt=0;attempt<5000;attempt++){const x=q(220+r()*9560),y=q(220+r()*2560);if(!dryCircle(w,x,y,165)||protectedAt(w,x,y,190))continue;n={id:w.nodes.length,x,y,type:'safe'};break;}if(!n)throw new Error('Could not place safe platform approaches.');w.nodes.push(n);w.platforms.push({...n,id:i+1,r:48});w.reservations.push({x:n.x,y:n.y,r:170});}
+function makeNodes(w,r,fixedPlatforms=null){if(fixedPlatforms)for(const [x,y] of fixedPlatforms)w.reservations.push({x,y,r:170});for(let i=0;i<20;i++){let n;for(let attempt=0;attempt<5000;attempt++){const x=q(230+r()*9540),y=q(210+r()*2580);if(dryCircle(w,x,y,100)&&!protectedAt(w,x,y,120)&&!w.nodes.some(p=>Math.hypot(x-p.x,y-p.y)<390)){n={id:i,x,y,type:'start'};break;}}if(!n)throw new Error('Could not place clear starting areas.');w.nodes.push(n);w.starts.push({...n,id:i+1,r:27});w.reservations.push({x:n.x,y:n.y,r:110});}
+ for(let i=0;i<w.safeCount;i++){let n;if(fixedPlatforms){const [x,y]=fixedPlatforms[i];if(!dryCircle(w,x,y,165))throw new Error(`Scripted safe platform ${i+1} needs 165 pixels of clear dry ground.`);n={id:w.nodes.length,x,y,type:'safe'};}for(let attempt=0;!n&&attempt<5000;attempt++){const x=q(220+r()*9560),y=q(220+r()*2560);if(!dryCircle(w,x,y,165)||protectedAt(w,x,y,190))continue;n={id:w.nodes.length,x,y,type:'safe'};break;}if(!n)throw new Error('Could not place safe platform approaches.');w.nodes.push(n);w.platforms.push({...n,id:i+1,r:48});if(!fixedPlatforms)w.reservations.push({x:n.x,y:n.y,r:170});}
 }
 // A small binary heap keeps seeded grid routing independent of frame timing.
 class Heap{constructor(){this.a=[];}push(v){const a=this.a;a.push(v);let i=a.length-1;while(i){const p=(i-1)>>1;if(a[p].f<=v.f)break;a[i]=a[p];i=p;}a[i]=v;}pop(){const a=this.a,first=a[0],v=a.pop();if(a.length){let i=0;while(i*2+1<a.length){let c=i*2+1;if(c+1<a.length&&a[c+1].f<a[c].f)c++;if(a[c].f>=v.f)break;a[i]=a[c];i=c;}a[i]=v;}return first;}}
@@ -137,3 +141,15 @@ export function validateWorld(world) {
 }
 
 export function generateWorld(value){const d=describeLevel(value),r=rngFor(d.seed,'world-plan');const w={...d,terrain:{phase:r()*6.28},name:PROFILES[d.profile].name,islands:[],lilies:[],water:[],waterMask:null,nodes:[],paths:[],bridges:[],regions:[],platforms:[],starts:[],reservations:[],objects:[],piles:[],patches:[],flowers:[],landmarks:[],hills:[],fields:[]};planWater(w,r);makeNodes(w,r);planRoads(w,r);groundPlans(w,r);populate(w,r);let report=validateWorld(w);if(!report.valid){w.objects=w.objects.map(o=>({...o,block:0}));for(const b of w.bridges)b.width=112;report=validateWorld(w);w.repaired=true;}if(!report.valid)throw new Error('Landscape connectivity failed: '+report.failures[0]);w.validation=report;w.checksum=hash(JSON.stringify(w)).toString(16).padStart(8,'0');return w;}
+
+/** Compile an authored macro blueprint; small scenery still comes from its detail seed. */
+export function generateScriptedWorld(input){
+ const b=validateBlueprint(input),profile=PROFILES.findIndex(p=>p.id===b.profile);
+ const d={...describeLevel(b.id),profile,safeCount:b.safePlatforms.length};
+ const r=rngFor(b.detailSeed,'scripted-details:v1');
+ const w={...d,terrain:{phase:r()*6.28},name:b.name,islands:[],lilies:[],water:[],waterMask:null,nodes:[],paths:[],bridges:[],regions:[],platforms:[],starts:[],reservations:[],objects:[],piles:[],patches:[],flowers:[],landmarks:[],hills:[],fields:[],blueprintVersion:b.revision,paletteVersion:b.paletteVersion,detailSeed:b.detailSeed};
+ for(const lake of b.water){const points=organic(...lake.center,...lake.radius,r,rngFor(b.detailSeed,'lake:'+lake.id)()*Math.PI*2);addWater(w,points);w.water.at(-1).id=lake.id;}
+ for(const island of b.islands){const parent=w.water.find(l=>l.id===island.in),points=organic(...island.center,...island.radius,r,rngFor(b.detailSeed,'island:'+island.id)()*Math.PI*2);if(!points.every(([x,y])=>contains(parent.points,x,y)))throw new Error(`Island ${island.id} must fit inside water ${island.in}.`);w.islands.push({points,...bounds(points)});}
+ rasterizeWater(w);makeNodes(w,r,b.safePlatforms);planRoads(w,r);groundPlans(w,r);populate(w,r);
+ const report=validateWorld(w);if(!report.valid)throw new Error('Scripted landscape is not playable: '+report.failures[0]);w.validation=report;w.checksum=hash(JSON.stringify(w)).toString(16).padStart(8,'0');return w;
+}
