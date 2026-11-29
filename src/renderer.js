@@ -1,26 +1,51 @@
-import {BIOMES, WORLD_WIDTH, WORLD_HEIGHT, profileFor} from './generator.js?v=0.9.0';
+import {BIOMES, WORLD_WIDTH, WORLD_HEIGHT, profileFor} from './generator.js?v=0.10.0';
 const CHUNK=512, PAD=32, MAX_CACHE_PIXELS=16*1024*1024;
 export class LandscapeRenderer {
-  constructor(canvas,camera){this.canvas=canvas;this.camera=camera;this.cache=new Map();this.night=false;this.world=null;this.atlases=new Map();this.catalog=new Map();this.backdropImage=null;this.walkabilityImage=null;this.walkabilityVisible=false;}
+  constructor(canvas,camera){this.canvas=canvas;this.camera=camera;this.cache=new Map();this.night=false;this.world=null;this.atlases=new Map();this.catalog=new Map();this.sceneImages=new Map();this.bridgeState=null;this.walkabilityVisible=false;}
   async loadAssets(){
     const base=new URL('../assets/palette/',import.meta.url);
-    const response=await fetch(new URL('catalog.json?v=0.9.0',base));
+    const response=await fetch(new URL('catalog.json?v=0.10.0',base));
     if(!response.ok)throw new Error('The scenery catalogue could not load. Upload assets/palette and reload.');
     const catalog=await response.json();
     if(catalog.version!=='berry-palette-v1'||catalog.assets.length!==100)throw new Error('The scenery catalogue is not the expected 100-element palette.');
     const loaded=await Promise.all(catalog.atlases.map(async name=>{
-      const img=new Image();img.src=new URL(name+'?v=0.9.0',base).href;
+      const img=new Image();img.src=new URL(name+'?v=0.10.0',base).href;
       await new Promise((resolve,reject)=>{img.onload=resolve;img.onerror=()=>reject(new Error('A scenery sheet could not load. Check assets/palette and retry.'));});
       return [name,img];
     }));
     this.atlases=new Map(loaded);this.catalog=new Map(catalog.assets.map(a=>[a.id,a]));
   }
   resize(){const stage=this.canvas.parentElement.getBoundingClientRect();this.canvas.style.width=`${Math.min(stage.width,stage.height*(8000/WORLD_HEIGHT))}px`;this.canvas.style.margin='0 auto';const r=this.canvas.getBoundingClientRect();this.dpr=Math.min(window.devicePixelRatio||1,2);this.canvas.width=Math.round(r.width*this.dpr);this.canvas.height=Math.round(r.height*this.dpr);this.camera.resize(r.width,r.height);}
-  setWorld(world){this.world=world;this.backdropImage=null;this.walkabilityImage=null;
-    if(world?.backdrop){const img=new Image();img.onload=()=>{if(this.world===world){this.backdropImage=img;this.cache.clear();this.draw();}};img.src=new URL('../assets/landscapes/'+world.backdrop+'?v=0.9.0',import.meta.url).href;
-      if(world.walkability?.image){const mask=new Image();mask.onload=()=>{if(this.world===world){this.walkabilityImage=mask;this.cache.clear();this.draw();}};mask.src=new URL('../assets/landscapes/'+world.walkability.image+'?v=0.9.0',import.meta.url).href;}}
-    this.objects=world?[...world.objects,...world.piles.map(p=>({...p,size:50,angle:0}))].sort((a,b)=>a.y-b.y):[];this.cache.clear();}
-  setWalkabilityVisible(value){this.walkabilityVisible=!!value;this.cache.clear();this.draw();}
+  async loadSceneImages(world){
+    const files=new Set();
+    if(world.backdrop)files.add(world.backdrop);
+    if(world.walkability?.image)files.add(world.walkability.image);
+    for(const state of Object.values(world.bridge?.states??{})){
+      files.add(state.image);
+      if(state.walkabilityImage)files.add(state.walkabilityImage);
+    }
+    return new Map(await Promise.all([...files].map(async file=>{
+      const img=new Image();
+      await new Promise((resolve,reject)=>{
+        img.onload=resolve;
+        img.onerror=()=>reject(new Error('Could not load the scene asset: '+file));
+        img.src=new URL('../assets/landscapes/'+file+'?v=0.10.0',import.meta.url).href;
+      });
+      if(file===world.walkability?.image&&(img.naturalWidth!==world.walkability.width||img.naturalHeight!==world.walkability.height))
+        throw new Error('The ground mask does not match the scene dimensions.');
+      return [file,img];
+    })));
+  }
+  setWorld(world,sceneImages=new Map()){
+    this.world=world;this.sceneImages=sceneImages;this.bridgeState=world?.bridge?.defaultState??null;
+    this.objects=world?[...world.objects,...world.piles.map(p=>({...p,size:50,angle:0}))].sort((a,b)=>a.y-b.y):[];
+    this.cache.clear();
+  }
+  setBridgeState(value){
+    if(!Object.hasOwn(this.world?.bridge?.states??{},value))return;
+    this.bridgeState=value;this.cache.clear();
+  }
+  setWalkabilityVisible(value){this.walkabilityVisible=!!value;this.cache.clear();}
   setNight(value){this.night=value;this.cache.clear();}
   sprite(ctx,id,x,y,size,angle=0){
     const asset=this.catalog.get(id);if(!asset)return;
@@ -43,13 +68,47 @@ export class LandscapeRenderer {
     const c=document.createElement('canvas');c.width=c.height=(CHUNK+PAD*2)*quality;
     const left=ix*CHUNK-PAD,right=(ix+1)*CHUNK+PAD,top=iy*CHUNK-PAD,bottom=(iy+1)*CHUNK+PAD,w=this.world,p=w.backdrop?null:profileFor(w);
     const ctx=c.getContext('2d');ctx.scale(quality,quality);ctx.translate(-left,-top);
-    if(w.backdrop){ctx.fillStyle='#819b79';ctx.fillRect(left,top,right-left,bottom-top);
-      const layer=img=>{const sx0=Math.max(0,left/WORLD_WIDTH*img.width),sy0=Math.max(0,top/WORLD_HEIGHT*img.height),sx1=Math.min(img.width,right/WORLD_WIDTH*img.width),sy1=Math.min(img.height,bottom/WORLD_HEIGHT*img.height);if(sx1<=sx0||sy1<=sy0)return;ctx.drawImage(img,sx0,sy0,sx1-sx0,sy1-sy0,sx0/img.width*WORLD_WIDTH,sy0/img.height*WORLD_HEIGHT,(sx1-sx0)/img.width*WORLD_WIDTH,(sy1-sy0)/img.height*WORLD_HEIGHT);};
-      if(this.backdropImage)layer(this.backdropImage);
-      if(this.walkabilityVisible&&this.walkabilityImage){ctx.save();ctx.globalAlpha=Number(w.walkability?.displayOpacity??.35);layer(this.walkabilityImage);ctx.restore();}
-      for(const a of this.objects){if(a.x+a.size<left||a.x-a.size>right||a.y+a.size<top||a.y-a.size>bottom)continue;ctx.save();ctx.globalAlpha=Number.isFinite(a.opacity)?a.opacity:1;if(a.lighting==='warm')ctx.filter='sepia(.16) saturate(1.12)';else if(a.lighting==='night')ctx.filter='brightness(.72) saturate(.8)';this.object(ctx,a);ctx.restore();}
-      for(const a of (w.startPositions||[])){if(a.x<left-40||a.x>right+40||a.y<top-40||a.y>bottom+40)continue;ctx.beginPath();ctx.arc(a.x,a.y,Math.max(26,a.radius||24),0,Math.PI*2);ctx.fillStyle='#efe7ca';ctx.fill();ctx.strokeStyle='#345744';ctx.lineWidth=5;ctx.stroke();ctx.fillStyle='#274b3d';ctx.font='700 24px system-ui';ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillText('S',a.x,a.y);}
-      if(this.night){ctx.fillStyle='rgba(10,25,53,.42)';ctx.fillRect(left,top,right-left,bottom-top);}return c;}
+    if(w.backdrop){
+      ctx.fillStyle='#819b79';ctx.fillRect(left,top,right-left,bottom-top);
+      const layer=(file,[x,y,width,height]=[0,0,w.width,w.height])=>{
+        const img=this.sceneImages.get(file);if(!img)return;
+        const l=Math.max(left,x),t=Math.max(top,y),r=Math.min(right,x+width),b=Math.min(bottom,y+height);
+        if(r<=l||b<=t)return;
+        const sx=img.width/width,sy=img.height/height;
+        ctx.drawImage(img,(l-x)*sx,(t-y)*sy,(r-l)*sx,(b-t)*sy,l,t,r-l,b-t);
+      };
+      layer(w.backdrop);
+      if(this.walkabilityVisible){
+        ctx.save();ctx.globalAlpha=w.walkability?.displayOpacity??.35;layer(w.walkability?.image);ctx.restore();
+      }
+      const bridge=w.bridge?.states[this.bridgeState];
+      if(bridge)layer(bridge.image,w.bridge.worldRect);
+      for(const a of this.objects){
+        if(a.x+a.size<left||a.x-a.size>right||a.y+a.size<top||a.y-a.size>bottom)continue;
+        ctx.save();ctx.globalAlpha=Number.isFinite(a.opacity)?a.opacity:1;
+        if(a.lighting==='warm')ctx.filter='sepia(.16) saturate(1.12)';
+        else if(a.lighting==='night')ctx.filter='brightness(.72) saturate(.8)';
+        this.object(ctx,a);ctx.restore();
+      }
+      for(const a of (w.startPositions||[])){
+        if(a.x<left-40||a.x>right+40||a.y<top-40||a.y>bottom+40)continue;
+        ctx.beginPath();ctx.arc(a.x,a.y,Math.max(26,a.radius||24),0,Math.PI*2);ctx.fillStyle='#efe7ca';ctx.fill();
+        ctx.strokeStyle='#345744';ctx.lineWidth=5;ctx.stroke();ctx.fillStyle='#274b3d';
+        ctx.font='700 24px system-ui';ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillText('S',a.x,a.y);
+      }
+      if(this.night){ctx.fillStyle='rgba(10,25,53,.42)';ctx.fillRect(left,top,right-left,bottom-top);}
+      if(this.walkabilityVisible){
+        for(const a of w.objects){
+          const area=a.walkableArea;
+          if(area?.shape!=='circle'||a.x+area.radius<left||a.x-area.radius>right||a.y+area.radius<top||a.y-area.radius>bottom)continue;
+          ctx.beginPath();ctx.arc(a.x,a.y,area.radius,0,Math.PI*2);ctx.fillStyle='#63cbb699';ctx.fill();
+        }
+        if(bridge?.walkabilityImage){
+          ctx.save();ctx.globalAlpha=w.bridge.displayOpacity;layer(bridge.walkabilityImage,w.bridge.worldRect);ctx.restore();
+        }
+      }
+      return c;
+    }
     ctx.fillStyle=p.base;ctx.fillRect(left,top,right-left,bottom-top);
     // Elliptical ecological zones blend in both axes; there are no fixed biome bands.
     for(const z of w.regions){if(Math.abs(z.x-(left+right)/2)>z.rx*1.4+CHUNK||Math.abs(z.y-(top+bottom)/2)>z.ry*1.4+CHUNK)continue;

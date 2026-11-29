@@ -5,8 +5,8 @@
 <meta name="theme-color" content="#203e35"><meta name="description" content="A seeded landscape laboratory. Generate and explore a 10,000 by 3,000 world.">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <title>terraform_generator · Landscape lab</title>
-<link rel="manifest" href="./manifest.webmanifest"><link rel="icon" href="./assets/icon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="./assets/icon-192.png"><link rel="stylesheet" href="./styles.css?v=0.9.0">
-<script src="./config.js"></script><script type="module" src="./src/app.js?v=0.9.0"></script>
+<link rel="manifest" href="./manifest.webmanifest"><link rel="icon" href="./assets/icon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="./assets/icon-192.png"><link rel="stylesheet" href="./styles.css?v=0.10.0">
+<script src="./config.js"></script><script type="module" src="./src/app.js?v=0.10.0"></script>
 </head>
 <body>
 <section id="login" class="login-screen" aria-labelledby="loginTitle">
@@ -17,13 +17,13 @@
       <div id="googleButton" class="google-button"></div><button id="retryGoogle" class="secondary" hidden>Retry Google sign-in</button>
       <div id="setup" class="setup-note" hidden><strong>Google sign-in setup needed</strong><p>Add your public Google Web client ID to <code>config.js</code> and authorize this site’s origin in Google Cloud.</p><p class="origin-line">Current origin: <code id="origin"></code></p><p>The included README has the exact publishing steps.</p></div>
       <p class="privacy">Your sign-in is used for this visit only.<br>No login database, saved profile or usage history.</p>
-    </div><div class="login-foot">POC 0.9.0 <span>Built for landscape viewing</span></div>
+    </div><div class="login-foot">POC 0.10.0 <span>Built for landscape viewing</span></div>
   </div>
 </section>
 <main id="viewer" hidden>
   <header class="toolbar"><div class="brand"><img src="./assets/icon.svg" width="32" height="32" alt=""><div>terraform_generator<small>LANDSCAPE LAB</small></div></div>
     <form id="seedForm" class="seed-form"><label for="seed">World seed</label><div class="seed-controls"><input id="seed" name="seed" type="text" inputmode="numeric" pattern="[0-9]+" value="8827" maxlength="20" autocomplete="off" spellcheck="false" aria-describedby="seedError"><button id="generate" class="primary" type="submit">Generate</button></div></form>
-    <label class="sr-only" for="examples">Try a landscape type</label><select id="examples" class="examples"><option value="">Try a landscape…</option><option value="8827">Quietwater Refuge · JSON</option><option value="8">Winding riverlands · 8</option><option value="1">Ancient woodland · 1</option><option value="3">Level 3 · backdrop pending</option><option value="0">Granite highlands · 0</option><option value="15">Orchard country · 15</option><option value="4">Amberwood valleys · 4</option></select>
+    <label class="sr-only" for="examples">Try a landscape type</label><select id="examples" class="examples"><option value="">Try a landscape…</option><option value="8827">Quietwater Refuge · JSON</option><option value="13">Winding riverlands · 13</option><option value="1">Ancient woodland · 1</option><option value="3">Level 3 · backdrop pending</option><option value="0">Granite highlands · 0</option><option value="15">Orchard country · 15</option><option value="14">Amberwood valleys · 14</option></select>
     <div class="account"><span id="userName"></span><button id="signOut" class="text-button">Sign out</button></div>
   </header>
   <div id="seedError" class="seed-error" role="alert" hidden></div>
@@ -31,6 +31,11 @@
     <canvas id="landscape" tabindex="0" aria-label="Landscape. Drag in any direction to explore. Double-tap or double-click to zoom in. Use plus or minus to zoom, or Fit height. Arrow keys pan in all four directions."></canvas>
     <div id="empty" class="empty-view"><span class="eyebrow">READY TO TERRAFORM</span><h2>Your next landscape<br>starts with a number.</h2><p>Enter a seed above and select Generate.</p></div>
     <div id="worldBadge" class="world-badge" hidden><span class="badge-kicker" id="regionIndex">REGION 01 / 10</span><h2 id="regionName">Woodland</h2><div><span>10,000 × 3,000</span><span id="safeCount"></span><span id="sourceLabel"></span></div></div>
+    <div id="bridgeTools" class="bridge-tools" hidden>
+      <button id="bridgeToggle" class="fit-button" type="button" aria-pressed="true" aria-describedby="bridgeStatus" title="Switch between intact and broken">Bridge: intact</button>
+      <span id="bridgeStatus" class="sr-only" role="status">Deck connects the two banks.</span>
+      <div id="maskLegend" class="mask-legend" hidden><span>Walkable ground</span><span>Walkable object</span></div>
+    </div>
     <div id="generation" class="generation-overlay" role="status" aria-live="polite" hidden><div class="generation-card"><span class="eyebrow">TERRAFORMING</span><h2 id="generationMessage">Shaping the landscape…</h2><div class="progress-track"><div id="generationProgress"></div></div><p>One seed. Reusable scenery. A connected world.</p></div></div>
     <div id="helpTip" class="help-tip" hidden>Drag in any direction <span>·</span> Double-tap to zoom in <span>·</span> Pinch or scroll to zoom</div>
   </section>
@@ -39,7 +44,7 @@
     <div class="vertical-pan-controls"><button id="panUp" class="icon-button" aria-label="Pan up" title="Pan up (zoom in after Fit height)">↑</button><button id="panDown" class="icon-button" aria-label="Pan down" title="Pan down (zoom in after Fit height)">↓</button></div>
     <div class="view-meta"><button id="walkabilityToggle" class="theme-button mask-button" aria-pressed="true" hidden>Hide walkability</button><button id="theme" class="theme-button" aria-pressed="false">Night view</button><output id="position">0–0 / 10,000</output></div>
   </footer>
-  <div class="status-bar"><span id="status" role="status">Choose a seed to begin.</span><span id="buildLabel">Loading viewer 0.9.0…</span></div>
+  <div class="status-bar"><span id="status" role="status">Choose a seed to begin.</span><span id="buildLabel">Loading viewer 0.10.0…</span></div>
 </main>
 <div id="orientationPause" class="orientation-pause" role="dialog" aria-modal="true" aria-labelledby="rotateTitle" hidden><div class="rotate-symbol" aria-hidden="true">▯</div><span class="eyebrow">VIEWING PAUSED</span><h2 id="rotateTitle">Turn your phone<br>to landscape.</h2><p>Your place will be here when you turn back.</p></div>
 <div id="updateNotice" class="update-notice" role="status" hidden><span>A new viewer version is ready.</span><button id="applyUpdate" class="secondary">Update now</button></div>
