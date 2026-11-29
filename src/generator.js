@@ -1,6 +1,6 @@
-import {buildNetwork,shorelines} from './crossings.js?v=0.12.0';
-import {populatePalette,ECOLOGY} from './scenery.js?v=0.12.0';
-import {validateBlueprint} from './blueprint.js?v=0.12.0';
+import {buildNetwork,shorelines} from './crossings.js?v=0.13.0';
+import {populatePalette,ECOLOGY} from './scenery.js?v=0.13.0';
+import {validateBlueprint} from './blueprint.js?v=0.13.0';
 /** Deterministic semantic landscape planning. No DOM, network or runtime randomness. */
 export const WORLD_WIDTH=10000, WORLD_HEIGHT=3000, CELL=25;
 export const GENERATOR_VERSION='tf-geography-4';

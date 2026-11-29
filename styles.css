@@ -18,3 +18,10 @@
 .mask-legend span::before{content:"";display:inline-block;width:8px;height:8px;margin-right:4px;border-radius:50%;background:#876241}
 .mask-legend span+span::before{background:#289987}
 @media(max-width:760px){.bridge-tools{top:10px;right:10px}.bridge-tools .fit-button{font-size:12px}.mask-legend{flex-direction:column;gap:3px;padding:4px 7px;font-size:10px}}
+
+.scene-tools{display:flex;gap:5px;align-items:center;flex-wrap:wrap;padding:4px 12px;background:var(--paper)}
+.scene-tools button,.scene-tools select{font:inherit;font-size:13px;padding:5px 9px;border:1px solid #b7c5b6;border-radius:5px;background:#f8f7ee;color:#294638}
+.scene-tools button[aria-pressed=true]{background:#294f40;color:white}
+.scene-tools[hidden],.scene-tools select[hidden]{display:none}
+.bridge-tools{max-width:calc(100% - 24px);right:max(12px,env(safe-area-inset-right))}
+.bridge-tools select{max-width:100%}

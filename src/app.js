@@ -1,11 +1,11 @@
-import {describeLevel,BIOMES,GENERATOR_VERSION,zoneAt} from './generator.js?v=0.12.0';
-import {Camera} from './camera.js?v=0.12.0';
-import {LandscapeRenderer} from './renderer.js?v=0.12.0';
-import {readGoogleCredential,makeNonce,loadGoogleLibrary} from './auth.js?v=0.12.0';
-import {loadLevel} from './level-loader.js?v=0.12.0';
-import {DoubleTap} from './tap-zoom.js?v=0.12.0';
+import {describeLevel,BIOMES,GENERATOR_VERSION,zoneAt} from './generator.js?v=0.13.0';
+import {Camera} from './camera.js?v=0.13.0';
+import {LandscapeRenderer} from './renderer.js?v=0.13.0';
+import {readGoogleCredential,makeNonce,loadGoogleLibrary} from './auth.js?v=0.13.0';
+import {loadLevel} from './level-loader.js?v=0.13.0';
+import {DoubleTap} from './tap-zoom.js?v=0.13.0';
 const $=id=>document.getElementById(id);
-const APP_VERSION='0.12.0';
+const APP_VERSION='0.13.0';
 $('buildLabel').textContent=`Viewer v${APP_VERSION} · no gameplay`;
 const camera=new Camera(), renderer=new LandscapeRenderer($('landscape'),camera);
 let session=null,expiryTimer,nonce='',worker=null,requestId=0,busy=false,paused=false,world=null,frame=0,assetsPromise=null,night=false;
@@ -29,7 +29,7 @@ function metrics(){
   $('pan').value=String(Math.round(camera.progress*1000));
   const c=$('landscape');c.dataset.left=String(b.left);c.dataset.right=String(b.right);c.dataset.scale=String(camera.scale);c.dataset.worldWidth='10000';c.dataset.top=String(b.top);c.dataset.bottom=String(b.bottom);c.dataset.worldHeight='3000';c.dataset.checksum=world.checksum;c.dataset.source=world.sourceType;c.dataset.palette=world.paletteVersion||'backdrop-scene-v1';c.dataset.assetVariants=String(new Set(world.objects.map(o=>o.assetId)).size);c.dataset.places=String(world.places.length);
 }
-setInterval(()=>{if(night && world?.effects?.length && session && !paused && !document.hidden)schedule();},120);
+setInterval(()=>{if((renderer.preview?.player || renderer.preview?.lights || (night && world?.effects?.length)) && session && !paused && !document.hidden)schedule();},50);
 function draw(){frame=0;if(paused||!session||!world)return;renderer.draw();metrics();}
 function schedule(){if(!frame&&!paused)frame=requestAnimationFrame(draw);}
 function resize(){if(!session)return;renderer.resize();schedule();}
@@ -72,7 +72,7 @@ function signOut(message){
   clearTimeout(expiryTimer);session=null;busy=false;world=null;requestId++;worker?.terminate();worker=null;renderer.setWorld(null);renderer.dispose();
   if(frame){cancelAnimationFrame(frame);frame=0;}
   pointers.clear();pinch=null;doubleTap.reset();night=false;renderer.setNight(false);document.body.classList.remove('night');
-  $('viewer').hidden=true;$('login').hidden=false;$('generation').hidden=true;$('empty').hidden=false;$('worldBadge').hidden=true;$('helpTip').hidden=true;
+  resetSceneTools();$('viewer').hidden=true;$('login').hidden=false;$('generation').hidden=true;$('empty').hidden=false;$('worldBadge').hidden=true;$('helpTip').hidden=true;
   $('buildLabel').textContent=`Viewer v${APP_VERSION} · no gameplay`;$('theme').textContent='Night view';$('theme').setAttribute('aria-pressed','false');clearError();
   window.google?.accounts?.id.disableAutoSelect();
   initializeGoogle().then(()=>{if(message){$('signInState').hidden=false;$('signInState').textContent=message;}});
@@ -80,7 +80,7 @@ function signOut(message){
 }
 function progress(message,value){$('generationMessage').textContent=message;$('generationProgress').style.width=`${value*100}%`;}
 function runWorker(seed,id){return new Promise((resolve,reject)=>{
-  try{worker=new Worker(new URL('./worker.js?v=0.12.0',import.meta.url),{type:'module'});}catch{loadLevel(seed).then(resolve,reject);return;}
+  try{worker=new Worker(new URL('./worker.js?v=0.13.0',import.meta.url),{type:'module'});}catch{loadLevel(seed).then(resolve,reject);return;}
   worker.onmessage=e=>{if(id!==requestId)return;const data=e.data;if(data.type==='progress')progress(data.message,data.progress);if(data.type==='complete'){worker.terminate();worker=null;resolve(data.world);}if(data.type==='error'){worker.terminate();worker=null;reject(new Error(data.message));}};
   worker.onerror=()=>{worker?.terminate();worker=null;reject(new Error('The landscape worker could not start. Reload the page and check that all project files were uploaded.'));};
   worker.postMessage({id,seed});
@@ -95,6 +95,7 @@ async function generate(event){
     const next=await runWorker(descriptor.seed,id);if(id!==requestId||!session)return;
     const images=await renderer.loadSceneImages(next);if(id!==requestId||!session)return;
     world=next;$('seed').value=world.seed;renderer.setWorld(world,images);
+    resetSceneTools();
     $('bridgeTools').hidden=!world.bridge;
     if(world.bridge){
       $('bridgeSelect').replaceChildren(...world.sceneBridges.map(b=>new Option(b.label,b.id)));
@@ -133,6 +134,50 @@ $('panLeft').onclick=()=>move(()=>camera.pan(camera.width*.6));$('panRight').onc
 $('panUp').onclick=()=>move(()=>camera.pan(0,camera.height*.6));$('panDown').onclick=()=>move(()=>camera.pan(0,-camera.height*.6));
 $('pan').addEventListener('input',()=>move(()=>camera.setProgress(Number($('pan').value)/1000)));
 $('walkabilityToggle').onclick=()=>{if(!canInteract()||!world.walkability)return;const visible=$('walkabilityToggle').getAttribute('aria-pressed')!=='true';renderer.setWalkabilityVisible(visible);$('walkabilityToggle').setAttribute('aria-pressed',String(visible));$('walkabilityToggle').textContent=visible?'Hide walkability':'Show walkability';$('maskLegend').hidden=!visible||!world.bridge;schedule();};
+const previewButtons=[...document.querySelectorAll('[data-preview]')];
+function resetSceneTools(){
+  $('sceneTools').hidden=!world?.playerPreview;
+  for(const button of previewButtons)button.setAttribute('aria-pressed','false');
+  $('inspectPoint').replaceChildren();$('inspectPoint').hidden=true;
+}
+function focusLocation(point){
+  camera.x=point.x;camera.y=point.y;camera.clamp();
+}
+function locations(kind){
+  if(kind==='bases')return world.startPositions;
+  if(kind==='safe')return world.objects.filter(o=>o.kind==='safe-platform');
+  if(kind==='player')return [world.objects.find(o=>o.kind==='cottage')];
+  return [...world.effects.map((e,i)=>({...e,label:e.kind==='platform'?'Sanctuary glow '+(world.effects.slice(0,i).filter(a=>a.kind==='platform').length+1):e.kind==='window'?'Cottage window':'Window shadows'})),...world.startPositions];
+}
+function updateLocations(){
+  const select=$('inspectPoint');select.replaceChildren(new Option('Go to location…',''));
+  for(const button of previewButtons){
+    const kind=button.dataset.preview;
+    if(!renderer.preview[kind])continue;
+    const group=document.createElement('optgroup');group.label=button.textContent;
+    for(const p of locations(kind))group.append(new Option(p.label,[p.x,p.y].join(',')));
+    select.append(group);
+  }
+  select.hidden=select.options.length<2;
+}
+for(const button of previewButtons)button.onclick=()=>move(()=>{
+  const kind=button.dataset.preview,active=!renderer.preview[kind];
+  renderer.preview[kind]=active;button.setAttribute('aria-pressed',String(active));
+  updateLocations();
+  if(active){
+    if(kind==='player'){
+      renderer.playerStarted=performance.now()/1000;
+      camera.zoom(Math.min(camera.maxScale,Math.max(camera.minScale,Math.min(camera.width/1200,camera.height/900)))/camera.scale);
+    }
+    if(kind==='lights')renderer.lightStarted=performance.now()/1000-2;
+    focusLocation(locations(kind)[0]);
+  }
+  if(kind==='lights' && active)setStatus('Lighting preview · bases glow for the final second of a repeating 3-second preview round.');
+});
+$('inspectPoint').onchange=()=>move(()=>{
+  if(!$('inspectPoint').value)return;
+  const [x,y]=$('inspectPoint').value.split(',').map(Number);focusLocation({x,y});
+});
 function showBridgeState(){
   const intact=renderer.bridgeStates[$('bridgeSelect').value]==='intact';
   $('bridgeToggle').textContent=intact?'Bridge: intact':'Bridge: broken';
@@ -182,7 +227,7 @@ if('serviceWorker' in navigator&&['https:','http:'].includes(location.protocol))
   let pendingWorker=null,applyingUpdate=false;
   navigator.serviceWorker.addEventListener('controllerchange',()=>{if(applyingUpdate)location.reload();});
   $('applyUpdate').onclick=()=>{if(!pendingWorker)return;applyingUpdate=true;$('applyUpdate').disabled=true;$('applyUpdate').textContent='Updating…';pendingWorker.postMessage({type:'ACTIVATE_UPDATE'});};
-  navigator.serviceWorker.register(new URL('../sw.js?v=0.12.0',import.meta.url),{scope:new URL('../',import.meta.url).pathname,updateViaCache:'none'}).then(registration=>{
+  navigator.serviceWorker.register(new URL('../sw.js?v=0.13.0',import.meta.url),{scope:new URL('../',import.meta.url).pathname,updateViaCache:'none'}).then(registration=>{
     const offer=()=>{if(registration.waiting){pendingWorker=registration.waiting;$('updateNotice').hidden=false;}};
     offer();registration.addEventListener('updatefound',()=>{const installing=registration.installing;installing?.addEventListener('statechange',()=>{if(installing.state==='installed'&&navigator.serviceWorker.controller)offer();});});
     registration.update().catch(()=>{});

@@ -1,0 +1,528 @@
+{
+  "schemaVersion": 1,
+  "revision": 5,
+  "id": "1",
+  "name": "Ancient Woodland Stream",
+  "biome": "Ancient woodland",
+  "size": [
+    10000,
+    3000
+  ],
+  "backdrop": "woodland-01/level-1-r5.webp",
+  "walkability": {
+    "image": "woodland-01/r5-ground.png",
+    "width": 6000,
+    "height": 1800,
+    "mapping": "full-image-to-world",
+    "channel": "alpha",
+    "walkableWhenAlphaAbove": 127,
+    "displayColor": "#876241",
+    "displayOpacity": 0.38,
+    "note": "Opaque alpha permits foot placement. Broad clearings on both banks exclude water, hard obstacles and dense woodland. Narrow shaded gaps follow usable ground."
+  },
+  "placements": [
+    {
+      "id": "woodland-cottage",
+      "label": "Woodland Cottage",
+      "kind": "cottage",
+      "assetId": "cabin_moss_roof",
+      "x": 2620,
+      "y": 2110,
+      "size": 700,
+      "angle": -0.12,
+      "opacity": 1,
+      "lighting": "daylight",
+      "walkableArea": null,
+      "angleRadians": -0.12,
+      "orientation": "east-west",
+      "transparency": 0,
+      "groundBlock": {
+        "polygon": [
+          [
+            2354,
+            2180
+          ],
+          [
+            2354,
+            2100
+          ],
+          [
+            2640,
+            1966
+          ],
+          [
+            2894,
+            2050
+          ],
+          [
+            2894,
+            2210
+          ],
+          [
+            2672,
+            2360
+          ],
+          [
+            2480,
+            2270
+          ]
+        ]
+      },
+      "baked": true
+    },
+    {
+      "id": "safe-zone-1",
+      "label": "Safe Zone 1",
+      "kind": "safe-platform",
+      "assetId": "safe_platform_open",
+      "x": 8100.0,
+      "y": 916.667,
+      "size": 188,
+      "angle": 0,
+      "opacity": 1,
+      "lighting": "daylight",
+      "walkableArea": {
+        "shape": "circle",
+        "radius": 77
+      },
+      "angleRadians": 0,
+      "orientation": "east-west",
+      "transparency": 0,
+      "baked": true
+    },
+    {
+      "id": "berry-site-1",
+      "label": "Berry Tree 1",
+      "kind": "berry-tree",
+      "assetId": "berry_tree_spreading_empty",
+      "x": 5008.333,
+      "y": 2158.333,
+      "size": 185,
+      "angle": 0.22,
+      "opacity": 1,
+      "lighting": "daylight",
+      "clusters": 3,
+      "walkableArea": null,
+      "angleRadians": 0.22,
+      "orientation": "east-west",
+      "transparency": 0,
+      "groundBlock": {
+        "rx": 40,
+        "ry": 27,
+        "dy": 30
+      },
+      "baked": true,
+      "berryState": "ripe",
+      "berryImages": {
+        "green": "berries_blackberry_green",
+        "ripe": "berries_blackberry_ripe",
+        "picked": null
+      }
+    },
+    {
+      "id": "berry-site-2",
+      "label": "Berry Bush 1",
+      "kind": "berry-bush",
+      "assetId": "berry_gooseberry_empty",
+      "x": 6591.667,
+      "y": 2041.667,
+      "size": 112,
+      "angle": -0.18,
+      "opacity": 1,
+      "lighting": "daylight",
+      "clusters": 2,
+      "walkableArea": null,
+      "angleRadians": -0.18,
+      "orientation": "east-west",
+      "transparency": 0,
+      "groundBlock": {
+        "rx": 40,
+        "ry": 30
+      },
+      "baked": true,
+      "berryState": "ripe",
+      "berryImages": {
+        "green": "berries_gooseberry_green",
+        "ripe": "berries_gooseberry_ripe",
+        "picked": null
+      }
+    },
+    {
+      "id": "camp-1",
+      "label": "Camp 1",
+      "kind": "camp",
+      "assetId": "tent_small",
+      "x": 6416.667,
+      "y": 1966.667,
+      "size": 265,
+      "angle": 0.12,
+      "opacity": 0.96,
+      "lighting": "warm",
+      "walkableArea": null,
+      "angleRadians": 0.12,
+      "orientation": "diagonal",
+      "transparency": 0.04,
+      "groundBlock": {
+        "rx": 91,
+        "ry": 65,
+        "dy": 16
+      },
+      "baked": true
+    },
+    {
+      "id": "safe-zone-2",
+      "label": "Safe Zone 2",
+      "kind": "safe-platform",
+      "assetId": "safe_platform_open",
+      "x": 1520,
+      "y": 1885,
+      "size": 188,
+      "angle": 0,
+      "opacity": 1,
+      "lighting": "daylight",
+      "walkableArea": {
+        "shape": "circle",
+        "radius": 77
+      },
+      "angleRadians": 0,
+      "orientation": "east-west",
+      "transparency": 0,
+      "baked": true
+    }
+  ],
+  "startPositions": [
+    {
+      "id": "base_1",
+      "label": "Base 1",
+      "x": 1318.182,
+      "y": 1772.727,
+      "radius": 24
+    },
+    {
+      "id": "base_2",
+      "label": "Base 2",
+      "x": 2254.545,
+      "y": 2318.182,
+      "radius": 24
+    },
+    {
+      "id": "base_3",
+      "label": "Base 3",
+      "x": 2745.455,
+      "y": 1100.0,
+      "radius": 24
+    },
+    {
+      "id": "base_4",
+      "label": "Base 4",
+      "x": 4636.364,
+      "y": 1309.091,
+      "radius": 24
+    },
+    {
+      "id": "base_5",
+      "label": "Base 5",
+      "x": 5309.091,
+      "y": 2109.091,
+      "radius": 24
+    },
+    {
+      "id": "base_6",
+      "label": "Base 6",
+      "x": 7372.727,
+      "y": 1672.727,
+      "radius": 24
+    },
+    {
+      "id": "base_7",
+      "label": "Base 7",
+      "x": 8581.818,
+      "y": 1054.545,
+      "radius": 24
+    },
+    {
+      "id": "base_8",
+      "label": "Base 8",
+      "x": 9045.455,
+      "y": 2472.727,
+      "radius": 24
+    }
+  ],
+  "notes": "Crossings are keyed by id. Each state shares a registered scenery patch and owns its surface mask. Foot positions are measured in world coordinates.",
+  "cameraFocus": [
+    5754.167,
+    1666.667
+  ],
+  "bridges": [
+    {
+      "id": "willow-crossing",
+      "label": "Willow Crossing",
+      "worldRect": [
+        5336.667,
+        1333.333,
+        833.333,
+        666.667
+      ],
+      "landings": [
+        [
+          5515.0,
+          1526.667
+        ],
+        [
+          5986.667,
+          1765.0
+        ]
+      ],
+      "defaultState": "broken",
+      "displayOpacity": 0.72,
+      "walkableWhenAlphaAbove": 127,
+      "states": {
+        "intact": {
+          "image": "woodland-01/willow-crossing-intact.png",
+          "walkabilityImage": "woodland-01/willow-crossing-intact-deck.png"
+        },
+        "broken": {
+          "image": "woodland-01/willow-crossing-broken.png",
+          "walkabilityImage": "woodland-01/willow-crossing-broken-deck.png"
+        }
+      }
+    },
+    {
+      "id": "ruins-arch",
+      "label": "Old Stone Arch",
+      "worldRect": [
+        2283.333,
+        1308.333,
+        833.333,
+        666.667
+      ],
+      "landings": [
+        [
+          2668.333,
+          1480.0
+        ],
+        [
+          2708.333,
+          1780.0
+        ]
+      ],
+      "defaultState": "intact",
+      "displayOpacity": 0.72,
+      "walkableWhenAlphaAbove": 127,
+      "states": {
+        "intact": {
+          "image": "woodland-01/r4-stone-crossing-intact.png",
+          "walkabilityImage": "woodland-01/stone-crossing-intact-deck.png"
+        },
+        "broken": {
+          "image": "woodland-01/r4-stone-crossing-broken.png",
+          "walkabilityImage": "woodland-01/stone-crossing-broken-deck.png"
+        }
+      }
+    }
+  ],
+  "effects": [
+    {
+      "kind": "platform",
+      "x": 8100,
+      "y": 916.667,
+      "rx": 92,
+      "ry": 58,
+      "color": "136,250,214"
+    },
+    {
+      "kind": "window",
+      "x": 2454.8,
+      "y": 2173.0,
+      "rx": 26,
+      "ry": 33,
+      "color": "255,205,117"
+    },
+    {
+      "kind": "spill",
+      "x": 2432.8,
+      "y": 2314,
+      "rx": 64,
+      "ry": 30,
+      "color": "255,195,101"
+    },
+    {
+      "kind": "platform",
+      "x": 1520,
+      "y": 1885,
+      "rx": 92,
+      "ry": 58,
+      "color": "136,250,214"
+    }
+  ],
+  "occluders": [
+    {
+      "id": "woodland-cottage",
+      "depthY": 2325,
+      "image": "woodland-01/cottage-foreground.png",
+      "worldRect": [
+        2270,
+        1760,
+        700,
+        700
+      ]
+    }
+  ],
+  "playerPreview": {
+    "height": 106,
+    "route": [
+      [
+        2310,
+        1940
+      ],
+      [
+        2750,
+        1940
+      ],
+      [
+        2740,
+        1950
+      ],
+      [
+        2600,
+        1950
+      ],
+      [
+        2590,
+        1960
+      ],
+      [
+        2450,
+        1960
+      ],
+      [
+        2330,
+        2080
+      ],
+      [
+        2330,
+        2190
+      ],
+      [
+        2520,
+        2380
+      ],
+      [
+        2530,
+        2380
+      ],
+      [
+        2540,
+        2390
+      ],
+      [
+        2550,
+        2390
+      ],
+      [
+        2560,
+        2400
+      ],
+      [
+        2570,
+        2400
+      ],
+      [
+        2580,
+        2410
+      ],
+      [
+        2590,
+        2410
+      ],
+      [
+        2600,
+        2420
+      ],
+      [
+        2620,
+        2420
+      ],
+      [
+        2630,
+        2430
+      ],
+      [
+        2620,
+        2420
+      ],
+      [
+        2600,
+        2420
+      ],
+      [
+        2590,
+        2410
+      ],
+      [
+        2580,
+        2410
+      ],
+      [
+        2570,
+        2400
+      ],
+      [
+        2560,
+        2400
+      ],
+      [
+        2550,
+        2390
+      ],
+      [
+        2540,
+        2390
+      ],
+      [
+        2530,
+        2380
+      ],
+      [
+        2520,
+        2380
+      ],
+      [
+        2330,
+        2190
+      ],
+      [
+        2330,
+        2080
+      ],
+      [
+        2450,
+        1960
+      ],
+      [
+        2590,
+        1960
+      ],
+      [
+        2600,
+        1950
+      ],
+      [
+        2740,
+        1950
+      ],
+      [
+        2750,
+        1940
+      ]
+    ],
+    "speed": 130
+  },
+  "roundEndLight": {
+    "targets": "startPositions",
+    "lastSeconds": 1,
+    "rx": 68,
+    "ry": 43,
+    "color": "255,209,92"
+  }
+}
