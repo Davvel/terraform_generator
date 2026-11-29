@@ -3,3 +3,5 @@
 /* Primary actions and inputs remain readable on landscape phones. */
 .primary,.fit-button,.theme-button,.text-button{font-size:14px}.seed-controls input{font-size:16px}.view-controls button{min-height:34px}.login-body .intro{font-size:16px}.setup-note{font-size:14px}
 @media(max-width:760px) and (orientation:landscape){.primary,.fit-button,.theme-button,.text-button{font-size:14px}.seed-controls input{font-size:16px}.account .text-button{font-size:12px}.login-body .intro{font-size:13px}.setup-note{font-size:12px}.toolbar{gap:8px}.seed-form label{display:none}}
+
+.vertical-pan-controls{display:flex;gap:4px}.vertical-pan-controls .icon-button{font-size:18px}.vertical-pan-controls button:disabled{cursor:default}.view-controls{gap:14px}

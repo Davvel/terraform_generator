@@ -1,4 +1,4 @@
-const VERSION='terraform-generator-0.1.0';
+const VERSION='terraform-generator-0.2.0';
 const scopeURL=new URL('./',self.location.href);
 const PREFIX=`terraform-generator:${scopeURL.pathname}:`;
 const CACHE=`${PREFIX}${VERSION}-shell`;

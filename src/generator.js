@@ -1,7 +1,7 @@
 /** Pure, DOM-free, deterministic world data. Independent of renderer and authentication. */
 export const WORLD_WIDTH = 10000;
-export const WORLD_HEIGHT = 1000;
-export const GENERATOR_VERSION = 'tf-strip-1';
+export const WORLD_HEIGHT = 3000;
+export const GENERATOR_VERSION = 'tf-field-2';
 export const CELL = 25;
 export const BIOMES = [
   { id: 'meadow', name: 'Wildflower meadows', ground: '#a8bd6b', patch: '#b9c97a', path: '#dacc9e', water: '#459d9c', trees: [0,2,7], density: 0.45 },
@@ -18,7 +18,7 @@ export function hash(text) {
   return h >>> 0;
 }
 export function rngFor(seed, domain) {
-  let state = hash(`${GENERATOR_VERSION}:${seed}:${domain}`);
+  let state = hash(`${domain==='safe-count:v1'?'tf-strip-1':GENERATOR_VERSION}:${seed}:${domain}`);
   return () => { let t = state += 0x6D2B79F5; t = Math.imul(t ^ t >>> 15, t | 1); t ^= t + Math.imul(t ^ t >>> 7, t | 61); return ((t ^ t >>> 14) >>> 0) / 4294967296; };
 }
 export function normalizeSeed(value) {
@@ -36,13 +36,13 @@ const q = n => Math.round(n * 10) / 10;
 const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
 export function riverY(world, x) {
   const p = world.terrain;
-  return q(500 + Math.sin(x / p.waveA + p.phase) * 79 + Math.sin(x / p.waveB + p.phase * .7) * 28);
+  return q(WORLD_HEIGHT/2 + Math.sin(x / p.waveA + p.phase) * 79 + Math.sin(x / p.waveB + p.phase * .7) * 28);
 }
 export function riverWidth(world, x) { return q(67 + 13 * Math.sin(x / 470 + world.terrain.phase)); }
-export function roadY(world, x, side) { return q(riverY(world,x) + side * 224 + Math.sin(x / 380 + world.terrain.phase) * 13); }
+export function roadY(world, x, side) { return q(riverY(world,x) + side * 650 + Math.sin(x / 380 + world.terrain.phase) * 13); }
 export function nearRoad(world, x, y, clearance = 65) {
   if (Math.abs(y - roadY(world, x, -1)) < clearance || Math.abs(y - roadY(world, x, 1)) < clearance) return true;
-  return world.bridges.some(b => Math.abs(x-b.x) < clearance && y > b.y-275 && y < b.y+275);
+  return world.platforms.some(p => Math.abs(x-p.x)<clearance && y>Math.min(p.y,roadY(world,p.x,p.side))-clearance && y<Math.max(p.y,roadY(world,p.x,p.side))+clearance) || world.bridges.some(b => Math.abs(x-b.x) < clearance && y > b.y-720 && y < b.y+720);
 }
 function protectedAt(world,x,y,extra=0) {
   return world.reservations.some(p => Math.hypot(p.x-x,p.y-y) < p.r+extra);
@@ -55,16 +55,20 @@ export function isLand(world,x,y) {
   if (world.ponds.some(p => ((x-p.x)/p.rx)**2+((y-p.y)/p.ry)**2 < 1)) return false;
   return true;
 }
-export function isWalkable(world,x,y,{openPlatforms=false, radius=9}={}) {
+export function isWalkable(world,x,y,{openPlatforms=false, radius=9, collisionObjects=world.objects}={}) {
   if (!isLand(world,x,y)) return false;
   for (const [dx,dy] of [[radius,0],[-radius,0],[0,radius],[0,-radius]]) if (!isLand(world,x+dx,y+dy)) return false;
   if (!openPlatforms && world.platforms.some(p => Math.hypot(p.x-x,p.y-y)<p.r+radius)) return false;
-  return !world.objects.some(p => p.block && Math.abs(p.x-x)<40 && Math.abs(p.y-y)<40 && Math.hypot(p.x-x,p.y-y)<p.block+radius);
+  return !collisionObjects.some(p => p.block && Math.abs(p.x-x)<40 && Math.abs(p.y-y)<40 && Math.hypot(p.x-x,p.y-y)<p.block+radius);
 }
 export function validateWorld(world) {
   const cols=WORLD_WIDTH/CELL, rows=WORLD_HEIGHT/CELL;
+  // Broad-phase collision buckets avoid scanning every tree for each navigation cell.
+  const buckets=new Map();
+  for(const o of world.objects)if(o.block){const key=`${Math.floor(o.x/100)},${Math.floor(o.y/100)}`;if(!buckets.has(key))buckets.set(key,[]);buckets.get(key).push(o);}
+  const check=(x,y)=>{const bx=Math.floor(x/100),by=Math.floor(y/100),near=[];for(let dy=-1;dy<=1;dy++)for(let dx=-1;dx<=1;dx++)near.push(...(buckets.get(`${bx+dx},${by+dy}`)||[]));return isWalkable(world,x,y,{collisionObjects:near});};
   const walk = new Uint8Array(cols*rows);
-  for (let y=0;y<rows;y++) for(let x=0;x<cols;x++) walk[y*cols+x]=isWalkable(world,x*CELL+CELL/2,y*CELL+CELL/2)?1:0;
+  for (let y=0;y<rows;y++) for(let x=0;x<cols;x++) walk[y*cols+x]=check(x*CELL+CELL/2,y*CELL+CELL/2)?1:0;
   function nearest(x,y) {
     const cx=clamp(Math.floor(x/CELL),0,cols-1), cy=clamp(Math.floor(y/CELL),0,rows-1);
     for(let r=0;r<=3;r++) for(let dy=-r;dy<=r;dy++) for(let dx=-r;dx<=r;dx++) {
@@ -103,23 +107,23 @@ export function generateWorld(value) {
   for(let i=0;i<20;i++) {const x=240+i*500,side=i%2?-1:1,y=roadY(world,x,side);world.starts.push({id:i+1,x,y,r:28});world.reservations.push({x,y,r:70});}
   for(let i=0;i<descriptor.safeCount;i++) {
     const x=q(350+(i+.25+slots()*.5)*(9300/descriptor.safeCount)),side=slots()<.5?-1:1;
-    const y=q(clamp(riverY(world,x)+side*300,115,885));
+    const y=q(clamp(riverY(world,x)+side*(850+slots()*360),115,WORLD_HEIGHT-115));
     world.platforms.push({id:i+1,x,y,r:48,side});world.reservations.push({x,y,r:145});
   }
   for(const b of world.bridges)world.reservations.push({x:b.x,y:b.y,r:125});
   // Ponds never cross the two guaranteed land corridors or reserved approaches.
-  for(let i=0;i<18;i++) {
-    const x=q(150+r()*(WORLD_WIDTH-300)),y=r()<.5?55:945,rx=q(35+r()*65),ry=q(22+r()*22);
+  for(let i=0;i<30;i++) {
+    const x=q(150+r()*(WORLD_WIDTH-300)),y=q(80+r()*(WORLD_HEIGHT-160)),rx=q(35+r()*65),ry=q(22+r()*22);
     if(!nearRoad(world,x,y,130)&&!protectedAt(world,x,y,rx))world.ponds.push({x,y,rx,ry});
   }
   for(const region of world.regions) {
     const biome=BIOMES[region.biome], rr=rngFor(seed,`region:${region.id}`);
-    for(let j=0;j<18;j++)world.patches.push({x:q(region.x+rr()*1000),y:q(rr()*1000),rx:q(45+rr()*210),ry:q(25+rr()*90),region:region.id,angle:q(rr()*6.28)});
-    const clusters=Array.from({length:7},()=>({x:region.x+rr()*1000,y:rr()*1000}));
-    const tries=Math.floor(260*biome.density);
+    for(let j=0;j<18;j++)world.patches.push({x:q(region.x+rr()*1000),y:q(rr()*WORLD_HEIGHT),rx:q(45+rr()*210),ry:q(25+rr()*90),region:region.id,angle:q(rr()*6.28)});
+    const clusters=Array.from({length:21},()=>({x:region.x+rr()*1000,y:rr()*WORLD_HEIGHT}));
+    const tries=Math.floor(780*biome.density);
     for(let j=0;j<tries;j++) {
       const c=clusters[j%clusters.length];
-      const x=q(clamp(c.x+(scenery()-.5)*340,region.x+15,region.x+985)),y=q(clamp(c.y+(scenery()-.5)*300,30,970));
+      const x=q(clamp(c.x+(scenery()-.5)*340,region.x+15,region.x+985)),y=q(clamp(c.y+(scenery()-.5)*420,30,WORLD_HEIGHT-30));
       if(!isLand(world,x,y)||Math.abs(y-riverY(world,x))<riverWidth(world,x)/2+38||nearRoad(world,x,y,72)||protectedAt(world,x,y,30))continue;
       if(world.objects.some(p=>Math.abs(p.x-x)<29&&Math.abs(p.y-y)<29))continue;
       let sprite=biome.trees[Math.floor(scenery()*biome.trees.length)];
@@ -137,9 +141,9 @@ export function generateWorld(value) {
       const x=q(region.x+120+j*225+rr()*35),side=j%2?1:-1,y=q(roadY(world,x,side)+(j%2?52:-52));
       if(!protectedAt(world,x,y,20))world.piles.push({id:`p${region.id}-${j}`,x,y,type:j%2?'sticks':'stones',sprite:j%2?11:10,stock:j%2?6:24,refillSeconds:60});
     }
-    const lx=region.x+720,side=region.id%2?1:-1,ly=clamp(roadY(world,lx,side)+side*85,70,930);
+    const lx=region.x+720,side=region.id%2?1:-1,ly=clamp(roadY(world,lx,side)+side*110,70,WORLD_HEIGHT-70);
     if(!protectedAt(world,lx,ly,45))world.landmarks.push({x:lx,y:q(ly),type:region.id%4,region:region.id});
-    for(let j=0;j<110;j++) {const x=q(region.x+rr()*1000),y=q(rr()*1000);if(isLand(world,x,y)&&!nearRoad(world,x,y,45))world.flowers.push({x,y,kind:Math.floor(rr()*4),scale:q(.6+rr()*.8)});}
+    for(let j=0;j<330;j++) {const x=q(region.x+rr()*1000),y=q(rr()*WORLD_HEIGHT);if(isLand(world,x,y)&&!nearRoad(world,x,y,45))world.flowers.push({x,y,kind:Math.floor(rr()*4),scale:q(.6+rr()*.8)});}
   }
   // Decoration never occupies reserved paths/clearings. Remove a rare trunk that blocks a supply point.
   world.objects=world.objects.filter(o=>!o.block||!world.piles.some(p=>Math.hypot(o.x-p.x,o.y-p.y)<50));

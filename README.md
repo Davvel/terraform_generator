@@ -6,12 +6,12 @@ A static, installable landscape-viewer POC for **GitHub Pages**. This is an expe
 
 - Google Identity Services sign-in before accessing the viewer.
 - No database, analytics, login history or saved account profiles. The current name and expiry stay in JavaScript memory only; refreshing/signing out ends that app session.
-- Seeded **10,000 × 1,000 world-pixel** landscapes, generated in a browser worker.
-- One reusable 16-part transparent raster atlas, vector terrain/paths/water/platforms, and an eight-chunk rendering cache. No separate scene image per seed.
+- Seeded **10,000 × 3,000 world-pixel** landscapes, generated in a browser worker.
+- One reusable 16-part transparent raster atlas, vector terrain/paths/water/platforms, and an memory-bounded 2D chunk rendering cache (64 MiB pixel budget). No separate scene image per seed.
 - All twenty potential starting circles, closed safe-platform markers, rivers, bridges, berry vegetation, decorative landmarks and ammunition piles. These are scenery/data only: no characters, NPCs, gameplay timers or networking.
 - Validation of connected starting locations, safe-platform approaches and supplies with the initial bridges intact. This POC uses a connected two-bank strip, not the full semantic generator described in The Landscape Engine.
-- Horizontal dragging, pinch/wheel/button zoom, keyboard controls and a horizontal-position slider.
-- Fit height shows the entire 1,000-pixel height. Zoom-out cannot reveal the full world width. Very wide windows constrain the map surface to 8:1 to preserve both requirements.
+- Dragging in all directions, pinch/wheel/button zoom, keyboard controls and a horizontal-position slider plus vertical pan buttons.
+- Fit height shows the entire 3,000-pixel height. Zoom-out cannot reveal the full world width. Very wide windows constrain the map surface to 8:3 to preserve both requirements.
 - Portrait phones/tablets display a blocking “Turn your phone to landscape” overlay. The scene is never rotated; interaction and painting resume after turning back. It does not force OS orientation or require fullscreen.
 - Day/Night visual toggle; it does not change the seed's layout.
 
@@ -59,12 +59,12 @@ PWA installation depends on the browser. Use its install/Add to Home Screen comm
 
 ## Explore
 
-- **Drag/swipe horizontally** to pan. Vertical dragging does not move the map.
-- **Pinch**, use the mouse wheel, or press **+ / −** to zoom. Zoom remains vertically centred; use Fit height to inspect the full vertical extent.
+- **Drag/swipe in any direction** to pan horizontally, vertically or diagonally. New landscapes start zoomed in to a useful detail view, so vertical panning is immediately available.
+- **Pinch**, use the mouse wheel, or press **+ / −** to zoom. Zoom follows the pointer or pinch centre on both axes; use Fit height to inspect the full vertical extent. At Fit height the entire map height is visible, so vertical movement is clamped until you zoom in again.
 - **Fit height** returns to the most zoomed-out view; some width always remains off-screen.
-- Use the horizontal slider or pan buttons to reach either end.
-- With the canvas focused: **Left / Right**, **A / D**, **+ / −**, **0** (fit), **Home / End**.
-- Seed `8827` has **two safe platforms** in generator version `tf-strip-1`. Changing Day/Night or zoom never changes the layout. The number of platforms is not derived from seed magnitude.
+- Use the horizontal slider or left/right pan buttons to reach either end. Up/down buttons move vertically while zoomed in.
+- With the canvas focused: **Arrow keys**, **W / A / S / D**, **+ / −**, **0** (fit), **Home / End**.
+- Seed `8827` has **two safe platforms** in generator version `tf-field-2`. Changing Day/Night or zoom never changes the layout. The number of platforms is not derived from seed magnitude.
 
 The circles stay closed in this POC; there is no final-ten-second gameplay. The safe count is shown after generation. A later level-selection screen can display metadata before generation using `describeLevel(seed)`.
 
@@ -114,10 +114,20 @@ Official implementation references:
 
 Real Google sign-in must be checked on your authorized deployed origin with your own client ID. No client ID or Google account access was supplied with this POC. A separate development-only simulated callback may be used for UI testing; it is excluded from the distributable and never enables anonymous access in the shipped app.
 
+## Changes in 0.2.0
+
+- World height increased to 3,000 pixels, with seeded scenery throughout the larger area.
+- Four-direction and diagonal dragging; up/down buttons; two-axis pinch-centre and wheel zoom; arrow keys and WASD.
+- Detail view on generation; Fit height centres the full vertical extent. Width remains partially offscreen.
+- Renderer uses square chunks with opaque overlap gutters, common world-space geometry and conservative object bounds. This replaces the narrow full-height strips that exposed seams.
+- Detail resolution adapts to zoom; an LRU pixel budget bounds the canvas cache at approximately 64 MiB (excluding the visible canvas and artwork).
+- Generator version is now `tf-field-2`. Layouts change with this version; the safe-count domain remains stable, including two platforms for seed 8827.
+- Service-worker cache bumped to 0.2.0.
+
+## Updating your existing repository
+
+Extract this ZIP and copy the **contents** of its `terraform_generator` folder into your existing repository folder. **Keep your own `config.js`** if it already contains your Google Client ID. There is no need to rerun the initial repository-creation script. Commit and push the updated files using GitHub Desktop. Once GitHub Pages finishes, close all open tabs/installed windows for this PWA and reopen so the waiting service worker can activate.
+
 ## Verification for this release
 
-- All 13 Node tests passed.
-- Chrome browser UI checked: generation of seed 8827, horizontal pan, zoom in, Fit height, Day/Night toggle, sign-out, and the repository subdirectory setup screen.
-- A development-only 844 × 390 mobile layout fixture generated and rendered the map. Switching the fixture to 390 × 844 blocked the viewer with the turn-phone overlay; switching back restored it. This simulates mobile layout/detection, not physical-device testing.
-- Initial generation plus first view measured approximately 0.5–0.7 seconds in the test browser. This is not a performance guarantee for other devices.
-- Actual Google sign-in, installed-PWA behavior and physical-device pinch gestures still require checks on your deployed site. The UI fixture and simulated identity callback are excluded from this ZIP.
+All 16 Node tests pass, including both camera axes and seeded upper/lower scenery. Chrome QA checked horizontal/vertical buttons, fractional zoom in day/night, full-height overview, and an 844 × 390 mobile fixture with portrait pause/resume. No visible section grid was seen in those checks. The overlap diagnostic showed only isolated rasterization differences, rather than full edge lines. Browser QA uses a separate development-only fixture excluded from the ZIP. Real Google sign-in and physical mobile pinch behavior still require checks on your own deployed site.

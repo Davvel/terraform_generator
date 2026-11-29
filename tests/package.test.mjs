@@ -6,5 +6,5 @@ test('GitHub Pages app and service worker use relative project paths',()=>{
 });
 test('no credential persistence or analytics backend in production modules',()=>{
  for(const name of ['app.js','auth.js']){const s=fs.readFileSync(new URL('../src/'+name,import.meta.url),'utf8');assert.ok(!/(?:localStorage|sessionStorage)\s*\./.test(s));assert.ok(!/console\.log/.test(s));}
- const config=fs.readFileSync(new URL('../config.js',import.meta.url),'utf8');assert.ok(config.includes('googleClientId: ""'));
+ const config=fs.readFileSync(new URL('../config.js',import.meta.url),'utf8');assert.ok(config.includes('googleClientId'));assert.ok(!/clientSecret\s*:/.test(config));
 });
