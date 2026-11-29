@@ -1,5 +1,5 @@
 // Declarative scenery recipes use catalogue IDs; geometry remains in generator.js.
-export const SCENERY_VERSION='palette-compositions-1';
+export const SCENERY_VERSION='habitat-compositions-2';
 export const ECOLOGY=[
  {density:.20,trees:['tree_birch','tree_sapling','tree_oak','tree_rowan_empty'],floor:['grass_tuft','mushrooms_brown','stump_fresh','pebbles_patch']},
  {density:1,trees:['tree_oak','tree_beech_autumn','tree_pine','tree_spruce','tree_larch','tree_dead_snag'],floor:['fern_clump','fallen_log','hollow_log','stump_moss','root_snag','mushrooms_red','mushrooms_brown']},
@@ -26,6 +26,9 @@ export function populatePalette(w,r,h){
  const {isLand,wetAt,protectedAt,nearRoad,nearLine,zoneAt,profileFor,organic}=h;
  const profile=profileFor(w),pick=a=>a[Math.floor(r()*a.length)],q=n=>Math.round(n*10)/10;
  w.paletteVersion='berry-palette-v1';w.sceneryVersion=SCENERY_VERSION;w.places=[];w.trails=[];
+ // Persistent seeded woodland districts. These broad lobes give tree placement
+ // a habitat shape, while openings remain available around routes and places.
+ w.forestPatches=Array.from({length:28+Math.floor(r()*14)},(_,i)=>({id:i,x:q(180+r()*9640),y:q(160+r()*2680),rx:q(420+r()*900),ry:q(270+r()*620),strength:.55+r()*.45,phase:r()*6.28}));
  let serial=0;
  const road=(x,y,margin)=>nearRoad(w,x,y,margin)||w.trails.some(t=>nearLine(x,y,t.points,margin));
  const dry=(x,y,rad)=>{if(!isLand(w,x,y)||wetAt(w,x,y))return false;for(let i=0;i<8;i++){const a=i*Math.PI/4;if(!isLand(w,x+Math.cos(a)*rad,y+Math.sin(a)*rad)||wetAt(w,x+Math.cos(a)*rad,y+Math.sin(a)*rad))return false;}return true;};
@@ -38,21 +41,24 @@ export function populatePalette(w,r,h){
    return add(host,x,y,tree?105+r()*40:65+r()*25,'berries',{angle:0,capacity:Math.floor(150+r()*400),berryState:state,fruit,overlay:state==='empty'?null:`berries_${fruit}_${state}`,clusters:2+Math.floor(r()*4)});
  };
  // Compose places first, then keep ordinary forest outside their clearings.
- const kinds=PLACE_POOLS[profile.id],target=12+Math.floor(r()*7);
+ const kinds=PLACE_POOLS[profile.id],target=10+Math.floor(r()*5);
  for(let attempt=0;attempt<600&&w.places.length<target;attempt++){
    const x=350+r()*9300,y=300+r()*2400;
    if(!reachable(x,y)||!clear(x,y,190,0)||w.places.some(p=>Math.hypot(x-p.x,y-p.y)<570))continue;
-   const kind=pick(kinds),place={id:`place${w.places.length}`,x:q(x),y:q(y),kind,r:235,points:organic(x,y,240,200,r,r()*6)};
+   const kind=pick(kinds),turn=Math.floor(r()*4),entrance=turn===1?[q(x-175),q(y)]:turn===2?[q(x),q(y-175)]:turn===3?[q(x+175),q(y)]:[q(x),q(y+175)],place={id:`place${w.places.length}`,x:q(x),y:q(y),kind,r:225,turn,importance:w.places.length===0?2.1:(kind==='farm'||kind==='ruins'?1.35:1),entrance,points:organic(x,y,230,190,r,r()*6)};
+   const firstObject=w.objects.length;
    w.places.push(place);
-   for(const [raw,dx,dy,size] of PLACE_RECIPES[kind]){
+   for(const [raw,dx0,dy0,size0] of PLACE_RECIPES[kind]){
+     const [dx,dy]=turn===1?[-dy0,dx0]:turn===2?[-dx0,-dy0]:turn===3?[dy0,-dx0]:[dx0,dy0],size=size0;
      const id=raw==='$cabin'?pick(CABINS):raw,px=x+dx,py=y+dy;
      if(!clear(px,py,size*.42,30))continue;
-     add(id,px,py,size,'landmark',{placeId:place.id,block:id.startsWith('cabin')||id.startsWith('building_')?Math.min(88,size*.38):0,angle:0});
+     add(id,px,py,size,'landmark',{placeId:place.id,block:id.startsWith('cabin')||id.startsWith('building_')?Math.min(65,size*.30):0,angle:0});
    }
+   if(!w.objects.slice(firstObject).some(o=>o.placeId===place.id)){w.places.pop();continue;}
    // A narrow, dry approach makes the composition part of the landscape.
    let nearest=null,dist=Infinity;
-   for(const path of w.paths)for(const point of path.points){const d=Math.hypot(x-point[0],y+165-point[1]);if(d<dist){dist=d;nearest=point;}}
-   if(nearest&&dist<850){const a=[x,y+165],samples=Array.from({length:30},(_,i)=>[a[0]+(nearest[0]-a[0])*i/29,a[1]+(nearest[1]-a[1])*i/29]);if(samples.every(p=>dry(...p,15)&&!protectedAt(w,...p,15)))w.trails.push({points:[a,nearest],width:18});}
+   for(const path of w.paths)for(const point of path.points){const d=Math.hypot(entrance[0]-point[0],entrance[1]-point[1]);if(d<dist){dist=d;nearest=point;}}
+   if(nearest&&dist<850){const a=entrance,samples=Array.from({length:30},(_,i)=>[a[0]+(nearest[0]-a[0])*i/29,a[1]+(nearest[1]-a[1])*i/29]);if(samples.every(p=>dry(...p,15)&&!protectedAt(w,...p,15)))w.trails.push({points:[a,nearest],width:18});}
  }
  // Starting circles stay clear. Berry sites now sit outside the 110px reservation.
  for(const node of w.starts){
@@ -68,14 +74,16 @@ export function populatePalette(w,r,h){
  for(let i=0;i<90;i++){const x=100+r()*9800,y=100+r()*2800;if(clear(x,y,45,35)&&!w.places.some(p=>Math.hypot(x-p.x,y-p.y)<220)&&berryRoom(x,y,95))berry(x,y,r()<.4);}
  for(const field of w.fields){let row=0;for(let y=-field.ry+45;y<field.ry;y+=95){row++;for(let x=-field.rx+45;x<field.rx;x+=105){if((x/field.rx)**2+(y/field.ry)**2>.78)continue;const px=field.x+x*Math.cos(field.angle)-y*Math.sin(field.angle),py=field.y+x*Math.sin(field.angle)+y*Math.cos(field.angle);if(clear(px,py,35,10)&&berryRoom(px,py,65)){const o=berry(px,py,true);o.size=85;o.row=row;}}}}
  const resourceNear=(x,y)=>w.objects.some(o=>o.capacity&&Math.hypot(o.x-x,o.y-y)<85)||w.piles.some(o=>Math.hypot(o.x-x,o.y-y)<65);
- const clusters=Array.from({length:30+Math.floor(r()*24)},()=>({x:r()*10000,y:r()*3000,rx:100+r()*400,ry:90+r()*250}));
- const forestBudget=2600+Math.floor(r()*1100),forestScale=.75+r()*.5;
+ const forestInfluence=(x,y)=>{let value=0;for(const p of w.forestPatches){const d=((x-p.x)/p.rx)**2+((y-p.y)/p.ry)**2;if(d<1.35)value=Math.max(value,p.strength*(1.15-.65*d)+.08*Math.sin(d*18+p.phase));}return Math.max(0,Math.min(1,value));};
+ const forestBudget=7600+Math.floor(r()*1400),forestScale=.88+r()*.24;
  for(let i=0;i<forestBudget;i++){
-   const c=pick(clusters),x=c.x+(r()+r()-1)*c.rx*2,y=c.y+(r()+r()-1)*c.ry*2;
+   const x=q(40+r()*9920),y=q(40+r()*2920);
    if(x<80||x>9920||y<80||y>2920)continue;
    const biome=zoneAt(w,x,y).biome,ecology=ECOLOGY[biome];
-   if(r()>ecology.density*forestScale||!clear(x,y,35,30)||resourceNear(x,y)||w.places.some(p=>Math.hypot(x-p.x,y-p.y)<p.r)||w.fields.some(f=>((x-f.x)/f.rx)**2+((y-f.y)/f.ry)**2<1.2)||w.objects.some(o=>Math.hypot(x-o.x,y-o.y)<60))continue;
-   add(pick(ecology.trees),x,y,115+r()*100,'tree',{biome,block:11});
+   const habitat=forestInfluence(x,y),district=biome===1||biome===2?Math.max(.55,habitat):habitat;
+   if(r()>ecology.density*forestScale*district||!clear(x,y,28,22)||resourceNear(x,y)||w.places.some(p=>Math.hypot(x-p.x,y-p.y)<p.r)||w.fields.some(f=>((x-f.x)/f.rx)**2+((y-f.y)/f.ry)**2<1.2)||w.objects.some(o=>o.kind==='tree'&&Math.hypot(x-o.x,y-o.y)<39))continue;
+   const id=pick(ecology.trees),size=id.includes('sapling')?75+r()*40:id.includes('dead_snag')?115+r()*35:155+r()*75;
+   add(id,x,y,size,'tree',{biome,block:id.includes('sapling')?7:10,canopy:size*.43,footprint:id.includes('sapling')?8:11});
  }
  // Ground objects form small coherent patches, with material choices per biome.
  for(let site=0;site<170;site++){
@@ -86,13 +94,13 @@ export function populatePalette(w,r,h){
      add(material,x,y,material.startsWith('rock')?80+r()*65:40+r()*55,'detail',{biome:zoneAt(w,x,y).biome});
    }
  }
- for(let i=0;i<1900;i++){
+ for(let i=0;i<850;i++){
    const x=40+r()*9920,y=40+r()*2920;if(!dry(x,y,22)||protectedAt(w,x,y,30)||road(x,y,60)||resourceNear(x,y))continue;
    if(![[75,0],[-75,0],[0,75],[0,-75]].some(([dx,dy])=>wetAt(w,x+dx,y+dy)))continue;
    add(pick(profile.id==='highlands'?['rock_slate','pebbles_patch','rock_limestone']:['reeds_clump','cattails_clump','grass_tuft','driftwood']),x,y,55+r()*45,'shore');
  }
  for(let i=0;i<250;i++){const x=r()*10000,y=r()*3000;if(wetAt(w,x,y)&&[[40,0],[-40,0],[0,40],[0,-40]].some(([dx,dy])=>!wetAt(w,x+dx,y+dy)))add(pick(['lilypad_single','lilypad_cluster','waterlily_flower']),x,y,30+r()*30,'waterPlant');}
- for(let i=0;i<3200;i++){const x=q(r()*10000),y=q(r()*3000);if(!wetAt(w,x,y)&&!road(x,y,36))w.flowers.push({x,y,kind:Math.floor(r()*4),scale:q(.7+r()*1.2)});}
+ for(let i=0;i<1500;i++){const x=q(r()*10000),y=q(r()*3000);if(zoneAt(w,x,y).biome===0&&!wetAt(w,x,y)&&!road(x,y,36)&&forestInfluence(x,y)<.38)w.flowers.push({x,y,kind:Math.floor(r()*4),scale:q(.7+r()*.8)});}
  const bridgePool=profile.id==='highlands'?['bridge_stone_arch','bridge_stone_moss','bridge_logs']:profile.id==='marsh'?['bridge_logs','bridge_wood_short','bridge_rope']:['bridge_wood_short','bridge_wood_long','bridge_rope','bridge_stone_arch','bridge_stone_moss','bridge_logs'];
  for(const b of w.bridges)b.assetId=pick(bridgePool);
  w.landmarks=w.places; // Metadata for inspection; components are ordinary catalogue objects.

@@ -1,22 +1,21 @@
-# terraform_generator v0.5.0 — connected scenery palette
+# Terraform Generator v0.6.0 — Woodland and Water Upgrade
 
 A static landscape PWA proof of concept for GitHub Pages. Google sign-in is required for each visit; the app adds no login database or usage tracking. Generate and explore a deterministic 10,000 × 3,000 world. Pan in four directions, double-tap/double-click toward a point, pinch/scroll or use +/−, and switch between day and night.
 
 ## What changed
 
-The renderer now loads all 100 named assets from seven WebP sheets (about 4 MB) through `assets/palette/catalog.json`. The original-resolution source pack is separate and is not needed to publish this update.
+- Wetlands now use a seeded wandering watercourse with branching channels and pools rather than three repeated horizontal strips. Lake basins are broader, while dry profiles stay comparatively open.
+- Crossings are deduplicated by location and linked back to the routes that use them. Bridge decks render as straight, consistently scaled spans; land paths can still curve on either bank.
+- Forest placement uses persistent seeded woodland districts, shaded edges and glades. Trees have separate canopy and small trunk footprints, with smaller saplings and larger mature crowns.
+- Places vary their orientation and reserve an approach. The opening view now favours a populated focal place.
+- Ground flowers are concentrated in open meadow areas; shoreline details are less numerous and more localized.
+- The world records its engine and scenery versions. Seed-to-profile mapping, safe-count behavior, existing blueprint schema and seed 8827's authored lake/island geometry remain compatible.
 
-Local biome recipes choose vegetation and forest density. Eight composition recipes create cabin yards, workshops, campsites, ruins, stone gardens, farmsteads, groves and marsh retreats. Dry approach trails connect suitable places to nearby paths. Worlds leave more open space instead of filling almost everything with a few canopy sprites.
-
-Berry hosts use separate empty, green or ripe display states. Starting-circle bushes now sit outside spawn reservations; wild groves and orchard rows add resources elsewhere. Berry centres are checked for reachability and excluded from occupied building footprints and disconnected land.
-
-Bridges sample named wooden, rope, log and stone artwork along the existing curved crossing. Safe platforms use the new closed-platform sprite. Footprints, bridge textures and fruit anchors are prototype approximations, not final collision meshes or animation frames.
-
-This viewer is static. Growth, harvesting, traps, drone actions and NPCs are not implemented. Game-specific sprites and future states are available in the catalogue but are not all placed in every world. Suitable variety matters more than displaying all 100 together.
+The renderer still uses the existing 100 named assets from seven WebP sheets. Scale, collision footprints and berry overlays remain practical approximations based on the supplied sprites, not hand-authored collision meshes or animation frames. The generator remains a static landscape viewer; harvesting, growth simulation, traps, drone actions and NPC behavior are not implemented.
 
 ## Install this update
 
-Extract `terraform_generator_v0.5.0_Update.zip`. Copy the **contents** of `terraform_generator/` over your existing repository root. Keep your existing `config.js`: it is deliberately omitted. Include the whole `assets/palette/` folder and `src/scenery.js`. Commit and push, wait for GitHub Pages, choose **Update now** if offered, then check the footer reads **v0.5.0**. Simulated sign-in fixtures are excluded from the ZIP.
+Extract `terraform_generator_v0.6.0_Update.zip`. Copy the **contents** of `terraform_generator/` over your existing repository root. Keep your existing `config.js`: it is deliberately omitted. Include the whole `assets/palette/` folder and `src/scenery.js`. Commit and push, wait for GitHub Pages, choose **Update now** if offered, then check the footer reads **v0.6.0**. Simulated sign-in fixtures are excluded from the ZIP.
 
 Try 8827 (scripted lakes), 8 (riverlands), 3 (wetlands), 0 (highlands), 15 (orchards) and 4 (autumn valleys). The initial view favours a composed place near the centre of the map. Double-tap for closer inspection; Fit height returns to the overview.
 
@@ -30,7 +29,7 @@ The macro blueprint format remains schema 1 (`tf-geography-3`). New documents ca
 
 `src/scenery.js` owns named asset pools and composition recipes; `src/generator.js` owns seeded geography, placement constraints and connectivity; `src/renderer.js` reads atlas frames by ID. There are no image-generation calls in visitors' browsers. Keep catalogue IDs stable. Compact atlases use 384px cells and alpha-trimmed source rectangles; ordinary objects retain aspect ratio.
 
-Run `npm test`; no npm dependencies are required. All 37 tests passed. Seeds 0–99 generated with no connectivity failures or repair fallbacks, and every successful world had at least 107 berry hosts. This sample does not prove all possible seeds or game balance. Chrome QA checked scripted lakes, riverlands, rocky highlands and orchards, source labels, night view, a phone-sized 844 × 390 layout, double-click inspection, vertical pan and PWA update activation. The phone-sized fixture is layout simulation, not a native touch-device test. Real Google authentication and physical-phone gestures need checks on your deployed site.
+Run `npm test`; no npm dependencies are required. The suite covers seed determinism, all six profile identities, connectivity, crossings, berry access, the registered lake/island, PWA URLs and input controls. A passing finite seed sample is useful regression evidence, not a proof for every possible seed. Real Google sign-in and physical-phone gestures still require checks on your deployed site.
 
 ## First do this: configure Google sign-in
 

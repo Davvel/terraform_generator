@@ -3,10 +3,10 @@
 The viewer first looks up the canonical seed in `levels/index.json`.
 
 - A listed seed loads and validates its referenced JSON blueprint.
-- An unlisted seed follows the existing procedural generator, unchanged.
+- An unlisted seed follows the current procedural generator.
 - A listed resource that is missing, malformed or invalid reports an error. It is not silently replaced by a different map.
 
-The bundled example is seed **8827**, `Quietwater Refuge`: one large lake, a dry island with a safe platform, two small ponds and another mainland refuge. Start positions, path routing, crossings and small scenery remain deterministic from its `detailSeed`.
+The bundled example is seed **8827**, `Quietwater Refuge`: one large lake, a dry island with a safe platform, two small ponds and another mainland refuge. Start positions, path routing, crossings and small scenery remain deterministic from its `detailSeed`. Procedural detail is built by the current engine while the authored macro geography and safe coordinates remain intact.
 
 ## Add a level
 
@@ -15,7 +15,7 @@ The bundled example is seed **8827**, `Quietwater Refuge`: one large lake, a dry
 3. Upload both files and test that seed. The index is network-first; level JSON is cached for later use. Additional levels are available offline after first loading them. The shipped example is also precached.
 4. For a revised authored map, increment `revision`, create `YOUR_SEED.v2.json`, then point the registry entry at the new filename. Publish the JSON before or together with its index change.
 
-The initial format supports named organic **lake** shapes and dry islands. This deliberately small first compiler does not yet accept arbitrary tile placements, custom palette assets, manually drawn rivers, explicit road graphs or landmark placements. Those can be added as future schema capabilities. The new 100-element art palette is a separate deliverable; this release still renders with `woodland-v1`.
+The initial format supports named organic **lake** shapes and dry islands. This deliberately small first compiler does not yet accept arbitrary tile placements, custom palette assets, manually drawn rivers, explicit road graphs or landmark placements. Those can be added as future schema capabilities. This release renders with the 100-element `berry-palette-v1` art catalogue; legacy `woodland-v1` blueprint palette labels remain accepted as macro-layout input.
 
 ## Blueprint fields
 

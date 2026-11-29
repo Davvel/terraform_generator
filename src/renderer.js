@@ -1,15 +1,15 @@
-import {BIOMES, WORLD_WIDTH, WORLD_HEIGHT, profileFor} from './generator.js?v=0.5.0';
+import {BIOMES, WORLD_WIDTH, WORLD_HEIGHT, profileFor} from './generator.js?v=0.6.0';
 const CHUNK=512, PAD=32, MAX_CACHE_PIXELS=16*1024*1024;
 export class LandscapeRenderer {
   constructor(canvas,camera){this.canvas=canvas;this.camera=camera;this.cache=new Map();this.night=false;this.world=null;this.atlases=new Map();this.catalog=new Map();}
   async loadAssets(){
     const base=new URL('../assets/palette/',import.meta.url);
-    const response=await fetch(new URL('catalog.json?v=0.5.0',base));
+    const response=await fetch(new URL('catalog.json?v=0.6.0',base));
     if(!response.ok)throw new Error('The scenery catalogue could not load. Upload assets/palette and reload.');
     const catalog=await response.json();
     if(catalog.version!=='berry-palette-v1'||catalog.assets.length!==100)throw new Error('The scenery catalogue is not the expected 100-element palette.');
     const loaded=await Promise.all(catalog.atlases.map(async name=>{
-      const img=new Image();img.src=new URL(name+'?v=0.5.0',base).href;
+      const img=new Image();img.src=new URL(name+'?v=0.6.0',base).href;
       await new Promise((resolve,reject)=>{img.onload=resolve;img.onerror=()=>reject(new Error('A scenery sheet could not load. Check assets/palette and retry.'));});
       return [name,img];
     }));
@@ -43,6 +43,9 @@ export class LandscapeRenderer {
     // Elliptical ecological zones blend in both axes; there are no fixed biome bands.
     for(const z of w.regions){if(Math.abs(z.x-(left+right)/2)>z.rx*1.4+CHUNK||Math.abs(z.y-(top+bottom)/2)>z.ry*1.4+CHUNK)continue;
       ctx.save();ctx.translate(z.x,z.y);ctx.scale(z.rx,z.ry);const g=ctx.createRadialGradient(0,0,.08,0,0,1.3);g.addColorStop(0,BIOMES[z.biome].ground+'80');g.addColorStop(.6,BIOMES[z.biome].ground+'36');g.addColorStop(1,BIOMES[z.biome].ground+'00');ctx.fillStyle=g;ctx.fillRect(-1.3,-1.3,2.6,2.6);ctx.restore();
+    }
+    for(const patch of w.forestPatches||[]){if(!this.intersects({left:patch.x-patch.rx,right:patch.x+patch.rx,top:patch.y-patch.ry,bottom:patch.y+patch.ry},left,right,top,bottom))continue;
+      ctx.save();ctx.translate(patch.x,patch.y);ctx.scale(patch.rx,patch.ry);const shade=ctx.createRadialGradient(0,0,.12,0,0,1);shade.addColorStop(0,'#344b3420');shade.addColorStop(.68,'#3e573316');shade.addColorStop(1,'#455c3500');ctx.fillStyle=shade;ctx.fillRect(-1,-1,2,2);ctx.restore();
     }
     for(const a of w.patches){if(a.x+a.rx+a.ry<left||a.x-a.rx-a.ry>right||a.y+a.rx+a.ry<top||a.y-a.rx-a.ry>bottom)continue;ctx.fillStyle=BIOMES[a.biome].patch+'35';ctx.beginPath();ctx.ellipse(a.x,a.y,a.rx,a.ry,a.angle,0,Math.PI*2);ctx.fill();}
     for(const place of w.places||[]){if(!this.intersects({left:place.x-300,right:place.x+300,top:place.y-300,bottom:place.y+300},left,right,top,bottom))continue;this.polygon(ctx,place.points);ctx.fillStyle=({ruins:'#b8b29166',stoneGarden:'#b9b7a078',farm:'#c5b57c90',campsite:'#b4a57870',marshRetreat:'#879c7460'})[place.kind]||'#c5c48a50';ctx.fill();}
@@ -82,20 +85,23 @@ export class LandscapeRenderer {
     const asset=this.catalog.get(b.assetId);if(!asset)return;
     const img=this.atlases.get(asset.atlas),[sx,sy,sw,sh]=asset.frame;
     const stone=b.assetId.includes('stone');
-    this.line(ctx,b.points,stone?'#857d69':'#80613f',b.width);
-    // Repeat the central deck across short tangent segments; the bridge follows
-    // its navigable curve instead of stretching a straight picture across water.
-    for(let i=1;i<b.points.length;i++){
-      const a=b.points[i-1],z=b.points[i],length=Math.hypot(z[0]-a[0],z[1]-a[1]);if(!length)continue;
-      const steps=Math.ceil(length/9),angle=Math.atan2(z[1]-a[1],z[0]-a[0])-Math.PI/2;
-      for(let j=0;j<steps;j++){const t=(j+.5)/steps;ctx.save();ctx.translate(a[0]+(z[0]-a[0])*t,a[1]+(z[1]-a[1])*t);ctx.rotate(angle);ctx.drawImage(img,sx,sy+sh*.35,sw,Math.max(1,sh*.12),-b.width/2,-length/steps/2,b.width,length/steps+2);ctx.restore();}
+    const points=b.points,a=points[0],z=points.at(-1),dx=z[0]-a[0],dy=z[1]-a[1],length=Math.hypot(dx,dy),angle=Math.atan2(dy,dx)-Math.PI/2;
+    if(!length)return;
+    const repeatSourceY=sy+sh*.2,repeatSourceH=sh*.6,repeatLength=repeatSourceH*b.width/sw;
+    this.line(ctx,[a,z],stone?'#857d69':'#80613f',b.width+5);
+    ctx.save();ctx.translate((a[0]+z[0])/2,(a[1]+z[1])/2);ctx.rotate(angle);
+    // Keep the deck straight and preserve the atlas texture's native scale.
+    ctx.beginPath();ctx.rect(-b.width/2,-length/2,b.width,length);ctx.clip();
+    for(let y=-length/2;y<length/2;y+=repeatLength){
+      const h=Math.min(repeatLength,length/2-y),sourceH=repeatSourceH*h/repeatLength;
+      ctx.drawImage(img,sx,repeatSourceY,sw,sourceH,-b.width/2,y,b.width,h+.5);
     }
-    // The original end details cover the underlay's rounded caps on each bank.
-    for(const end of [false,true]){
-      const points=b.points,a=end?points.at(-2):points[0],z=end?points.at(-1):points[1],p=end?z:a;
-      ctx.save();ctx.translate(...p);ctx.rotate(Math.atan2(z[1]-a[1],z[0]-a[0])-Math.PI/2);
-      ctx.drawImage(img,sx,sy+sh*(end?.8:0),sw,sh*.2,-b.width/2,end?0:-b.width*.65,b.width,b.width*.65);ctx.restore();
-    }
+    const capLength=b.width*.58;
+    ctx.drawImage(img,sx,sy,sw,sh*.2,-b.width/2,-length/2-capLength*.28,b.width,capLength);
+    ctx.drawImage(img,sx,sy+sh*.8,sw,sh*.2,-b.width/2,length/2-capLength*.72,b.width,capLength);
+    ctx.restore();
+    // A restrained border keeps the walkway legible without bending its rails.
+    ctx.save();ctx.translate((a[0]+z[0])/2,(a[1]+z[1])/2);ctx.rotate(angle);ctx.strokeStyle=stone?'#5c6554':'#59472f';ctx.lineWidth=2;ctx.strokeRect(-b.width/2,-length/2,b.width,length);ctx.restore();
   }
   platform(ctx,p){this.sprite(ctx,'safe_platform_locked',p.x,p.y,132);}
   draw(){
