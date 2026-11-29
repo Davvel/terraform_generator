@@ -1,4 +1,4 @@
-import {normalizeSeed,generateWorld,generateScriptedWorld} from './generator.js?v=0.6.0';
+import {normalizeSeed,generateWorld,generateScriptedWorld} from './generator.js?v=0.7.0';
 /** Missing registry key means procedural. A broken registered level is an error. */
 export async function loadLevel(value,{fetcher=globalThis.fetch,baseURL=new URL('../levels/',import.meta.url)}={}){
  const seed=normalizeSeed(value),base=new URL(baseURL);

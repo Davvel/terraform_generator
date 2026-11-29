@@ -44,7 +44,7 @@ export function populatePalette(w,r,h){
  const kinds=PLACE_POOLS[profile.id],target=10+Math.floor(r()*5);
  for(let attempt=0;attempt<600&&w.places.length<target;attempt++){
    const x=350+r()*9300,y=300+r()*2400;
-   if(!reachable(x,y)||!clear(x,y,190,0)||w.places.some(p=>Math.hypot(x-p.x,y-p.y)<570))continue;
+   if(w.fields.some(f=>Math.hypot(f.x-x,f.y-y)<Math.max(f.rx,f.ry)+225)||!reachable(x,y)||!clear(x,y,190,0)||w.places.some(p=>Math.hypot(x-p.x,y-p.y)<570))continue;
    const kind=pick(kinds),turn=Math.floor(r()*4),entrance=turn===1?[q(x-175),q(y)]:turn===2?[q(x),q(y-175)]:turn===3?[q(x+175),q(y)]:[q(x),q(y+175)],place={id:`place${w.places.length}`,x:q(x),y:q(y),kind,r:225,turn,importance:w.places.length===0?2.1:(kind==='farm'||kind==='ruins'?1.35:1),entrance,points:organic(x,y,230,190,r,r()*6)};
    const firstObject=w.objects.length;
    w.places.push(place);
@@ -58,7 +58,7 @@ export function populatePalette(w,r,h){
    // A narrow, dry approach makes the composition part of the landscape.
    let nearest=null,dist=Infinity;
    for(const path of w.paths)for(const point of path.points){const d=Math.hypot(entrance[0]-point[0],entrance[1]-point[1]);if(d<dist){dist=d;nearest=point;}}
-   if(nearest&&dist<850){const a=entrance,samples=Array.from({length:30},(_,i)=>[a[0]+(nearest[0]-a[0])*i/29,a[1]+(nearest[1]-a[1])*i/29]);if(samples.every(p=>dry(...p,15)&&!protectedAt(w,...p,15)))w.trails.push({points:[a,nearest],width:18});}
+   if(nearest&&dist<850){const a=[x+(entrance[0]-x)*.55,y+(entrance[1]-y)*.55],samples=Array.from({length:30},(_,i)=>[a[0]+(nearest[0]-a[0])*i/29,a[1]+(nearest[1]-a[1])*i/29]);if(samples.every(p=>dry(...p,15)&&!protectedAt(w,...p,15)))w.trails.push({points:[a,nearest],width:18});}
  }
  // Starting circles stay clear. Berry sites now sit outside the 110px reservation.
  for(const node of w.starts){
@@ -82,7 +82,7 @@ export function populatePalette(w,r,h){
    const biome=zoneAt(w,x,y).biome,ecology=ECOLOGY[biome];
    const habitat=forestInfluence(x,y),district=biome===1||biome===2?Math.max(.55,habitat):habitat;
    if(r()>ecology.density*forestScale*district||!clear(x,y,28,22)||resourceNear(x,y)||w.places.some(p=>Math.hypot(x-p.x,y-p.y)<p.r)||w.fields.some(f=>((x-f.x)/f.rx)**2+((y-f.y)/f.ry)**2<1.2)||w.objects.some(o=>o.kind==='tree'&&Math.hypot(x-o.x,y-o.y)<39))continue;
-   const id=pick(ecology.trees),size=id.includes('sapling')?75+r()*40:id.includes('dead_snag')?115+r()*35:155+r()*75;
+   if(w.bridges.some(b=>nearLine(x,y,b.points,135))||w.trails.some(t=>nearLine(x,y,t.points,90)))continue;const id=pick(ecology.trees),size=id.includes('sapling')?75+r()*40:id.includes('dead_snag')?115+r()*35:155+r()*75;
    add(id,x,y,size,'tree',{biome,block:id.includes('sapling')?7:10,canopy:size*.43,footprint:id.includes('sapling')?8:11});
  }
  // Ground objects form small coherent patches, with material choices per biome.
@@ -91,7 +91,7 @@ export function populatePalette(w,r,h){
    for(let j=0;j<2+Math.floor(r()*5);j++){
      const x=cx+(r()-.5)*190,y=cy+(r()-.5)*140;
      if(!clear(x,y,25,15)||resourceNear(x,y)||w.places.some(p=>Math.hypot(x-p.x,y-p.y)<p.r)||w.objects.some(o=>Math.hypot(x-o.x,y-o.y)<42))continue;
-     add(material,x,y,material.startsWith('rock')?80+r()*65:40+r()*55,'detail',{biome:zoneAt(w,x,y).biome});
+     add(material,x,y,material.startsWith('stump')?32+r()*16:material.startsWith('rock')?80+r()*65:40+r()*55,'detail',{biome:zoneAt(w,x,y).biome});
    }
  }
  for(let i=0;i<850;i++){

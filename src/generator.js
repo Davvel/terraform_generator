@@ -1,5 +1,6 @@
-import {populatePalette,ECOLOGY} from './scenery.js?v=0.6.0';
-import {validateBlueprint} from './blueprint.js?v=0.6.0';
+import {buildNetwork,shorelines} from './crossings.js?v=0.7.0';
+import {populatePalette,ECOLOGY} from './scenery.js?v=0.7.0';
+import {validateBlueprint} from './blueprint.js?v=0.7.0';
 /** Deterministic semantic landscape planning. No DOM, network or runtime randomness. */
 export const WORLD_WIDTH=10000, WORLD_HEIGHT=3000, CELL=25;
 export const GENERATOR_VERSION='tf-geography-4';
@@ -71,7 +72,7 @@ function planWater(w,r){const id=profileFor(w).id;
      const reach=480+r()*1050,side=(r()<.5?-1:1)*(210+r()*460),shift=r()*6.28,skew=.22+r()*.32,mainline=offset+Math.sin(along/770+phase)*amplitude+Math.sin(along/270+phase)*amplitude*.14,cx=vertical?mainline:along,cy=vertical?along:mainline;
      const pts=[];
      for(let j=0;j<9;j++){const u=j/8,bend=Math.sin(u*Math.PI)*(skew+Math.sin(u*3.4+shift)*.08);pts.push(vertical?[cx+side*u+bend*reach,cy+u*reach]:[cx+u*reach,cy+side*u+bend*reach]);}
-     addWater(w,ribbon(pts,75+r()*90,phase+i));
+     addWater(w,ribbon(pts,75+r()*90,phase+i));addWater(w,organic(...pts.at(-1),180+r()*125,110+r()*95,r,phase+i));
    }
    for(let i=0;i<15;i++)addWater(w,organic(250+r()*9500,200+r()*2600,100+r()*280,65+r()*185,r,r()*6));
  }
@@ -89,29 +90,10 @@ function dryCircle(w,x,y,r=100){for(let a=0;a<Math.PI*2;a+=Math.PI/6)if(wetAt(w,
 function makeNodes(w,r,fixedPlatforms=null){if(fixedPlatforms)for(const [x,y] of fixedPlatforms)w.reservations.push({x,y,r:170});for(let i=0;i<20;i++){let n;for(let attempt=0;attempt<5000;attempt++){const x=q(230+r()*9540),y=q(210+r()*2580);if(dryCircle(w,x,y,100)&&!protectedAt(w,x,y,120)&&!w.nodes.some(p=>Math.hypot(x-p.x,y-p.y)<390)){n={id:i,x,y,type:'start'};break;}}if(!n)throw new Error('Could not place clear starting areas.');w.nodes.push(n);w.starts.push({...n,id:i+1,r:27});w.reservations.push({x:n.x,y:n.y,r:110});}
  for(let i=0;i<w.safeCount;i++){let n;if(fixedPlatforms){const [x,y]=fixedPlatforms[i];if(!dryCircle(w,x,y,165))throw new Error(`Scripted safe platform ${i+1} needs 165 pixels of clear dry ground.`);n={id:w.nodes.length,x,y,type:'safe'};}for(let attempt=0;!n&&attempt<5000;attempt++){const x=q(220+r()*9560),y=q(220+r()*2560);if(!dryCircle(w,x,y,165)||protectedAt(w,x,y,190))continue;n={id:w.nodes.length,x,y,type:'safe'};break;}if(!n)throw new Error('Could not place safe platform approaches.');w.nodes.push(n);w.platforms.push({...n,id:i+1,r:48});if(!fixedPlatforms)w.reservations.push({x:n.x,y:n.y,r:170});}
 }
-// A small binary heap keeps seeded grid routing independent of frame timing.
-class Heap{constructor(){this.a=[];}push(v){const a=this.a;a.push(v);let i=a.length-1;while(i){const p=(i-1)>>1;if(a[p].f<=v.f)break;a[i]=a[p];i=p;}a[i]=v;}pop(){const a=this.a,first=a[0],v=a.pop();if(a.length){let i=0;while(i*2+1<a.length){let c=i*2+1;if(c+1<a.length&&a[c+1].f<a[c].f)c++;if(a[c].f>=v.f)break;a[i]=a[c];i=c;}a[i]=v;}return first;}}
-function simplify(points,epsilon=28){if(points.length<=2)return points;let far=0,at=0;for(let i=1;i<points.length-1;i++){const d=segmentDistance(...points[i],points[0],points.at(-1));if(d>far){far=d;at=i;}}if(far<=epsilon)return [points[0],points.at(-1)];return [...simplify(points.slice(0,at+1),epsilon).slice(0,-1),...simplify(points.slice(at),epsilon)];}
-function soften(points){for(let pass=0;pass<2;pass++){const next=[points[0]];for(let i=1;i<points.length;i++){const a=points[i-1],b=points[i];next.push([q(a[0]*.75+b[0]*.25),q(a[1]*.75+b[1]*.25)],[q(a[0]*.25+b[0]*.75),q(a[1]*.25+b[1]*.75)]);}next.push(points.at(-1));points=next;}return points;}
-function route(w,a,b){const step=50,cols=WORLD_WIDTH/step,rows=WORLD_HEIGHT/step,idx=p=>clamp(Math.floor(p.y/step),0,rows-1)*cols+clamp(Math.floor(p.x/step),0,cols-1),start=idx(a),goal=idx(b),heap=new Heap(),score=new Float64Array(cols*rows).fill(Infinity),previous=new Int32Array(cols*rows).fill(-1),done=new Uint8Array(cols*rows);score[start]=0;heap.push({i:start,f:0});const gx=goal%cols,gy=Math.floor(goal/cols);
- while(heap.a.length){const {i}=heap.pop();if(done[i])continue;done[i]=1;if(i===goal)break;const x=i%cols,y=Math.floor(i/cols);for(const [dx,dy] of [[1,0],[-1,0],[0,1],[0,-1],[1,1],[1,-1],[-1,1],[-1,-1]]){const nx=x+dx,ny=y+dy;if(nx<1||nx>=cols-1||ny<1||ny>=rows-1)continue;const ni=ny*cols+nx;if(done[ni])continue;const water=wetAt(w,nx*step+25,ny*step+25),noise=(Math.sin(nx*.09+w.terrain.phase)+Math.cos(ny*.19+w.terrain.phase))*.09;const cost=score[i]+Math.hypot(dx,dy)*(water?12:1.2+noise);if(cost>=score[ni])continue;score[ni]=cost;previous[ni]=i;heap.push({i:ni,f:cost+Math.hypot(nx-gx,ny-gy)});}}
- const points=[[b.x,b.y]];let i=goal,guard=0;while(i!==start&&i>=0&&guard++<cols*rows){points.push([(i%cols)*step+25,Math.floor(i/cols)*step+25]);i=previous[i];}points.push([a.x,a.y]);return soften(simplify(points.reverse()));
-}
-function traceBridges(w,path){
- const samples=[];for(let i=1;i<path.points.length;i++){const a=path.points[i-1],b=path.points[i],steps=Math.max(1,Math.ceil(Math.hypot(a[0]-b[0],a[1]-b[1])/12));for(let j=0;j<steps;j++)samples.push([a[0]+(b[0]-a[0])*j/steps,a[1]+(b[1]-a[1])*j/steps]);}samples.push(path.points.at(-1));let start=-1;
- for(let i=0;i<=samples.length;i++){const wet=i<samples.length&&wetAt(w,...samples[i]);if(wet&&start<0)start=i;if(!wet&&start>=0){
-   let lo=start,dryRun=0;while(lo>0&&dryRun<4){lo--;dryRun=wetAt(w,...samples[lo])?0:dryRun+1;}lo=Math.max(0,lo-3);
-   let hi=i;dryRun=0;while(hi<samples.length&&dryRun<4){dryRun=wetAt(w,...samples[hi])?0:dryRun+1;hi++;}hi=Math.min(samples.length,hi+3);
-   const pts=samples.slice(lo,hi),mid=samples[Math.floor((start+i-1)/2)]||pts[Math.floor(pts.length/2)],existing=w.bridges.find(b=>Math.hypot(b.x-mid[0],b.y-mid[1])<95);
-   if(existing)existing.pathIds.push(path.id);else{const bridge={id:w.bridges.length,pathIds:[path.id],waterSpan:[samples[start],samples[Math.max(start,i-1)]],points:pts,width:64,...bounds(pts,48),x:mid[0],y:mid[1]};w.bridges.push(bridge);}
-   start=-1;
- }}
- path.bridgeIds=w.bridges.filter(b=>b.pathIds.includes(path.id)).map(b=>b.id);
-}
-function planRoads(w,r){const connected=new Set([0]),pairs=[];while(connected.size<20){let best=null;for(const a of connected)for(let b=0;b<20;b++)if(!connected.has(b)){const d=distance(w.nodes[a],w.nodes[b]);if(!best||d<best.d)best={a,b,d};}pairs.push(best);connected.add(best.b);}
- const extras=3+Math.floor(r()*5);for(let j=0;j<extras;j++){const a=Math.floor(r()*20),candidates=w.nodes.slice(0,20).map((n,b)=>({a,b,d:distance(w.nodes[a],n)})).filter(e=>e.b!==a&&!pairs.some(p=>(p.a===e.a&&p.b===e.b)||(p.a===e.b&&p.b===e.a))).sort((a,b)=>a.d-b.d);if(candidates.length)pairs.push(candidates[Math.min(candidates.length-1,Math.floor(r()*3))]);}
- for(let b=20;b<w.nodes.length;b++){let a=0;for(let i=1;i<20;i++)if(distance(w.nodes[i],w.nodes[b])<distance(w.nodes[a],w.nodes[b]))a=i;pairs.push({a,b});}
- for(const edge of pairs){const points=route(w,w.nodes[edge.a],w.nodes[edge.b]);const path={id:w.paths.length,from:edge.a,to:edge.b,points,width:w.nodes[edge.b].type==='safe'?22:24+Math.floor(r()*11),...bounds(points,55)};w.paths.push(path);traceBridges(w,path);}
+function planRoads(w,r){w.shorelines=shorelines(w.waterMask);const network=buildNetwork(w),cost=(a,b)=>distance(a,b)+(network.group(a)===network.group(b)?0:20000),connected=new Set([0]),pairs=[];while(connected.size<20){let best=null;for(const a of connected)for(let b=0;b<20;b++)if(!connected.has(b)){const d=cost(w.nodes[a],w.nodes[b]);if(!best||d<best.d)best={a,b,d};}pairs.push(best);connected.add(best.b);}
+ const extras=1+Math.floor(r()*2);for(let j=0;j<extras;j++){const a=Math.floor(r()*20),candidates=w.nodes.slice(0,20).map((n,b)=>({a,b,d:distance(w.nodes[a],n)})).filter(e=>e.b!==a&&network.group(w.nodes[e.b])===network.group(w.nodes[a])&&!pairs.some(p=>(p.a===e.a&&p.b===e.b)||(p.a===e.b&&p.b===e.a))).sort((a,b)=>a.d-b.d);if(candidates.length)pairs.push(candidates[Math.min(candidates.length-1,Math.floor(r()*3))]);}
+ for(let b=20;b<w.nodes.length;b++){let a=0;for(let i=1;i<20;i++)if(cost(w.nodes[i],w.nodes[b])<cost(w.nodes[a],w.nodes[b]))a=i;pairs.push({a,b});}
+ for(const edge of pairs){const {points,bridgeIds}=network(w.nodes[edge.a],w.nodes[edge.b],w.paths.length);const path={id:w.paths.length,from:edge.a,to:edge.b,points,bridgeIds,width:w.nodes[edge.b].type==='safe'?15:edge.d>850?30:19,...bounds(points,55)};w.paths.push(path);}
 }
 function groundPlans(w,r){const profile=profileFor(w);for(let i=0;i<22;i++){const x=q(100+r()*9800),y=q(100+r()*2800),biome=profile.biomes[Math.floor(r()*profile.biomes.length)];w.regions.push({id:i,x,y,rx:q(500+r()*1100),ry:q(400+r()*900),biome});}
  for(let i=0;i<160;i++){const x=q(r()*10000),y=q(r()*3000),zone=zoneAt(w,x,y);w.patches.push({x,y,rx:q(100+r()*460),ry:q(40+r()*200),angle:q(r()*6.28),biome:zone.biome});}

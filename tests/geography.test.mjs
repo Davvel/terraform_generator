@@ -23,3 +23,6 @@ test('island centres are dry and every water polygon has consistent winding for 
 test('crossings retain wet spans, connect routes and make their center walkable',()=>{
  for(const seed of examples){const w=generateWorld(seed);for(const bridge of w.bridges){assert.ok(bridge.pathIds.length>0);assert.ok(bridge.pathIds.every(id=>w.paths[id]?.bridgeIds.includes(bridge.id)));assert.ok(wetAt(w,...bridge.waterSpan[0]));assert.ok(wetAt(w,...bridge.waterSpan[1]));assert.equal(isLand(w,bridge.x,bridge.y),true);}}
 });
+test('reviewed wetland and riverland crossings are single straight decks joining dry banks',()=>{
+ for(const seed of ['5','100']){const w=generateWorld(seed);assert.equal(w.bridges.length,1);for(const b of w.bridges){assert.equal(b.points.length,2);assert.ok(b.points.every(p=>!wetAt(w,...p)));for(const id of b.pathIds){const p=w.paths[id].points;assert.ok(p.some((a,i)=>i&&b.points.every(end=>[a,p[i-1]].some(q=>q[0]===end[0]&&q[1]===end[1]))));}}}
+});

@@ -1,15 +1,15 @@
-import {BIOMES, WORLD_WIDTH, WORLD_HEIGHT, profileFor} from './generator.js?v=0.6.0';
+import {BIOMES, WORLD_WIDTH, WORLD_HEIGHT, profileFor} from './generator.js?v=0.7.0';
 const CHUNK=512, PAD=32, MAX_CACHE_PIXELS=16*1024*1024;
 export class LandscapeRenderer {
   constructor(canvas,camera){this.canvas=canvas;this.camera=camera;this.cache=new Map();this.night=false;this.world=null;this.atlases=new Map();this.catalog=new Map();}
   async loadAssets(){
     const base=new URL('../assets/palette/',import.meta.url);
-    const response=await fetch(new URL('catalog.json?v=0.6.0',base));
+    const response=await fetch(new URL('catalog.json?v=0.7.0',base));
     if(!response.ok)throw new Error('The scenery catalogue could not load. Upload assets/palette and reload.');
     const catalog=await response.json();
     if(catalog.version!=='berry-palette-v1'||catalog.assets.length!==100)throw new Error('The scenery catalogue is not the expected 100-element palette.');
     const loaded=await Promise.all(catalog.atlases.map(async name=>{
-      const img=new Image();img.src=new URL(name+'?v=0.6.0',base).href;
+      const img=new Image();img.src=new URL(name+'?v=0.7.0',base).href;
       await new Promise((resolve,reject)=>{img.onload=resolve;img.onerror=()=>reject(new Error('A scenery sheet could not load. Check assets/palette and retry.'));});
       return [name,img];
     }));
@@ -47,7 +47,7 @@ export class LandscapeRenderer {
     for(const patch of w.forestPatches||[]){if(!this.intersects({left:patch.x-patch.rx,right:patch.x+patch.rx,top:patch.y-patch.ry,bottom:patch.y+patch.ry},left,right,top,bottom))continue;
       ctx.save();ctx.translate(patch.x,patch.y);ctx.scale(patch.rx,patch.ry);const shade=ctx.createRadialGradient(0,0,.12,0,0,1);shade.addColorStop(0,'#344b3420');shade.addColorStop(.68,'#3e573316');shade.addColorStop(1,'#455c3500');ctx.fillStyle=shade;ctx.fillRect(-1,-1,2,2);ctx.restore();
     }
-    for(const a of w.patches){if(a.x+a.rx+a.ry<left||a.x-a.rx-a.ry>right||a.y+a.rx+a.ry<top||a.y-a.rx-a.ry>bottom)continue;ctx.fillStyle=BIOMES[a.biome].patch+'35';ctx.beginPath();ctx.ellipse(a.x,a.y,a.rx,a.ry,a.angle,0,Math.PI*2);ctx.fill();}
+    for(const a of w.patches){if(a.x+a.rx+a.ry<left||a.x-a.rx-a.ry>right||a.y+a.rx+a.ry<top||a.y-a.rx-a.ry>bottom)continue;ctx.save();ctx.translate(a.x,a.y);ctx.rotate(a.angle);ctx.scale(a.rx,a.ry);const g=ctx.createRadialGradient(0,0,0,0,0,1);g.addColorStop(0,BIOMES[a.biome].patch+'25');g.addColorStop(1,BIOMES[a.biome].patch+'00');ctx.fillStyle=g;ctx.fillRect(-1,-1,2,2);ctx.restore();}
     for(const place of w.places||[]){if(!this.intersects({left:place.x-300,right:place.x+300,top:place.y-300,bottom:place.y+300},left,right,top,bottom))continue;this.polygon(ctx,place.points);ctx.fillStyle=({ruins:'#b8b29166',stoneGarden:'#b9b7a078',farm:'#c5b57c90',campsite:'#b4a57870',marshRetreat:'#879c7460'})[place.kind]||'#c5c48a50';ctx.fill();}
     for(const h of w.hills){if(h.x+h.rx*1.4<left||h.x-h.rx*1.4>right||h.y+h.ry*1.4<top||h.y-h.ry*1.4>bottom)continue;this.hill(ctx,h,p);}
     for(const f of w.fields){if(f.x+f.rx+f.ry<left||f.x-f.rx-f.ry>right||f.y+f.rx+f.ry<top||f.y-f.rx-f.ry>bottom)continue;this.field(ctx,f);}
@@ -56,12 +56,11 @@ export class LandscapeRenderer {
     // A combined water fill covers internal bank strokes where basins overlap.
     // A global gradient and one wave pass keep merged lakes visually continuous.
     const waters=w.water.filter(water=>this.intersects(water,left-25,right+25,top-25,bottom+25));
-    if(waters.length){ctx.beginPath();for(const water of waters){water.points.forEach((point,i)=>i?ctx.lineTo(...point):ctx.moveTo(...point));ctx.closePath();}
+    if(waters.length){ctx.beginPath();for(const pts of w.shorelines){let prev=pts.at(-1);ctx.moveTo((prev[0]+pts[0][0])/2,(prev[1]+pts[0][1])/2);for(let i=0;i<pts.length;i++){const p=pts[i],n=pts[(i+1)%pts.length];ctx.quadraticCurveTo(...p,(p[0]+n[0])/2,(p[1]+n[1])/2);}ctx.closePath();}
       ctx.strokeStyle='#354f3a32';ctx.lineWidth=29;ctx.stroke();ctx.strokeStyle=p.shore;ctx.lineWidth=17;ctx.stroke();
-      const g=ctx.createLinearGradient(0,0,0,WORLD_HEIGHT);g.addColorStop(0,p.water);g.addColorStop(.55,p.deep);g.addColorStop(1,p.water);ctx.fillStyle=g;ctx.fill();
-      ctx.save();ctx.clip();for(let x=Math.floor((left-45)/95)*95;x<right+45;x+=95)for(let y=Math.floor((top-25)/80)*80;y<bottom+25;y+=80){const t=Math.sin(x*.037+y*.031+w.terrain.phase);this.line(ctx,[[x-18,y+t*8],[x,y-3+t*8],[x+25,y+t*8]],'#e1f2dc35',1.3);}ctx.restore();
+      const g=ctx.createLinearGradient(0,0,0,WORLD_HEIGHT);g.addColorStop(0,p.water);g.addColorStop(.55,p.deep);g.addColorStop(1,p.water);ctx.fillStyle=g;ctx.fill('evenodd');
+      ctx.save();ctx.clip('evenodd');for(let x=Math.floor((left-45)/95)*95;x<right+45;x+=95)for(let y=Math.floor((top-25)/80)*80;y<bottom+25;y+=80){const t=Math.sin(x*.037+y*.031+w.terrain.phase);this.line(ctx,[[x-18,y+t*8],[x,y-3+t*8],[x+25,y+t*8]],'#e1f2dc35',1.3);}ctx.restore();
     }
-    for(const island of w.islands){if(!this.intersects(island,left-25,right+25,top-25,bottom+25))continue;this.polygon(ctx,island.points);ctx.strokeStyle=p.shore;ctx.lineWidth=18;ctx.stroke();ctx.fillStyle=p.base;ctx.fill();ctx.strokeStyle='#a8b67a';ctx.lineWidth=3;ctx.stroke();}
     for(const l of w.lilies){if(l.x<left-15||l.x>right+15||l.y<top-15||l.y>bottom+15)continue;ctx.fillStyle='#b8c98f85';ctx.beginPath();ctx.arc(l.x,l.y,l.r,l.phase+.15,l.phase+6.05);ctx.lineTo(l.x,l.y);ctx.fill();}
     for(const path of w.paths){if(!this.intersects(path,left,right,top,bottom))continue;this.line(ctx,path.points,'#485d3b25',path.width+12);this.line(ctx,path.points,'#bdb084',path.width+4);this.line(ctx,path.points,p.id==='highlands'?'#d6ceb1':'#e0d1a6',path.width);this.line(ctx,path.points,'#fff0c620',path.width*.38);}
     for(const trail of w.trails||[])this.line(ctx,trail.points,'#c6b88a',trail.width);
@@ -75,10 +74,7 @@ export class LandscapeRenderer {
     return c;
   }
   hill(ctx,h,p){
-    ctx.save();const points=h.points;ctx.save();ctx.translate(8,12);this.polygon(ctx,points);ctx.fillStyle=h.rocky?'#48544225':'#4b62371a';ctx.fill();ctx.restore();this.polygon(ctx,points);ctx.fillStyle=h.rocky?'#c4c0a38c':p.patch+'45';ctx.fill();
-    for(const factor of [.92,.74,.56,.36]){const ring=points.map(([x,y])=>[h.x+(x-h.x)*factor,h.y+(y-h.y)*factor]);this.polygon(ctx,ring);ctx.lineWidth=h.rocky?5:2;ctx.strokeStyle=h.rocky?'#80887560':'#8a986b34';ctx.stroke();ctx.translate(0,-.8);}
-    // Avoid accumulated transforms affecting subsequent world geometry.
-    ctx.restore();
+    ctx.save();ctx.translate(h.x,h.y);ctx.scale(h.rx,h.ry);const g=ctx.createRadialGradient(-.2,-.2,.05,0,0,1);g.addColorStop(0,h.rocky?'#bcb89c99':p.patch+'32');g.addColorStop(1,'#bcb89c00');ctx.fillStyle=g;ctx.fillRect(-1,-1,2,2);ctx.restore();
   }
   field(ctx,f){ctx.save();ctx.translate(f.x,f.y);ctx.rotate(f.angle);ctx.beginPath();ctx.ellipse(0,0,f.rx,f.ry,0,0,Math.PI*2);ctx.fillStyle=['#bfb16c','#b8bd75','#c5a771','#c1c390'][f.crop];ctx.fill();ctx.strokeStyle='#8c95645e';ctx.lineWidth=6;ctx.stroke();ctx.clip();for(let y=-f.ry;y<f.ry;y+=17)this.line(ctx,[[-f.rx,y],[0,y+Math.sin(y*.02)*5],[f.rx,y]],f.crop===2?'#e0c17d88':'#e1d59a78',3);ctx.restore();}
   bridge(ctx,b){
@@ -88,7 +84,7 @@ export class LandscapeRenderer {
     const points=b.points,a=points[0],z=points.at(-1),dx=z[0]-a[0],dy=z[1]-a[1],length=Math.hypot(dx,dy),angle=Math.atan2(dy,dx)-Math.PI/2;
     if(!length)return;
     const repeatSourceY=sy+sh*.2,repeatSourceH=sh*.6,repeatLength=repeatSourceH*b.width/sw;
-    this.line(ctx,[a,z],stone?'#857d69':'#80613f',b.width+5);
+    
     ctx.save();ctx.translate((a[0]+z[0])/2,(a[1]+z[1])/2);ctx.rotate(angle);
     // Keep the deck straight and preserve the atlas texture's native scale.
     ctx.beginPath();ctx.rect(-b.width/2,-length/2,b.width,length);ctx.clip();
@@ -100,8 +96,7 @@ export class LandscapeRenderer {
     ctx.drawImage(img,sx,sy,sw,sh*.2,-b.width/2,-length/2-capLength*.28,b.width,capLength);
     ctx.drawImage(img,sx,sy+sh*.8,sw,sh*.2,-b.width/2,length/2-capLength*.72,b.width,capLength);
     ctx.restore();
-    // A restrained border keeps the walkway legible without bending its rails.
-    ctx.save();ctx.translate((a[0]+z[0])/2,(a[1]+z[1])/2);ctx.rotate(angle);ctx.strokeStyle=stone?'#5c6554':'#59472f';ctx.lineWidth=2;ctx.strokeRect(-b.width/2,-length/2,b.width,length);ctx.restore();
+
   }
   platform(ctx,p){this.sprite(ctx,'safe_platform_locked',p.x,p.y,132);}
   draw(){

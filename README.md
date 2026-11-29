@@ -1,4 +1,4 @@
-# Terraform Generator v0.6.0 — Woodland and Water Upgrade
+# Terraform Generator v0.7.0 — Woodland and Water Upgrade
 
 A static landscape PWA proof of concept for GitHub Pages. Google sign-in is required for each visit; the app adds no login database or usage tracking. Generate and explore a deterministic 10,000 × 3,000 world. Pan in four directions, double-tap/double-click toward a point, pinch/scroll or use +/−, and switch between day and night.
 
@@ -15,7 +15,7 @@ The renderer still uses the existing 100 named assets from seven WebP sheets. Sc
 
 ## Install this update
 
-Extract `terraform_generator_v0.6.0_Update.zip`. Copy the **contents** of `terraform_generator/` over your existing repository root. Keep your existing `config.js`: it is deliberately omitted. Include the whole `assets/palette/` folder and `src/scenery.js`. Commit and push, wait for GitHub Pages, choose **Update now** if offered, then check the footer reads **v0.6.0**. Simulated sign-in fixtures are excluded from the ZIP.
+Extract `terraform_generator_v0.7.0_Update.zip`. Copy the **contents** of `terraform_generator/` over your existing repository root. Keep your existing `config.js`: it is deliberately omitted. Include the whole `assets/palette/` folder and `src/scenery.js`. Commit and push, wait for GitHub Pages, choose **Update now** if offered, then check the footer reads **v0.7.0**. Simulated sign-in fixtures are excluded from the ZIP.
 
 Try 8827 (scripted lakes), 8 (riverlands), 3 (wetlands), 0 (highlands), 15 (orchards) and 4 (autumn valleys). The initial view favours a composed place near the centre of the map. Double-tap for closer inspection; Fit height returns to the overview.
 
