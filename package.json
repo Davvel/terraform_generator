@@ -1,0 +1,12 @@
+{
+  "name": "terraform_generator",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Seeded landscape viewer POC for GitHub Pages",
+  "scripts": {
+    "dev": "node tools/dev-server.mjs",
+    "test": "node --test tests/*.test.mjs",
+    "package": "node tools/package.mjs"
+  }
+}

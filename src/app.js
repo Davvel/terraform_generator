@@ -1,0 +1,124 @@
+import {describeLevel,generateWorld,BIOMES,GENERATOR_VERSION} from './generator.js';
+import {Camera} from './camera.js';
+import {LandscapeRenderer} from './renderer.js';
+import {readGoogleCredential,makeNonce,loadGoogleLibrary} from './auth.js';
+const $=id=>document.getElementById(id);
+const camera=new Camera(), renderer=new LandscapeRenderer($('landscape'),camera);
+let session=null,expiryTimer,nonce='',worker=null,requestId=0,busy=false,paused=false,world=null,frame=0,assetsPromise=null,night=false;
+const pointers=new Map();let pinch=null;
+const clientId=String(window.TERRAFORM_CONFIG?.googleClientId||'').trim();
+function setStatus(text){$('status').textContent=text;}
+function showError(message){$('seedError').textContent=message;$('seedError').hidden=false;}
+function clearError(){$('seedError').hidden=true;}
+function controls(){const disabled=!world||busy||paused;for(const id of ['zoomIn','zoomOut','fitHeight','pan','panLeft','panRight','theme'])$(id).disabled=disabled;$('generate').disabled=busy;$('seed').disabled=busy;}
+function metrics(){
+  if(!world)return;
+  const b=camera.bounds,index=Math.max(0,Math.min(9,Math.floor(camera.x/1000)));
+  $('regionIndex').textContent=`REGION ${String(index+1).padStart(2,'0')} / 10`;
+  $('regionName').textContent=BIOMES[world.regions[index].biome].name;
+  $('safeCount').textContent=`${world.safeCount} safe ${world.safeCount===1?'platform':'platforms'}`;
+  $('position').textContent=`${Math.round(b.left).toLocaleString('en-GB')}–${Math.round(b.right).toLocaleString('en-GB')} / 10,000`;
+  $('zoomValue').textContent=`${Math.round(camera.scale/camera.minScale*100)}%`;
+  $('pan').value=String(Math.round(camera.progress*1000));
+  const c=$('landscape');c.dataset.left=String(b.left);c.dataset.right=String(b.right);c.dataset.scale=String(camera.scale);c.dataset.worldWidth='10000';c.dataset.worldHeight='1000';c.dataset.checksum=world.checksum;
+}
+function draw(){frame=0;if(paused||!session||!world)return;renderer.draw();metrics();}
+function schedule(){if(!frame&&!paused)frame=requestAnimationFrame(draw);}
+function resize(){if(!session)return;renderer.resize();schedule();}
+function isMobile(){return /Android|iPhone|iPad|iPod|Mobile/i.test(navigator.userAgent)||(navigator.maxTouchPoints>1&&matchMedia('(pointer: coarse)').matches);}
+function orientation(){
+  paused=isMobile()&&innerHeight>=innerWidth;
+  $('orientationPause').hidden=!paused;$('viewer').inert=paused;$('login').inert=paused;
+  pointers.clear();pinch=null;$('landscape').classList.remove('dragging');
+  if(paused&&frame){cancelAnimationFrame(frame);frame=0;}
+  controls();if(!paused)resize();
+}
+function ensureSession(){if(!session)return false;if(Date.now()>=session.expires){signOut('Your session expired. Sign in again to continue.');return false;}return true;}
+function canInteract(){return ensureSession()&&!!world&&!busy&&!paused;}
+function assetLoad(){if(!assetsPromise)assetsPromise=renderer.loadAssets().catch(e=>{assetsPromise=null;throw e;});return assetsPromise;}
+async function initializeGoogle(){
+  $('retryGoogle').hidden=true;$('setup').hidden=true;$('googleButton').replaceChildren();
+  if(!clientId.endsWith('.apps.googleusercontent.com')){
+    $('signInState').hidden=true;$('setup').hidden=false;$('origin').textContent=location.origin;return;
+  }
+  $('signInState').hidden=false;$('signInState').textContent='Connecting to Google sign-in…';
+  try {
+    await loadGoogleLibrary();nonce=makeNonce();
+    google.accounts.id.initialize({client_id:clientId,callback:credentialResponse,nonce,auto_select:false,cancel_on_tap_outside:true});
+    google.accounts.id.renderButton($('googleButton'),{theme:'outline',size:'large',type:'standard',shape:'rectangular',text:'signin_with',width:Math.min(320,Math.max(200,$('googleButton').parentElement.clientWidth))});
+    $('signInState').hidden=true;
+  }catch(error){$('signInState').hidden=false;$('signInState').textContent=error.message;$('retryGoogle').hidden=false;}
+}
+async function credentialResponse(response){
+  try {
+    session=readGoogleCredential(response.credential,clientId,nonce);
+    clearTimeout(expiryTimer);expiryTimer=setTimeout(()=>signOut('Your session expired. Sign in again to continue.'),Math.min(session.expires-Date.now(),2147483647));
+    $('login').hidden=true;$('viewer').hidden=false;$('userName').textContent=session.name;
+    $('userName').title=`Signed in as ${session.name}`;
+    orientation();renderer.resize();camera.fit();controls();
+    assetLoad().catch(error=>{if(session)showError(error.message);});
+    $('seed').focus({preventScroll:true});
+  }catch(error){session=null;$('signInState').hidden=false;$('signInState').textContent=error.message;}
+}
+function signOut(message){
+  clearTimeout(expiryTimer);session=null;busy=false;world=null;requestId++;worker?.terminate();worker=null;renderer.setWorld(null);renderer.dispose();
+  if(frame){cancelAnimationFrame(frame);frame=0;}
+  pointers.clear();pinch=null;night=false;renderer.setNight(false);document.body.classList.remove('night');
+  $('viewer').hidden=true;$('login').hidden=false;$('generation').hidden=true;$('empty').hidden=false;$('worldBadge').hidden=true;$('helpTip').hidden=true;
+  $('theme').textContent='Night view';$('theme').setAttribute('aria-pressed','false');clearError();
+  window.google?.accounts?.id.disableAutoSelect();
+  initializeGoogle().then(()=>{if(message){$('signInState').hidden=false;$('signInState').textContent=message;}});
+  orientation();
+}
+function progress(message,value){$('generationMessage').textContent=message;$('generationProgress').style.width=`${value*100}%`;}
+function runWorker(seed,id){return new Promise((resolve,reject)=>{
+  try{worker=new Worker(new URL('./worker.js',import.meta.url),{type:'module'});}catch{return resolve(generateWorld(seed));}
+  worker.onmessage=e=>{if(id!==requestId)return;const data=e.data;if(data.type==='progress')progress(data.message,data.progress);if(data.type==='complete'){worker.terminate();worker=null;resolve(data.world);}if(data.type==='error'){worker.terminate();worker=null;reject(new Error(data.message));}};
+  worker.onerror=()=>{worker?.terminate();worker=null;reject(new Error('The landscape worker could not start. Reload the page and check that all project files were uploaded.'));};
+  worker.postMessage({id,seed});
+});}
+async function generate(event){
+  event?.preventDefault();if(!ensureSession()||busy||paused)return;clearError();
+  let descriptor;try{descriptor=describeLevel($('seed').value);}catch(error){showError(error.message);return;}
+  const id=++requestId,start=performance.now();busy=true;controls();$('generation').hidden=false;progress('Preparing the woodland palette…',.08);
+  try {
+    await assetLoad();if(id!==requestId)return;
+    const next=await runWorker(descriptor.seed,id);if(id!==requestId||!session)return;
+    world=next;$('seed').value=world.seed;renderer.setWorld(world);camera.x=5000;camera.fit();
+    $('empty').hidden=true;$('worldBadge').hidden=false;$('helpTip').hidden=false;
+    progress('Preparing the first view…',.95);
+    await new Promise(resolve=>requestAnimationFrame(resolve));
+    if(id!==requestId||!session)return;
+    if(!paused){renderer.draw();metrics();}
+    $('generation').hidden=true;busy=false;controls();
+    setStatus(`Seed ${world.seed} · formed in ${((performance.now()-start)/1000).toFixed(2)}s · paths checked`);
+    $('landscape').focus({preventScroll:true});
+  }catch(error){if(id===requestId){$('generation').hidden=true;busy=false;controls();showError(error.message);setStatus(world?'Previous landscape retained.':'Choose a seed to try again.');}}
+}
+function move(fn){if(!canInteract())return;fn();schedule();}
+$('seedForm').addEventListener('submit',generate);
+$('signOut').addEventListener('click',()=>signOut());$('retryGoogle').addEventListener('click',initializeGoogle);
+$('zoomIn').onclick=()=>move(()=>camera.zoom(1.25));$('zoomOut').onclick=()=>move(()=>camera.zoom(.8));$('fitHeight').onclick=()=>move(()=>camera.fit());
+$('panLeft').onclick=()=>move(()=>camera.pan(camera.width*.6));$('panRight').onclick=()=>move(()=>camera.pan(-camera.width*.6));
+$('pan').addEventListener('input',()=>move(()=>camera.setProgress(Number($('pan').value)/1000)));
+$('theme').onclick=()=>move(()=>{night=!night;renderer.setNight(night);document.body.classList.toggle('night',night);$('theme').textContent=night?'Day view':'Night view';$('theme').setAttribute('aria-pressed',String(night));});
+const canvas=$('landscape');
+const localX=x=>x-canvas.getBoundingClientRect().left;
+function pinchState(){const p=[...pointers.values()];return p.length>=2?{distance:Math.max(1,Math.hypot(p[0].x-p[1].x,p[0].y-p[1].y)),center:(p[0].x+p[1].x)/2}:null;}
+canvas.addEventListener('pointerdown',e=>{if(!canInteract())return;canvas.setPointerCapture(e.pointerId);pointers.set(e.pointerId,{x:e.clientX,y:e.clientY});pinch=pinchState();canvas.classList.add('dragging');});
+canvas.addEventListener('pointermove',e=>{if(!pointers.has(e.pointerId)||!canInteract())return;const previous=pointers.get(e.pointerId);pointers.set(e.pointerId,{x:e.clientX,y:e.clientY});if(pointers.size>=2){const next=pinchState();if(pinch){camera.pan(next.center-pinch.center);camera.zoom(next.distance/pinch.distance,localX(next.center));}pinch=next;}else camera.pan(e.clientX-previous.x);schedule();});
+function endPointer(e){pointers.delete(e.pointerId);pinch=pinchState();if(!pointers.size)canvas.classList.remove('dragging');}
+for(const event of ['pointerup','pointercancel','lostpointercapture'])canvas.addEventListener(event,endPointer);
+canvas.addEventListener('wheel',e=>{if(!canInteract())return;e.preventDefault();camera.zoom(Math.exp(-Math.max(-200,Math.min(200,e.deltaY))*.002),localX(e.clientX));schedule();},{passive:false});
+canvas.addEventListener('keydown',e=>{
+  if(!canInteract())return;
+  const action={ArrowLeft:()=>camera.pan(80),ArrowRight:()=>camera.pan(-80),a:()=>camera.pan(80),d:()=>camera.pan(-80),'+':()=>camera.zoom(1.2),'=':()=>camera.zoom(1.2),'-':()=>camera.zoom(1/1.2),'0':()=>camera.fit(),Home:()=>camera.setProgress(0),End:()=>camera.setProgress(1)}[e.key];
+  if(action&&!e.ctrlKey&&!e.metaKey){e.preventDefault();action();schedule();}
+});
+window.addEventListener('resize',orientation);screen.orientation?.addEventListener('change',orientation);
+window.addEventListener('blur',()=>{pointers.clear();pinch=null;canvas.classList.remove('dragging');});
+document.addEventListener('visibilitychange',()=>{if(document.hidden){if(frame)cancelAnimationFrame(frame);frame=0;pointers.clear();pinch=null;}else if(ensureSession()){orientation();schedule();}});
+window.addEventListener('focus',()=>{if(session)ensureSession();});
+new ResizeObserver(()=>{if(session&&!paused)resize();}).observe($('stage'));
+initializeGoogle();orientation();controls();
+if('serviceWorker' in navigator&&['https:','http:'].includes(location.protocol))navigator.serviceWorker.register(new URL('../sw.js',import.meta.url),{scope:new URL('../',import.meta.url).pathname}).catch(()=>{/* Browser mode remains available if installation is unavailable. */});
