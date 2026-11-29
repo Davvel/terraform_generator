@@ -1,4 +1,4 @@
-import {loadLevel} from './level-loader.js?v=0.14.1';
+import {loadLevel} from './level-loader.js?v=0.14.2';
 self.onmessage = async event => {
   const {id,seed} = event.data;
   try {

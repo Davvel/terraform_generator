@@ -1,3 +1,3 @@
-# v0.14.1 · Safe-zone lighting preview
+# v0.14.2 · Cabin walking route
 
-Switch Lights & shadows on to preview both safe zones from your current view. Pan or zoom while the lights flicker and press the button again to stop. Match lighting uses the final ten seconds of the round.
+The player preview starts on grass in front of the cottage and follows a route around its foundation. The ground mask includes the stones and steps. The preview checks both boots against the mask across the full route before moving.
