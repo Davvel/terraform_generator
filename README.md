@@ -1,4 +1,4 @@
-# Terraform Generator v0.7.0 — Woodland and Water Upgrade
+# Terraform Generator v0.9.0 — Curated Backdrop Trial
 
 A static landscape PWA proof of concept for GitHub Pages. Google sign-in is required for each visit; the app adds no login database or usage tracking. Generate and explore a deterministic 10,000 × 3,000 world. Pan in four directions, double-tap/double-click toward a point, pinch/scroll or use +/−, and switch between day and night.
 
@@ -15,7 +15,7 @@ The renderer still uses the existing 100 named assets from seven WebP sheets. Sc
 
 ## Install this update
 
-Extract `terraform_generator_v0.7.0_Update.zip`. Copy the **contents** of `terraform_generator/` over your existing repository root. Keep your existing `config.js`: it is deliberately omitted. Include the whole `assets/palette/` folder and `src/scenery.js`. Commit and push, wait for GitHub Pages, choose **Update now** if offered, then check the footer reads **v0.7.0**. Simulated sign-in fixtures are excluded from the ZIP.
+Extract `terraform_generator_v0.9.0_Update.zip`. Copy the **contents** of `terraform_generator/` over your existing repository root. Keep your existing `config.js`: it is deliberately omitted. Include the whole `assets/palette/` folder and `src/scenery.js`. Commit and push, wait for GitHub Pages, choose **Update now** if offered, then check the footer reads **v0.9.0**. Simulated sign-in fixtures are excluded from the ZIP.
 
 Try 8827 (scripted lakes), 8 (riverlands), 3 (wetlands), 0 (highlands), 15 (orchards) and 4 (autumn valleys). The initial view favours a composed place near the centre of the map. Double-tap for closer inspection; Fit height returns to the overview.
 
@@ -73,4 +73,14 @@ All app asset URLs, the manifest and service-worker registration are relative, s
 
 PWA installation depends on the browser. Use its install/Add to Home Screen command where available. The ordinary browser URL remains supported. We intentionally do not rotate the document or force an orientation API.
 
+
+
+
+## v0.9.0 curated backdrop trial
+
+Seed 1 loads the existing Ancient Woodland image (6,000 × 1,800) as the visual map. The same file is reused unchanged. `levels/1.v1.json` stores named scene placements in 10,000 × 3,000 world coordinates, with asset IDs, size, angle and orientation, opacity/transparency, lighting hints, and walkable surfaces for bridges, the start base, camp, and safe platform.
+
+The matching `assets/landscapes/walkability-01.png` is also 6,000 × 1,800 and maps to the full backdrop. Its alpha marks broad lower-bank meadows and clearings. Toggle **Hide walkability / Show walkability** in the viewer to inspect the translucent brown layer. This is the first authored pass: it is spatial artwork metadata for a future game, not a runtime collision or player-movement implementation.
+
+Seeds 2–10 are intentionally reserved and show an empty level screen. Procedural generation is retained for seed 11 and above. Seed 8827 remains its registered JSON lake landscape. The existing backdrop is fetched on demand, not included in the install-time precache; its compact walkability PNG and small scene JSON are cached on first use.
 

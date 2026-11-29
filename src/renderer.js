@@ -1,22 +1,26 @@
-import {BIOMES, WORLD_WIDTH, WORLD_HEIGHT, profileFor} from './generator.js?v=0.7.0';
+import {BIOMES, WORLD_WIDTH, WORLD_HEIGHT, profileFor} from './generator.js?v=0.9.0';
 const CHUNK=512, PAD=32, MAX_CACHE_PIXELS=16*1024*1024;
 export class LandscapeRenderer {
-  constructor(canvas,camera){this.canvas=canvas;this.camera=camera;this.cache=new Map();this.night=false;this.world=null;this.atlases=new Map();this.catalog=new Map();}
+  constructor(canvas,camera){this.canvas=canvas;this.camera=camera;this.cache=new Map();this.night=false;this.world=null;this.atlases=new Map();this.catalog=new Map();this.backdropImage=null;this.walkabilityImage=null;this.walkabilityVisible=false;}
   async loadAssets(){
     const base=new URL('../assets/palette/',import.meta.url);
-    const response=await fetch(new URL('catalog.json?v=0.7.0',base));
+    const response=await fetch(new URL('catalog.json?v=0.9.0',base));
     if(!response.ok)throw new Error('The scenery catalogue could not load. Upload assets/palette and reload.');
     const catalog=await response.json();
     if(catalog.version!=='berry-palette-v1'||catalog.assets.length!==100)throw new Error('The scenery catalogue is not the expected 100-element palette.');
     const loaded=await Promise.all(catalog.atlases.map(async name=>{
-      const img=new Image();img.src=new URL(name+'?v=0.7.0',base).href;
+      const img=new Image();img.src=new URL(name+'?v=0.9.0',base).href;
       await new Promise((resolve,reject)=>{img.onload=resolve;img.onerror=()=>reject(new Error('A scenery sheet could not load. Check assets/palette and retry.'));});
       return [name,img];
     }));
     this.atlases=new Map(loaded);this.catalog=new Map(catalog.assets.map(a=>[a.id,a]));
   }
   resize(){const stage=this.canvas.parentElement.getBoundingClientRect();this.canvas.style.width=`${Math.min(stage.width,stage.height*(8000/WORLD_HEIGHT))}px`;this.canvas.style.margin='0 auto';const r=this.canvas.getBoundingClientRect();this.dpr=Math.min(window.devicePixelRatio||1,2);this.canvas.width=Math.round(r.width*this.dpr);this.canvas.height=Math.round(r.height*this.dpr);this.camera.resize(r.width,r.height);}
-  setWorld(world){this.world=world;this.objects=world?[...world.objects,...world.piles.map(p=>({...p,size:50,angle:0}))].sort((a,b)=>a.y-b.y):[];this.cache.clear();}
+  setWorld(world){this.world=world;this.backdropImage=null;this.walkabilityImage=null;
+    if(world?.backdrop){const img=new Image();img.onload=()=>{if(this.world===world){this.backdropImage=img;this.cache.clear();this.draw();}};img.src=new URL('../assets/landscapes/'+world.backdrop+'?v=0.9.0',import.meta.url).href;
+      if(world.walkability?.image){const mask=new Image();mask.onload=()=>{if(this.world===world){this.walkabilityImage=mask;this.cache.clear();this.draw();}};mask.src=new URL('../assets/landscapes/'+world.walkability.image+'?v=0.9.0',import.meta.url).href;}}
+    this.objects=world?[...world.objects,...world.piles.map(p=>({...p,size:50,angle:0}))].sort((a,b)=>a.y-b.y):[];this.cache.clear();}
+  setWalkabilityVisible(value){this.walkabilityVisible=!!value;this.cache.clear();this.draw();}
   setNight(value){this.night=value;this.cache.clear();}
   sprite(ctx,id,x,y,size,angle=0){
     const asset=this.catalog.get(id);if(!asset)return;
@@ -37,8 +41,15 @@ export class LandscapeRenderer {
   intersects(a,left,right,top,bottom){return a.left<=right&&a.right>=left&&a.top<=bottom&&a.bottom>=top;}
   paintChunk(ix,iy,quality=1){
     const c=document.createElement('canvas');c.width=c.height=(CHUNK+PAD*2)*quality;
-    const left=ix*CHUNK-PAD,right=(ix+1)*CHUNK+PAD,top=iy*CHUNK-PAD,bottom=(iy+1)*CHUNK+PAD,w=this.world,p=profileFor(w);
+    const left=ix*CHUNK-PAD,right=(ix+1)*CHUNK+PAD,top=iy*CHUNK-PAD,bottom=(iy+1)*CHUNK+PAD,w=this.world,p=w.backdrop?null:profileFor(w);
     const ctx=c.getContext('2d');ctx.scale(quality,quality);ctx.translate(-left,-top);
+    if(w.backdrop){ctx.fillStyle='#819b79';ctx.fillRect(left,top,right-left,bottom-top);
+      const layer=img=>{const sx0=Math.max(0,left/WORLD_WIDTH*img.width),sy0=Math.max(0,top/WORLD_HEIGHT*img.height),sx1=Math.min(img.width,right/WORLD_WIDTH*img.width),sy1=Math.min(img.height,bottom/WORLD_HEIGHT*img.height);if(sx1<=sx0||sy1<=sy0)return;ctx.drawImage(img,sx0,sy0,sx1-sx0,sy1-sy0,sx0/img.width*WORLD_WIDTH,sy0/img.height*WORLD_HEIGHT,(sx1-sx0)/img.width*WORLD_WIDTH,(sy1-sy0)/img.height*WORLD_HEIGHT);};
+      if(this.backdropImage)layer(this.backdropImage);
+      if(this.walkabilityVisible&&this.walkabilityImage){ctx.save();ctx.globalAlpha=Number(w.walkability?.displayOpacity??.35);layer(this.walkabilityImage);ctx.restore();}
+      for(const a of this.objects){if(a.x+a.size<left||a.x-a.size>right||a.y+a.size<top||a.y-a.size>bottom)continue;ctx.save();ctx.globalAlpha=Number.isFinite(a.opacity)?a.opacity:1;if(a.lighting==='warm')ctx.filter='sepia(.16) saturate(1.12)';else if(a.lighting==='night')ctx.filter='brightness(.72) saturate(.8)';this.object(ctx,a);ctx.restore();}
+      for(const a of (w.startPositions||[])){if(a.x<left-40||a.x>right+40||a.y<top-40||a.y>bottom+40)continue;ctx.beginPath();ctx.arc(a.x,a.y,Math.max(26,a.radius||24),0,Math.PI*2);ctx.fillStyle='#efe7ca';ctx.fill();ctx.strokeStyle='#345744';ctx.lineWidth=5;ctx.stroke();ctx.fillStyle='#274b3d';ctx.font='700 24px system-ui';ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillText('S',a.x,a.y);}
+      if(this.night){ctx.fillStyle='rgba(10,25,53,.42)';ctx.fillRect(left,top,right-left,bottom-top);}return c;}
     ctx.fillStyle=p.base;ctx.fillRect(left,top,right-left,bottom-top);
     // Elliptical ecological zones blend in both axes; there are no fixed biome bands.
     for(const z of w.regions){if(Math.abs(z.x-(left+right)/2)>z.rx*1.4+CHUNK||Math.abs(z.y-(top+bottom)/2)>z.ry*1.4+CHUNK)continue;
@@ -103,6 +114,7 @@ export class LandscapeRenderer {
     if(!this.world)return;
     const ctx=this.canvas.getContext('2d'),cam=this.camera,b=cam.bounds;
     ctx.setTransform(this.dpr,0,0,this.dpr,0,0);ctx.fillStyle=this.night?'#122b33':'#6e996e';ctx.fillRect(0,0,cam.width,cam.height);
+    if(this.world.empty){ctx.fillStyle='#edf0e1';ctx.fillRect(0,0,cam.width,cam.height);ctx.fillStyle='#294638';ctx.textAlign='center';ctx.textBaseline='middle';ctx.font='36px Georgia,serif';ctx.fillText(`Level ${this.world.seed} is reserved for a future backdrop`,cam.width/2,cam.height/2-12);ctx.fillStyle='#7b856f';ctx.font='15px system-ui';ctx.fillText('Procedural generation is disabled for levels 1–10.',cam.width/2,cam.height/2+28);return {cachedChunks:0};}
     ctx.save();ctx.translate(cam.width/2,cam.height/2);ctx.scale(cam.scale,cam.scale);ctx.translate(-cam.x,-cam.y);
     // Lower resolution at overview scale keeps the taller map within a 64 MiB cache.
     const quality=cam.scale*this.dpr<=.35?.25:cam.scale*this.dpr<=.7?.5:1.25;

@@ -1,6 +1,6 @@
-import {buildNetwork,shorelines} from './crossings.js?v=0.7.0';
-import {populatePalette,ECOLOGY} from './scenery.js?v=0.7.0';
-import {validateBlueprint} from './blueprint.js?v=0.7.0';
+import {buildNetwork,shorelines} from './crossings.js?v=0.9.0';
+import {populatePalette,ECOLOGY} from './scenery.js?v=0.9.0';
+import {validateBlueprint} from './blueprint.js?v=0.9.0';
 /** Deterministic semantic landscape planning. No DOM, network or runtime randomness. */
 export const WORLD_WIDTH=10000, WORLD_HEIGHT=3000, CELL=25;
 export const GENERATOR_VERSION='tf-geography-4';
@@ -138,7 +138,7 @@ export function validateWorld(world,{includeReachability=false}={}) {
   return {valid:failures.length===0, failures, reachableCells:tail, checkedStarts:world.starts.length, checkedSafePlatforms:world.platforms.length,...(includeReachability?{reachable:seen}:{})};
 }
 
-export function generateWorld(value){const d=describeLevel(value),r=rngFor(d.seed,'world-plan');const w={...d,engineVersion:GENERATOR_VERSION,terrain:{phase:r()*6.28},name:PROFILES[d.profile].name,islands:[],lilies:[],water:[],waterMask:null,nodes:[],paths:[],bridges:[],regions:[],platforms:[],starts:[],reservations:[],objects:[],piles:[],patches:[],flowers:[],landmarks:[],hills:[],fields:[]};planWater(w,r);makeNodes(w,r);planRoads(w,r);groundPlans(w,r);populate(w,r);const report=validateWorld(w);if(!report.valid)throw new Error('Landscape connectivity failed: '+report.failures[0]);w.validation=report;w.checksum=hash(JSON.stringify(w)).toString(16).padStart(8,'0');return w;}
+export function generateWorld(value){const d=describeLevel(value);if(Number(d.seed)>=1&&Number(d.seed)<=10)throw new Error('Seeds 1–10 are reserved for curated backdrops and cannot use procedural generation.');const r=rngFor(d.seed,'world-plan');const w={...d,engineVersion:GENERATOR_VERSION,terrain:{phase:r()*6.28},name:PROFILES[d.profile].name,backdrop:null,islands:[],lilies:[],water:[],waterMask:null,nodes:[],paths:[],bridges:[],regions:[],platforms:[],starts:[],reservations:[],objects:[],piles:[],patches:[],flowers:[],landmarks:[],hills:[],fields:[]};planWater(w,r);makeNodes(w,r);planRoads(w,r);groundPlans(w,r);populate(w,r);const report=validateWorld(w);if(!report.valid)throw new Error('Landscape connectivity failed: '+report.failures[0]);w.validation=report;w.checksum=hash(JSON.stringify(w)).toString(16).padStart(8,'0');return w;}
 
 /** Compile an authored macro blueprint; small scenery still comes from its detail seed. */
 export function generateScriptedWorld(input){

@@ -5,7 +5,7 @@ function mock(index,document=blueprint,status=200){const calls=[];return {calls,
 const registry={schemaVersion:1,levels:{'8827':{file:'8827.v1.json',name:'Quietwater Refuge'}}};
 test('registered seed uses its JSON and canonical seed lookup; unlisted seed uses existing generator',async()=>{
  const a=mock(registry);const scripted=await loadLevel('008827',{fetcher:a.fetcher,baseURL:'https://example.invalid/repo/levels/'});assert.equal(scripted.sourceType,'scripted');assert.equal(scripted.name,'Quietwater Refuge');assert.equal(scripted.safeCount,2);assert.deepEqual(scripted.platforms.map(p=>[p.x,p.y]),blueprint.safePlatforms);assert.equal(scripted.validation.valid,true);assert.equal(a.calls.length,2);
- const b=mock(registry);const generated=await loadLevel('1',{fetcher:b.fetcher,baseURL:'https://example.invalid/repo/levels/'});assert.equal(generated.sourceType,'generated');assert.equal(generated.checksum,generateWorld('1').checksum);assert.equal(b.calls.length,1);
+ const b=mock(registry);const generated=await loadLevel('11',{fetcher:b.fetcher,baseURL:'https://example.invalid/repo/levels/'});assert.equal(generated.sourceType,'generated');assert.equal(generated.checksum,generateWorld('11').checksum);assert.equal(b.calls.length,1);
 });
 test('scripted compilation repeats exactly and leaves the authored document untouched',()=>{const original=JSON.stringify(blueprint);const a=generateScriptedWorld(blueprint),b=generateScriptedWorld(blueprint);assert.deepEqual(a,b);assert.equal(JSON.stringify(blueprint),original);assert.equal(isLand(a,6400,1500),true);assert.ok(a.bridges.length>0);assert.equal(a.piles.every(p=>p.refillSeconds===60),true);});
 test('broken registered resources do not silently substitute a different procedural map',async()=>{
