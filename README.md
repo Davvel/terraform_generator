@@ -1,4 +1,4 @@
-# Terraform Generator v0.10.0 — Willow Crossing
+# Terraform Generator v0.11.0 — Willow Crossing
 
 A static landscape PWA proof of concept for GitHub Pages. Google sign-in is required for each visit; the app adds no login database or usage tracking. Generate and explore a deterministic 10,000 × 3,000 world. Pan in four directions, double-tap/double-click toward a point, pinch/scroll or use +/−, and switch between day and night.
 
@@ -15,7 +15,7 @@ The renderer still uses the existing 100 named assets from seven WebP sheets. Sc
 
 ## Install this update
 
-Extract `terraform_generator_v0.10.0_Update.zip`. Copy the **contents** of `terraform_generator/` over your existing repository root. Keep your existing `config.js`: it is deliberately omitted. Include the whole `assets/palette/` folder and `src/scenery.js`. Commit and push, wait for GitHub Pages, choose **Update now** if offered, then check the footer reads **v0.10.0**. Simulated sign-in fixtures are excluded from the ZIP.
+Extract `terraform_generator_v0.11.0_Update.zip`. Copy the **contents** of `terraform_generator/` over your existing repository root. Keep your existing `config.js`: it is deliberately omitted. Include the whole `assets/palette/` folder and `src/scenery.js`. Commit and push, wait for GitHub Pages, choose **Update now** if offered, then check the footer reads **v0.11.0**. Simulated sign-in fixtures are excluded from the ZIP.
 
 Try 1 (woodland backdrop), 8827 (scripted lakes), 13 (riverlands), 23 (wetlands), 11 (highlands), 15 (orchards) and 14 (autumn valleys). The initial view favours a composed place near the centre of the map. Double-tap for closer inspection; Fit height returns to the overview.
 
@@ -76,14 +76,10 @@ PWA installation depends on the browser. Use its install/Add to Home Screen comm
 
 
 
-## Level 1: Willow Crossing
+## Level 1 crossings
 
-The 6,000 × 1,800 Ancient Woodland backdrop is reused unchanged. Seed 1 loads `levels/1.v2.json` and opens at the crossing. The **Bridge: intact / Bridge: broken** control swaps the art without shifting its position. **Show/Hide walkability** switches the debug display. Brown marks walkable ground; teal marks a walkable object surface.
+Seed 1 loads `levels/1.v3.json`. Each entry in `bridges` has a stable ID, a world rectangle, two landings, a default state and paired artwork and walk masks. The viewer opens with Willow Crossing broken and the Old Stone Arch intact. Choose a crossing to centre the camera, then toggle the selected crossing.
 
-### Walkability data
+Use `renderer.setBridgeState('willow-crossing', 'broken')` or change `defaultState` in JSON to set the starting state. The other crossing has ID `ruins-arch`. The point query `isSceneWalkable(scene, masks, x, y, renderer.bridgeStates)` accepts the loaded scene, a map of mask filenames to decoded ImageData, and the player’s world-space feet position. Use the same state map for drawing and collision. Broken masks allow feet on the surviving ends only. This viewer supplies data for a future character controller.
 
-- `assets/landscapes/woodland-01/ground-walkability.png` covers the entire backdrop. Fully opaque pixels allow foot placement. Water, dense woodland, and obstacles are cut out. Edit `levels/1.ground.trace.json` and the scene's `groundBlock` entries, then run `python tools/woodland-ground.py` with Pillow to refresh it.
-- The two bridge sprites and the intact deck mask share the same dimensions and `bridge.worldRect` in world coordinates. Their angled alignment is baked into the crop; do not rotate the crop again. The mask covers the board surface inside the rails. Broken has no deck mask.
-- `isSceneWalkable` in `src/scene-walkability.js` supplies the foot position query for a future game. Pass the loaded scene and a map of decoded mask filenames to `ImageData`. Ground, active deck, and named object areas grant permission; display visibility and tint do not affect the result. The viewer has no character controller.
-
-Seeds 2–10 are reserved and display an empty level. Higher seeds retain their existing behavior, including seed 8827's registered lake blueprint.
+The backdrop and full-size ground mask share coordinates. Edit `levels/1.ground.trace.json` and the scene placement footprints, then run `python tools/woodland-ground.py` with Pillow to rebuild the ground mask.

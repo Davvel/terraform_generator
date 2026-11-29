@@ -1,15 +1,15 @@
-import {BIOMES, WORLD_WIDTH, WORLD_HEIGHT, profileFor} from './generator.js?v=0.10.0';
+import {BIOMES, WORLD_WIDTH, WORLD_HEIGHT, profileFor} from './generator.js?v=0.11.0';
 const CHUNK=512, PAD=32, MAX_CACHE_PIXELS=16*1024*1024;
 export class LandscapeRenderer {
-  constructor(canvas,camera){this.canvas=canvas;this.camera=camera;this.cache=new Map();this.night=false;this.world=null;this.atlases=new Map();this.catalog=new Map();this.sceneImages=new Map();this.bridgeState=null;this.walkabilityVisible=false;}
+  constructor(canvas,camera){this.canvas=canvas;this.camera=camera;this.cache=new Map();this.night=false;this.world=null;this.atlases=new Map();this.catalog=new Map();this.sceneImages=new Map();this.bridgeStates={};this.walkabilityVisible=false;}
   async loadAssets(){
     const base=new URL('../assets/palette/',import.meta.url);
-    const response=await fetch(new URL('catalog.json?v=0.10.0',base));
+    const response=await fetch(new URL('catalog.json?v=0.11.0',base));
     if(!response.ok)throw new Error('The scenery catalogue could not load. Upload assets/palette and reload.');
     const catalog=await response.json();
     if(catalog.version!=='berry-palette-v1'||catalog.assets.length!==100)throw new Error('The scenery catalogue is not the expected 100-element palette.');
     const loaded=await Promise.all(catalog.atlases.map(async name=>{
-      const img=new Image();img.src=new URL(name+'?v=0.10.0',base).href;
+      const img=new Image();img.src=new URL(name+'?v=0.11.0',base).href;
       await new Promise((resolve,reject)=>{img.onload=resolve;img.onerror=()=>reject(new Error('A scenery sheet could not load. Check assets/palette and retry.'));});
       return [name,img];
     }));
@@ -20,7 +20,7 @@ export class LandscapeRenderer {
     const files=new Set();
     if(world.backdrop)files.add(world.backdrop);
     if(world.walkability?.image)files.add(world.walkability.image);
-    for(const state of Object.values(world.bridge?.states??{})){
+    for(const bridge of world.sceneBridges??[])for(const state of Object.values(bridge.states)){
       files.add(state.image);
       if(state.walkabilityImage)files.add(state.walkabilityImage);
     }
@@ -29,7 +29,7 @@ export class LandscapeRenderer {
       await new Promise((resolve,reject)=>{
         img.onload=resolve;
         img.onerror=()=>reject(new Error('Could not load the scene asset: '+file));
-        img.src=new URL('../assets/landscapes/'+file+'?v=0.10.0',import.meta.url).href;
+        img.src=new URL('../assets/landscapes/'+file+'?v=0.11.0',import.meta.url).href;
       });
       if(file===world.walkability?.image&&(img.naturalWidth!==world.walkability.width||img.naturalHeight!==world.walkability.height))
         throw new Error('The ground mask does not match the scene dimensions.');
@@ -37,13 +37,15 @@ export class LandscapeRenderer {
     })));
   }
   setWorld(world,sceneImages=new Map()){
-    this.world=world;this.sceneImages=sceneImages;this.bridgeState=world?.bridge?.defaultState??null;
+    this.world=world;this.sceneImages=sceneImages;this.bridgeStates=Object.fromEntries((world?.sceneBridges??[]).map(b=>[b.id,b.defaultState]));
     this.objects=world?[...world.objects,...world.piles.map(p=>({...p,size:50,angle:0}))].sort((a,b)=>a.y-b.y):[];
     this.cache.clear();
   }
-  setBridgeState(value){
-    if(!Object.hasOwn(this.world?.bridge?.states??{},value))return;
-    this.bridgeState=value;this.cache.clear();
+  setBridgeState(id,value){
+    const bridge=this.world?.sceneBridges?.find(b=>b.id===id);
+    if(!bridge||!Object.hasOwn(bridge.states,value))return;
+    this.bridgeStates[id]=value;
+    this.cache.clear();
   }
   setWalkabilityVisible(value){this.walkabilityVisible=!!value;this.cache.clear();}
   setNight(value){this.night=value;this.cache.clear();}
@@ -78,11 +80,10 @@ export class LandscapeRenderer {
         ctx.drawImage(img,(l-x)*sx,(t-y)*sy,(r-l)*sx,(b-t)*sy,l,t,r-l,b-t);
       };
       layer(w.backdrop);
+      for(const bridge of w.sceneBridges??[])layer(bridge.states[this.bridgeStates[bridge.id]].image,bridge.worldRect);
       if(this.walkabilityVisible){
         ctx.save();ctx.globalAlpha=w.walkability?.displayOpacity??.35;layer(w.walkability?.image);ctx.restore();
       }
-      const bridge=w.bridge?.states[this.bridgeState];
-      if(bridge)layer(bridge.image,w.bridge.worldRect);
       for(const a of this.objects){
         if(a.x+a.size<left||a.x-a.size>right||a.y+a.size<top||a.y-a.size>bottom)continue;
         ctx.save();ctx.globalAlpha=Number.isFinite(a.opacity)?a.opacity:1;
@@ -103,8 +104,10 @@ export class LandscapeRenderer {
           if(area?.shape!=='circle'||a.x+area.radius<left||a.x-area.radius>right||a.y+area.radius<top||a.y-area.radius>bottom)continue;
           ctx.beginPath();ctx.arc(a.x,a.y,area.radius,0,Math.PI*2);ctx.fillStyle='#63cbb699';ctx.fill();
         }
-        if(bridge?.walkabilityImage){
-          ctx.save();ctx.globalAlpha=w.bridge.displayOpacity;layer(bridge.walkabilityImage,w.bridge.worldRect);ctx.restore();
+        for(const bridge of w.sceneBridges??[]){
+          const state=bridge.states[this.bridgeStates[bridge.id]];
+          if(!state.walkabilityImage)continue;
+          ctx.save();ctx.globalAlpha=bridge.displayOpacity;layer(state.walkabilityImage,bridge.worldRect);ctx.restore();
         }
       }
       return c;

@@ -1,7 +1,5 @@
-# v0.10.0 — Willow Crossing and open woodland clearings
+# v0.11.0 • Two woodland crossings
 
-GitHub summary: Trace the walkable clearings directly against the existing Level 1 artwork and add a custom intact/broken bridge with its own deck mask.
+Level 1 opens at the damaged Willow Crossing. Further west, the Old Stone Arch provides a second route across the stream. Select a crossing to inspect it, then toggle its state. Both states have their own artwork and deck footprint. Each crossing remembers its state while you explore the current scene.
 
-Level 1 now uses a full size ground mask instead of a corridor. It follows the stream banks and forest edge and leaves out visible hard obstacles, including the well and the cabin footprint. The new bridge sits at a short, oblique crossing with clear approaches. Its intact and broken sprites share one placement. Only the intact state contributes the deck alpha mask.
-
-Select seed 1 and toggle **Bridge: intact** to compare both states. Switch the walkability overlay off to inspect the art by itself.
+The ground mask follows the rocky banks and excludes additional boulders, bushes and bridge supports. The walkability display opens on demand.

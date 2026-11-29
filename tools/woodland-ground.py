@@ -5,7 +5,7 @@ from PIL import Image, ImageDraw
 
 ROOT = Path(__file__).resolve().parents[1]
 TRACE = json.loads((ROOT / 'levels/1.ground.trace.json').read_text())
-SCENE = json.loads((ROOT / 'levels/1.v2.json').read_text())
+SCENE = json.loads((ROOT / 'levels/1.v3.json').read_text())
 width, height = SCENE['walkability']['width'], SCENE['walkability']['height']
 world_width, world_height = SCENE['size']
 ref_width, ref_height = TRACE['referenceSize']

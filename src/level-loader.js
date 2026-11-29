@@ -1,4 +1,4 @@
-import {normalizeSeed,generateWorld,generateScriptedWorld} from './generator.js?v=0.10.0';
+import {normalizeSeed,generateWorld,generateScriptedWorld} from './generator.js?v=0.11.0';
 /** Missing registry key means procedural. A broken registered level is an error. */
 export async function loadLevel(value,{fetcher=globalThis.fetch,baseURL=new URL('../levels/',import.meta.url)}={}){
  const seed=normalizeSeed(value),base=new URL(baseURL);
@@ -16,7 +16,8 @@ export async function loadLevel(value,{fetcher=globalThis.fetch,baseURL=new URL(
  if(!document||document.id!==seed)throw new Error('The scripted landscape ID does not match seed '+seed+'.');
  if(seed==='1'){
    if(!Array.isArray(document.placements)||!document.walkability||typeof document.backdrop!=='string')throw new Error('Level 1 scene data is incomplete.');
-   const w={seed,width:10000,height:3000,name:document.name,biome:document.biome,backdrop:document.backdrop,walkability:document.walkability,bridge:document.bridge,cameraFocus:document.cameraFocus,
+   const sceneBridges=document.bridges??(document.bridge?[document.bridge]:[]);
+   const w={seed,width:10000,height:3000,name:document.name,biome:document.biome,backdrop:document.backdrop,walkability:document.walkability,bridge:sceneBridges[0],sceneBridges,cameraFocus:document.cameraFocus,
      objects:document.placements.map(p=>({...p,x:Number(p.x),y:Number(p.y),angle:Number(p.angle)||0,size:Number(p.size)||100})),
      startPositions:document.startPositions||[],safeCount:document.placements.filter(p=>p.kind==='safe-platform').length,
      sourceType:'backdrop',sourceLabel:'Curated scene JSON',empty:false,places:[],nodes:[],starts:[],platforms:[],piles:[],regions:[],paths:[],bridges:[],water:[],fields:[],hills:[],patches:[],flowers:[],terrain:{phase:0},checksum:`level-${seed}-r${document.revision||1}`};

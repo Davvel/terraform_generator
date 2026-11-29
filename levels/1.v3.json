@@ -1,0 +1,222 @@
+{
+  "schemaVersion": 1,
+  "revision": 3,
+  "id": "1",
+  "name": "Ancient Woodland Stream",
+  "biome": "Ancient woodland",
+  "size": [
+    10000,
+    3000
+  ],
+  "backdrop": "woodland-01.webp",
+  "walkability": {
+    "image": "woodland-01/ground-walkability.png",
+    "width": 6000,
+    "height": 1800,
+    "mapping": "full-image-to-world",
+    "channel": "alpha",
+    "walkableWhenAlphaAbove": 127,
+    "displayColor": "#876241",
+    "displayOpacity": 0.38,
+    "note": "Opaque alpha permits foot placement. Broad clearings on both banks exclude water, hard obstacles and dense woodland. Narrow shaded gaps follow usable ground."
+  },
+  "placements": [
+    {
+      "id": "base-1",
+      "label": "Player Start Base 1",
+      "kind": "start-base",
+      "assetId": "cabin_moss_roof",
+      "x": 2483.333,
+      "y": 2075.0,
+      "size": 233,
+      "angle": -0.12,
+      "opacity": 1,
+      "lighting": "daylight",
+      "walkableArea": null,
+      "angleRadians": -0.12,
+      "orientation": "east-west",
+      "transparency": 0,
+      "groundBlock": {
+        "rx": 100,
+        "ry": 72,
+        "dy": 45
+      }
+    },
+    {
+      "id": "safe-zone-1",
+      "label": "Safe Zone 1",
+      "kind": "safe-platform",
+      "assetId": "safe_platform_open",
+      "x": 8100.0,
+      "y": 916.667,
+      "size": 188,
+      "angle": 0,
+      "opacity": 1,
+      "lighting": "daylight",
+      "walkableArea": {
+        "shape": "circle",
+        "radius": 76
+      },
+      "angleRadians": 0,
+      "orientation": "east-west",
+      "transparency": 0,
+      "groundBlock": {
+        "rx": 90,
+        "ry": 90
+      }
+    },
+    {
+      "id": "berry-site-1",
+      "label": "Berry Tree 1",
+      "kind": "berry-tree",
+      "assetId": "berry_tree_spreading_empty",
+      "x": 5008.333,
+      "y": 2158.333,
+      "size": 185,
+      "angle": 0.22,
+      "opacity": 1,
+      "lighting": "daylight",
+      "overlay": "berries_blackberry_ripe",
+      "clusters": 3,
+      "walkableArea": null,
+      "angleRadians": 0.22,
+      "orientation": "east-west",
+      "transparency": 0,
+      "groundBlock": {
+        "rx": 40,
+        "ry": 27,
+        "dy": 30
+      }
+    },
+    {
+      "id": "berry-site-2",
+      "label": "Berry Bush 1",
+      "kind": "berry-bush",
+      "assetId": "berry_gooseberry_empty",
+      "x": 6591.667,
+      "y": 2041.667,
+      "size": 112,
+      "angle": -0.18,
+      "opacity": 1,
+      "lighting": "daylight",
+      "overlay": "berries_gooseberry_ripe",
+      "clusters": 2,
+      "walkableArea": null,
+      "angleRadians": -0.18,
+      "orientation": "east-west",
+      "transparency": 0,
+      "groundBlock": {
+        "rx": 40,
+        "ry": 30
+      }
+    },
+    {
+      "id": "camp-1",
+      "label": "Camp 1",
+      "kind": "camp",
+      "assetId": "tent_small",
+      "x": 6416.667,
+      "y": 1966.667,
+      "size": 172,
+      "angle": 0.3,
+      "opacity": 0.96,
+      "lighting": "warm",
+      "walkableArea": null,
+      "angleRadians": 0.3,
+      "orientation": "diagonal",
+      "transparency": 0.04,
+      "groundBlock": {
+        "rx": 58,
+        "ry": 55,
+        "dy": 12
+      }
+    }
+  ],
+  "startPositions": [
+    {
+      "id": "player-start-1",
+      "label": "Player Start 1",
+      "x": 2508.333,
+      "y": 2275.0,
+      "radius": 24,
+      "angle": 0,
+      "walkableArea": {
+        "shape": "circle",
+        "radius": 24
+      }
+    }
+  ],
+  "notes": "Crossings are keyed by id. Each state shares a registered scenery patch and owns its surface mask. Foot positions are measured in world coordinates.",
+  "cameraFocus": [
+    5754.167,
+    1666.667
+  ],
+  "bridges": [
+    {
+      "id": "willow-crossing",
+      "label": "Willow Crossing",
+      "worldRect": [
+        5336.667,
+        1333.333,
+        833.333,
+        666.667
+      ],
+      "landings": [
+        [
+          5515.0,
+          1526.667
+        ],
+        [
+          5986.667,
+          1765.0
+        ]
+      ],
+      "defaultState": "broken",
+      "displayOpacity": 0.72,
+      "walkableWhenAlphaAbove": 127,
+      "states": {
+        "intact": {
+          "image": "woodland-01/willow-crossing-intact.png",
+          "walkabilityImage": "woodland-01/willow-crossing-intact-deck.png"
+        },
+        "broken": {
+          "image": "woodland-01/willow-crossing-broken.png",
+          "walkabilityImage": "woodland-01/willow-crossing-broken-deck.png"
+        }
+      }
+    },
+    {
+      "id": "ruins-arch",
+      "label": "Old Stone Arch",
+      "worldRect": [
+        2283.333,
+        1308.333,
+        833.333,
+        666.667
+      ],
+      "landings": [
+        [
+          2668.333,
+          1480.0
+        ],
+        [
+          2708.333,
+          1780.0
+        ]
+      ],
+      "defaultState": "intact",
+      "displayOpacity": 0.72,
+      "walkableWhenAlphaAbove": 127,
+      "states": {
+        "intact": {
+          "image": "woodland-01/stone-crossing-intact.png",
+          "walkabilityImage": "woodland-01/stone-crossing-intact-deck.png"
+        },
+        "broken": {
+          "image": "woodland-01/stone-crossing-broken.png",
+          "walkabilityImage": "woodland-01/stone-crossing-broken-deck.png"
+        }
+      }
+    }
+  ]
+}

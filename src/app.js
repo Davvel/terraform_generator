@@ -1,11 +1,11 @@
-import {describeLevel,BIOMES,GENERATOR_VERSION,zoneAt} from './generator.js?v=0.10.0';
-import {Camera} from './camera.js?v=0.10.0';
-import {LandscapeRenderer} from './renderer.js?v=0.10.0';
-import {readGoogleCredential,makeNonce,loadGoogleLibrary} from './auth.js?v=0.10.0';
-import {loadLevel} from './level-loader.js?v=0.10.0';
-import {DoubleTap} from './tap-zoom.js?v=0.10.0';
+import {describeLevel,BIOMES,GENERATOR_VERSION,zoneAt} from './generator.js?v=0.11.0';
+import {Camera} from './camera.js?v=0.11.0';
+import {LandscapeRenderer} from './renderer.js?v=0.11.0';
+import {readGoogleCredential,makeNonce,loadGoogleLibrary} from './auth.js?v=0.11.0';
+import {loadLevel} from './level-loader.js?v=0.11.0';
+import {DoubleTap} from './tap-zoom.js?v=0.11.0';
 const $=id=>document.getElementById(id);
-const APP_VERSION='0.10.0';
+const APP_VERSION='0.11.0';
 $('buildLabel').textContent=`Viewer v${APP_VERSION} · no gameplay`;
 const camera=new Camera(), renderer=new LandscapeRenderer($('landscape'),camera);
 let session=null,expiryTimer,nonce='',worker=null,requestId=0,busy=false,paused=false,world=null,frame=0,assetsPromise=null,night=false;
@@ -79,7 +79,7 @@ function signOut(message){
 }
 function progress(message,value){$('generationMessage').textContent=message;$('generationProgress').style.width=`${value*100}%`;}
 function runWorker(seed,id){return new Promise((resolve,reject)=>{
-  try{worker=new Worker(new URL('./worker.js?v=0.10.0',import.meta.url),{type:'module'});}catch{loadLevel(seed).then(resolve,reject);return;}
+  try{worker=new Worker(new URL('./worker.js?v=0.11.0',import.meta.url),{type:'module'});}catch{loadLevel(seed).then(resolve,reject);return;}
   worker.onmessage=e=>{if(id!==requestId)return;const data=e.data;if(data.type==='progress')progress(data.message,data.progress);if(data.type==='complete'){worker.terminate();worker=null;resolve(data.world);}if(data.type==='error'){worker.terminate();worker=null;reject(new Error(data.message));}};
   worker.onerror=()=>{worker?.terminate();worker=null;reject(new Error('The landscape worker could not start. Reload the page and check that all project files were uploaded.'));};
   worker.postMessage({id,seed});
@@ -95,10 +95,13 @@ async function generate(event){
     const images=await renderer.loadSceneImages(next);if(id!==requestId||!session)return;
     world=next;$('seed').value=world.seed;renderer.setWorld(world,images);
     $('bridgeTools').hidden=!world.bridge;
-    if(world.bridge)showBridgeState();
+    if(world.bridge){
+      $('bridgeSelect').replaceChildren(...world.sceneBridges.map(b=>new Option(b.label,b.id)));
+      showBridgeState();
+    }
     $('empty').hidden=true;$('worldBadge').hidden=!!world.empty;$('helpTip').hidden=!!world.empty;
     $('walkabilityToggle').hidden=!world.walkability;
-    if(world.walkability){renderer.setWalkabilityVisible(true);$('walkabilityToggle').setAttribute('aria-pressed','true');$('walkabilityToggle').textContent='Hide walkability';}
+    if(world.walkability){renderer.setWalkabilityVisible(false);$('walkabilityToggle').setAttribute('aria-pressed','false');$('walkabilityToggle').textContent='Show walkability';}
     else{renderer.setWalkabilityVisible(false);$('walkabilityToggle').setAttribute('aria-pressed','false');$('walkabilityToggle').textContent='Walkability';}
     $('maskLegend').hidden=!world.bridge||!renderer.walkabilityVisible;
     if(world.empty){camera.fit();renderer.draw();$('generation').hidden=true;busy=false;controls();setStatus(`Level ${world.seed} is empty and reserved for a future backdrop.`);return;}
@@ -130,14 +133,19 @@ $('panUp').onclick=()=>move(()=>camera.pan(0,camera.height*.6));$('panDown').onc
 $('pan').addEventListener('input',()=>move(()=>camera.setProgress(Number($('pan').value)/1000)));
 $('walkabilityToggle').onclick=()=>{if(!canInteract()||!world.walkability)return;const visible=$('walkabilityToggle').getAttribute('aria-pressed')!=='true';renderer.setWalkabilityVisible(visible);$('walkabilityToggle').setAttribute('aria-pressed',String(visible));$('walkabilityToggle').textContent=visible?'Hide walkability':'Show walkability';$('maskLegend').hidden=!visible||!world.bridge;schedule();};
 function showBridgeState(){
-  const intact=renderer.bridgeState==='intact';
+  const intact=renderer.bridgeStates[$('bridgeSelect').value]==='intact';
   $('bridgeToggle').textContent=intact?'Bridge: intact':'Bridge: broken';
   $('bridgeToggle').setAttribute('aria-pressed',String(intact));
   $('bridgeStatus').textContent=intact?'Deck connects the two banks.':'Crossing blocked.';
 }
+$('bridgeSelect').onchange=()=>move(()=>{
+  const b=world.sceneBridges.find(b=>b.id===$('bridgeSelect').value);
+  const [x,y,w,h]=b.worldRect;camera.x=x+w/2;camera.y=y+h/2;camera.clamp();showBridgeState();
+});
 $('bridgeToggle').onclick=()=>move(()=>{
   if(!world.bridge)return;
-  renderer.setBridgeState(renderer.bridgeState==='intact'?'broken':'intact');
+  const id=$('bridgeSelect').value;
+  renderer.setBridgeState(id,renderer.bridgeStates[id]==='intact'?'broken':'intact');
   showBridgeState();
 });
 $('theme').onclick=()=>move(()=>{night=!night;renderer.setNight(night);document.body.classList.toggle('night',night);$('theme').textContent=night?'Day view':'Night view';$('theme').setAttribute('aria-pressed',String(night));});
@@ -173,7 +181,7 @@ if('serviceWorker' in navigator&&['https:','http:'].includes(location.protocol))
   let pendingWorker=null,applyingUpdate=false;
   navigator.serviceWorker.addEventListener('controllerchange',()=>{if(applyingUpdate)location.reload();});
   $('applyUpdate').onclick=()=>{if(!pendingWorker)return;applyingUpdate=true;$('applyUpdate').disabled=true;$('applyUpdate').textContent='Updating…';pendingWorker.postMessage({type:'ACTIVATE_UPDATE'});};
-  navigator.serviceWorker.register(new URL('../sw.js?v=0.10.0',import.meta.url),{scope:new URL('../',import.meta.url).pathname,updateViaCache:'none'}).then(registration=>{
+  navigator.serviceWorker.register(new URL('../sw.js?v=0.11.0',import.meta.url),{scope:new URL('../',import.meta.url).pathname,updateViaCache:'none'}).then(registration=>{
     const offer=()=>{if(registration.waiting){pendingWorker=registration.waiting;$('updateNotice').hidden=false;}};
     offer();registration.addEventListener('updatefound',()=>{const installing=registration.installing;installing?.addEventListener('statechange',()=>{if(installing.state==='installed'&&navigator.serviceWorker.controller)offer();});});
     registration.update().catch(()=>{});
