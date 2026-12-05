@@ -1,8 +1,6 @@
-# Update to v0.14.2
+# Update Terraform to v0.16.0
 
-1. Extract the ZIP and copy the contents of `terraform_generator/` into your repository root. Keep your existing `config.js`.
-2. Commit and push. Once GitHub Pages publishes, choose **Update now** if offered and check the footer for **v0.14.2**.
-3. Generate seed **1**. Select **Willow Crossing** or **Old Stone Arch** to centre the view. Toggle the selected bridge and turn on **Show walkability** to inspect its deck and the surrounding ground.
-4. Select **Show bases** and pan across both banks to see **Base 1** through **Base 8**. Switch to night view to inspect the cottage lighting.
-
-5. In Level 1 use **Show bases**, **Show safe areas**, **Lights & shadows** or **Preview player**. Use **Go to location** to centre the view on a preview target. Lights & shadows keeps both safe zones flickering until you press it again. You can pan and zoom during the preview. Show walkability controls the ground and crossing masks separately.
+1. Copy the contents of the ZIP's `terraform_generator/` directory into your existing repository. Keep your deployment's `config.js`.
+2. Remove the old `assets/landscapes/`, `assets/palette/`, `levels/` and `previews/` directories from the deployed repository. Unzipping over an existing directory leaves orphaned files in place. The update ZIP already excludes these directories and its app and service worker have no dependency on them.
+3. Commit and publish through your existing GitHub Pages setup. If offered, choose **Update now** to activate the new service worker. Check the footer for **v0.16.0**.
+4. Sign in, open **100-tile catalogue** and select an asset to zoom to it. Try any numerical seed with **Seeded tile board**. The gallery and the board share a single runtime atlas.

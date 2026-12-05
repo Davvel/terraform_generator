@@ -25,3 +25,8 @@
 .scene-tools[hidden],.scene-tools select[hidden]{display:none}
 .bridge-tools{max-width:calc(100% - 24px);right:max(12px,env(safe-area-inset-right))}
 .bridge-tools select{max-width:100%}
+
+#pileCount {
+  width: 5rem;
+  font: inherit;
+}

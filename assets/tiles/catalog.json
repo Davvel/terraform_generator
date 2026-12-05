@@ -1,0 +1,1206 @@
+{
+  "version": 1,
+  "tileSize": 128,
+  "assets": [
+    {
+      "id": "GRASS_PLAIN",
+      "kind": "base",
+      "slot": 1,
+      "rect": [
+        0,
+        0,
+        128,
+        128
+      ],
+      "file": "GRASS_PLAIN.webp"
+    },
+    {
+      "id": "GRASS_FLOWERS",
+      "kind": "base",
+      "slot": 2,
+      "rect": [
+        128,
+        0,
+        128,
+        128
+      ],
+      "file": "GRASS_FLOWERS.webp"
+    },
+    {
+      "id": "GRASS_WORN",
+      "kind": "base",
+      "slot": 3,
+      "rect": [
+        256,
+        0,
+        128,
+        128
+      ],
+      "file": "GRASS_WORN.webp"
+    },
+    {
+      "id": "DIRT_CLEARING",
+      "kind": "base",
+      "slot": 4,
+      "rect": [
+        384,
+        0,
+        128,
+        128
+      ],
+      "file": "DIRT_CLEARING.webp"
+    },
+    {
+      "id": "PATH_STRAIGHT",
+      "kind": "base",
+      "slot": 5,
+      "rect": [
+        512,
+        0,
+        128,
+        128
+      ],
+      "file": "PATH_STRAIGHT.webp"
+    },
+    {
+      "id": "PATH_CORNER",
+      "kind": "base",
+      "slot": 6,
+      "rect": [
+        640,
+        0,
+        128,
+        128
+      ],
+      "file": "PATH_CORNER.webp"
+    },
+    {
+      "id": "PATH_T_JUNCTION",
+      "kind": "base",
+      "slot": 7,
+      "rect": [
+        768,
+        0,
+        128,
+        128
+      ],
+      "file": "PATH_T_JUNCTION.webp"
+    },
+    {
+      "id": "PATH_CROSSROADS",
+      "kind": "base",
+      "slot": 8,
+      "rect": [
+        896,
+        0,
+        128,
+        128
+      ],
+      "file": "PATH_CROSSROADS.webp"
+    },
+    {
+      "id": "PATH_END",
+      "kind": "base",
+      "slot": 9,
+      "rect": [
+        1024,
+        0,
+        128,
+        128
+      ],
+      "file": "PATH_END.webp"
+    },
+    {
+      "id": "ROAD_STRAIGHT",
+      "kind": "base",
+      "slot": 10,
+      "rect": [
+        1152,
+        0,
+        128,
+        128
+      ],
+      "file": "ROAD_STRAIGHT.webp"
+    },
+    {
+      "id": "ROAD_CORNER",
+      "kind": "base",
+      "slot": 11,
+      "rect": [
+        0,
+        128,
+        128,
+        128
+      ],
+      "file": "ROAD_CORNER.webp"
+    },
+    {
+      "id": "ROAD_T_JUNCTION",
+      "kind": "base",
+      "slot": 12,
+      "rect": [
+        128,
+        128,
+        128,
+        128
+      ],
+      "file": "ROAD_T_JUNCTION.webp"
+    },
+    {
+      "id": "ROAD_CROSSROADS",
+      "kind": "base",
+      "slot": 13,
+      "rect": [
+        256,
+        128,
+        128,
+        128
+      ],
+      "file": "ROAD_CROSSROADS.webp"
+    },
+    {
+      "id": "ROAD_END",
+      "kind": "base",
+      "slot": 14,
+      "rect": [
+        384,
+        128,
+        128,
+        128
+      ],
+      "file": "ROAD_END.webp"
+    },
+    {
+      "id": "ROAD_TO_PATH",
+      "kind": "base",
+      "slot": 15,
+      "rect": [
+        512,
+        128,
+        128,
+        128
+      ],
+      "file": "ROAD_TO_PATH.webp"
+    },
+    {
+      "id": "HEDGE_STRAIGHT",
+      "kind": "base",
+      "slot": 16,
+      "rect": [
+        640,
+        128,
+        128,
+        128
+      ],
+      "file": "HEDGE_STRAIGHT.webp"
+    },
+    {
+      "id": "HEDGE_CORNER",
+      "kind": "base",
+      "slot": 17,
+      "rect": [
+        768,
+        128,
+        128,
+        128
+      ],
+      "file": "HEDGE_CORNER.webp"
+    },
+    {
+      "id": "HEDGE_T_JUNCTION",
+      "kind": "base",
+      "slot": 18,
+      "rect": [
+        896,
+        128,
+        128,
+        128
+      ],
+      "file": "HEDGE_T_JUNCTION.webp"
+    },
+    {
+      "id": "HEDGE_CROSS",
+      "kind": "base",
+      "slot": 19,
+      "rect": [
+        1024,
+        128,
+        128,
+        128
+      ],
+      "file": "HEDGE_CROSS.webp"
+    },
+    {
+      "id": "HEDGE_END",
+      "kind": "base",
+      "slot": 20,
+      "rect": [
+        1152,
+        128,
+        128,
+        128
+      ],
+      "file": "HEDGE_END.webp"
+    },
+    {
+      "id": "HEDGE_OPENING",
+      "kind": "base",
+      "slot": 21,
+      "rect": [
+        0,
+        256,
+        128,
+        128
+      ],
+      "file": "HEDGE_OPENING.webp"
+    },
+    {
+      "id": "FENCE_STRAIGHT",
+      "kind": "base",
+      "slot": 22,
+      "rect": [
+        128,
+        256,
+        128,
+        128
+      ],
+      "file": "FENCE_STRAIGHT.webp"
+    },
+    {
+      "id": "FENCE_CORNER",
+      "kind": "base",
+      "slot": 23,
+      "rect": [
+        256,
+        256,
+        128,
+        128
+      ],
+      "file": "FENCE_CORNER.webp"
+    },
+    {
+      "id": "FENCE_T_JUNCTION",
+      "kind": "base",
+      "slot": 24,
+      "rect": [
+        384,
+        256,
+        128,
+        128
+      ],
+      "file": "FENCE_T_JUNCTION.webp"
+    },
+    {
+      "id": "FENCE_CROSS",
+      "kind": "base",
+      "slot": 25,
+      "rect": [
+        512,
+        256,
+        128,
+        128
+      ],
+      "file": "FENCE_CROSS.webp"
+    },
+    {
+      "id": "FENCE_END",
+      "kind": "base",
+      "slot": 26,
+      "rect": [
+        640,
+        256,
+        128,
+        128
+      ],
+      "file": "FENCE_END.webp"
+    },
+    {
+      "id": "FENCE_GATE",
+      "kind": "base",
+      "slot": 27,
+      "rect": [
+        768,
+        256,
+        128,
+        128
+      ],
+      "file": "FENCE_GATE.webp"
+    },
+    {
+      "id": "POOL_SMALL",
+      "kind": "base",
+      "slot": 28,
+      "rect": [
+        896,
+        256,
+        128,
+        128
+      ],
+      "file": "POOL_SMALL.webp"
+    },
+    {
+      "id": "LAKE_WATER",
+      "kind": "base",
+      "slot": 29,
+      "rect": [
+        1024,
+        256,
+        128,
+        128
+      ],
+      "file": "LAKE_WATER.webp"
+    },
+    {
+      "id": "LAKE_SHORE_STRAIGHT",
+      "kind": "base",
+      "slot": 30,
+      "rect": [
+        1152,
+        256,
+        128,
+        128
+      ],
+      "file": "LAKE_SHORE_STRAIGHT.webp"
+    },
+    {
+      "id": "LAKE_SHORE_OUTER_CORNER",
+      "kind": "base",
+      "slot": 31,
+      "rect": [
+        0,
+        384,
+        128,
+        128
+      ],
+      "file": "LAKE_SHORE_OUTER_CORNER.webp"
+    },
+    {
+      "id": "LAKE_SHORE_INNER_CORNER",
+      "kind": "base",
+      "slot": 32,
+      "rect": [
+        128,
+        384,
+        128,
+        128
+      ],
+      "file": "LAKE_SHORE_INNER_CORNER.webp"
+    },
+    {
+      "id": "BRIDGE_WOOD_APPROACH",
+      "kind": "base",
+      "slot": 33,
+      "rect": [
+        256,
+        384,
+        128,
+        128
+      ],
+      "file": "BRIDGE_WOOD_APPROACH.webp"
+    },
+    {
+      "id": "BRIDGE_WOOD_DECK",
+      "kind": "base",
+      "slot": 34,
+      "rect": [
+        384,
+        384,
+        128,
+        128
+      ],
+      "file": "BRIDGE_WOOD_DECK.webp"
+    },
+    {
+      "id": "BRIDGE_WOOD_BROKEN",
+      "kind": "base",
+      "slot": 35,
+      "rect": [
+        512,
+        384,
+        128,
+        128
+      ],
+      "file": "BRIDGE_WOOD_BROKEN.webp"
+    },
+    {
+      "id": "BRIDGE_STONE_APPROACH",
+      "kind": "base",
+      "slot": 36,
+      "rect": [
+        640,
+        384,
+        128,
+        128
+      ],
+      "file": "BRIDGE_STONE_APPROACH.webp"
+    },
+    {
+      "id": "BRIDGE_STONE_DECK",
+      "kind": "base",
+      "slot": 37,
+      "rect": [
+        768,
+        384,
+        128,
+        128
+      ],
+      "file": "BRIDGE_STONE_DECK.webp"
+    },
+    {
+      "id": "BRIDGE_STONE_BROKEN",
+      "kind": "base",
+      "slot": 38,
+      "rect": [
+        896,
+        384,
+        128,
+        128
+      ],
+      "file": "BRIDGE_STONE_BROKEN.webp"
+    },
+    {
+      "id": "TREE_SINGLE",
+      "kind": "base",
+      "slot": 39,
+      "rect": [
+        1024,
+        384,
+        128,
+        128
+      ],
+      "file": "TREE_SINGLE.webp"
+    },
+    {
+      "id": "TREE_CLUSTER",
+      "kind": "base",
+      "slot": 40,
+      "rect": [
+        1152,
+        384,
+        128,
+        128
+      ],
+      "file": "TREE_CLUSTER.webp"
+    },
+    {
+      "id": "BOULDER_CLUSTER",
+      "kind": "base",
+      "slot": 41,
+      "rect": [
+        0,
+        512,
+        128,
+        128
+      ],
+      "file": "BOULDER_CLUSTER.webp"
+    },
+    {
+      "id": "FALLEN_LOG",
+      "kind": "base",
+      "slot": 42,
+      "rect": [
+        128,
+        512,
+        128,
+        128
+      ],
+      "file": "FALLEN_LOG.webp"
+    },
+    {
+      "id": "BERRY_BUSH",
+      "kind": "base",
+      "slot": 43,
+      "rect": [
+        256,
+        512,
+        128,
+        128
+      ],
+      "file": "BERRY_BUSH.webp"
+    },
+    {
+      "id": "CABIN_WOOD",
+      "kind": "base",
+      "slot": 44,
+      "rect": [
+        384,
+        512,
+        128,
+        128
+      ],
+      "file": "CABIN_WOOD.webp"
+    },
+    {
+      "id": "SUPPLY_SHED",
+      "kind": "base",
+      "slot": 45,
+      "rect": [
+        512,
+        512,
+        128,
+        128
+      ],
+      "file": "SUPPLY_SHED.webp"
+    },
+    {
+      "id": "CAMP_TENT",
+      "kind": "base",
+      "slot": 46,
+      "rect": [
+        640,
+        512,
+        128,
+        128
+      ],
+      "file": "CAMP_TENT.webp"
+    },
+    {
+      "id": "WELL_STONE",
+      "kind": "base",
+      "slot": 47,
+      "rect": [
+        768,
+        512,
+        128,
+        128
+      ],
+      "file": "WELL_STONE.webp"
+    },
+    {
+      "id": "RESOURCE_PILE",
+      "kind": "base",
+      "slot": 48,
+      "rect": [
+        896,
+        512,
+        128,
+        128
+      ],
+      "file": "RESOURCE_PILE.webp"
+    },
+    {
+      "id": "START_PLATFORM",
+      "kind": "base",
+      "slot": 49,
+      "rect": [
+        1024,
+        512,
+        128,
+        128
+      ],
+      "file": "START_PLATFORM.webp"
+    },
+    {
+      "id": "SAFE_PLATFORM",
+      "kind": "base",
+      "slot": 50,
+      "rect": [
+        1152,
+        512,
+        128,
+        128
+      ],
+      "file": "SAFE_PLATFORM.webp"
+    },
+    {
+      "id": "CLEARING_GRASS_WIDE",
+      "kind": "base",
+      "slot": 51,
+      "rect": [
+        0,
+        640,
+        128,
+        128
+      ],
+      "file": "CLEARING_GRASS_WIDE.webp"
+    },
+    {
+      "id": "CLEARING_DIRT_WIDE",
+      "kind": "base",
+      "slot": 52,
+      "rect": [
+        128,
+        640,
+        128,
+        128
+      ],
+      "file": "CLEARING_DIRT_WIDE.webp"
+    },
+    {
+      "id": "CLEARING_FARMYARD",
+      "kind": "base",
+      "slot": 53,
+      "rect": [
+        256,
+        640,
+        128,
+        128
+      ],
+      "file": "CLEARING_FARMYARD.webp"
+    },
+    {
+      "id": "CLEARING_STONE_COURTYARD",
+      "kind": "base",
+      "slot": 54,
+      "rect": [
+        384,
+        640,
+        128,
+        128
+      ],
+      "file": "CLEARING_STONE_COURTYARD.webp"
+    },
+    {
+      "id": "CLEARING_FOREST_POCKET",
+      "kind": "base",
+      "slot": 55,
+      "rect": [
+        512,
+        640,
+        128,
+        128
+      ],
+      "file": "CLEARING_FOREST_POCKET.webp"
+    },
+    {
+      "id": "CLEARING_LAKESIDE",
+      "kind": "base",
+      "slot": 56,
+      "rect": [
+        640,
+        640,
+        128,
+        128
+      ],
+      "file": "CLEARING_LAKESIDE.webp"
+    },
+    {
+      "id": "CLEARING_DRONE_PAD",
+      "kind": "base",
+      "slot": 57,
+      "rect": [
+        768,
+        640,
+        128,
+        128
+      ],
+      "file": "CLEARING_DRONE_PAD.webp"
+    },
+    {
+      "id": "CLEARING_EDGE_STRAIGHT",
+      "kind": "base",
+      "slot": 58,
+      "rect": [
+        896,
+        640,
+        128,
+        128
+      ],
+      "file": "CLEARING_EDGE_STRAIGHT.webp"
+    },
+    {
+      "id": "CLEARING_EDGE_CORNER",
+      "kind": "base",
+      "slot": 59,
+      "rect": [
+        1024,
+        640,
+        128,
+        128
+      ],
+      "file": "CLEARING_EDGE_CORNER.webp"
+    },
+    {
+      "id": "CLEARING_PATH_ENTRY",
+      "kind": "base",
+      "slot": 60,
+      "rect": [
+        1152,
+        640,
+        128,
+        128
+      ],
+      "file": "CLEARING_PATH_ENTRY.webp"
+    },
+    {
+      "id": "START_PLATFORM_WOOD",
+      "kind": "base",
+      "slot": 61,
+      "rect": [
+        0,
+        768,
+        128,
+        128
+      ],
+      "file": "START_PLATFORM_WOOD.webp"
+    },
+    {
+      "id": "START_PLATFORM_STONE",
+      "kind": "base",
+      "slot": 62,
+      "rect": [
+        128,
+        768,
+        128,
+        128
+      ],
+      "file": "START_PLATFORM_STONE.webp"
+    },
+    {
+      "id": "START_POSITION_MARKER",
+      "kind": "overlay",
+      "slot": 63,
+      "rect": [
+        256,
+        768,
+        128,
+        128
+      ],
+      "file": "START_POSITION_MARKER.webp"
+    },
+    {
+      "id": "START_PLAYER_COLOUR",
+      "kind": "overlay",
+      "slot": 64,
+      "rect": [
+        384,
+        768,
+        128,
+        128
+      ],
+      "file": "START_PLAYER_COLOUR.webp"
+    },
+    {
+      "id": "SAFE_PLATFORM_WOOD",
+      "kind": "base",
+      "slot": 65,
+      "rect": [
+        512,
+        768,
+        128,
+        128
+      ],
+      "file": "SAFE_PLATFORM_WOOD.webp"
+    },
+    {
+      "id": "SAFE_PLATFORM_STONE",
+      "kind": "base",
+      "slot": 66,
+      "rect": [
+        640,
+        768,
+        128,
+        128
+      ],
+      "file": "SAFE_PLATFORM_STONE.webp"
+    },
+    {
+      "id": "SAFE_PLATFORM_GLOW",
+      "kind": "overlay",
+      "slot": 67,
+      "rect": [
+        768,
+        768,
+        128,
+        128
+      ],
+      "file": "SAFE_PLATFORM_GLOW.webp"
+    },
+    {
+      "id": "SAFE_PLATFORM_OCCUPIED",
+      "kind": "overlay",
+      "slot": 68,
+      "rect": [
+        896,
+        768,
+        128,
+        128
+      ],
+      "file": "SAFE_PLATFORM_OCCUPIED.webp"
+    },
+    {
+      "id": "BERRIES_FEW",
+      "kind": "overlay",
+      "slot": 69,
+      "rect": [
+        1024,
+        768,
+        128,
+        128
+      ],
+      "file": "BERRIES_FEW.webp"
+    },
+    {
+      "id": "BERRIES_MORE",
+      "kind": "overlay",
+      "slot": 70,
+      "rect": [
+        1152,
+        768,
+        128,
+        128
+      ],
+      "file": "BERRIES_MORE.webp"
+    },
+    {
+      "id": "BERRIES_MOST",
+      "kind": "overlay",
+      "slot": 71,
+      "rect": [
+        0,
+        896,
+        128,
+        128
+      ],
+      "file": "BERRIES_MOST.webp"
+    },
+    {
+      "id": "BUSH_BERRIES_GREEN",
+      "kind": "overlay",
+      "slot": 72,
+      "rect": [
+        128,
+        896,
+        128,
+        128
+      ],
+      "file": "BUSH_BERRIES_GREEN.webp"
+    },
+    {
+      "id": "BUSH_BERRIES_RIPE_FEW",
+      "kind": "overlay",
+      "slot": 73,
+      "rect": [
+        256,
+        896,
+        128,
+        128
+      ],
+      "file": "BUSH_BERRIES_RIPE_FEW.webp"
+    },
+    {
+      "id": "BUSH_BERRIES_RIPE_MORE",
+      "kind": "overlay",
+      "slot": 74,
+      "rect": [
+        384,
+        896,
+        128,
+        128
+      ],
+      "file": "BUSH_BERRIES_RIPE_MORE.webp"
+    },
+    {
+      "id": "BUSH_BERRIES_RIPE_MOST",
+      "kind": "overlay",
+      "slot": 75,
+      "rect": [
+        512,
+        896,
+        128,
+        128
+      ],
+      "file": "BUSH_BERRIES_RIPE_MOST.webp"
+    },
+    {
+      "id": "BASKET_EMPTY",
+      "kind": "overlay",
+      "slot": 76,
+      "rect": [
+        640,
+        896,
+        128,
+        128
+      ],
+      "file": "BASKET_EMPTY.webp"
+    },
+    {
+      "id": "BASKET_FULL",
+      "kind": "overlay",
+      "slot": 77,
+      "rect": [
+        768,
+        896,
+        128,
+        128
+      ],
+      "file": "BASKET_FULL.webp"
+    },
+    {
+      "id": "BERRIES_SPILL_TRAIL",
+      "kind": "overlay",
+      "slot": 78,
+      "rect": [
+        896,
+        896,
+        128,
+        128
+      ],
+      "file": "BERRIES_SPILL_TRAIL.webp"
+    },
+    {
+      "id": "HOLE_01",
+      "kind": "overlay",
+      "slot": 79,
+      "rect": [
+        1024,
+        896,
+        128,
+        128
+      ],
+      "file": "HOLE_01.webp"
+    },
+    {
+      "id": "HOLE_02",
+      "kind": "overlay",
+      "slot": 80,
+      "rect": [
+        1152,
+        896,
+        128,
+        128
+      ],
+      "file": "HOLE_02.webp"
+    },
+    {
+      "id": "HOLE_FILLED",
+      "kind": "overlay",
+      "slot": 81,
+      "rect": [
+        0,
+        1024,
+        128,
+        128
+      ],
+      "file": "HOLE_FILLED.webp"
+    },
+    {
+      "id": "LOOSE_DIRT_FEW",
+      "kind": "overlay",
+      "slot": 82,
+      "rect": [
+        128,
+        1024,
+        128,
+        128
+      ],
+      "file": "LOOSE_DIRT_FEW.webp"
+    },
+    {
+      "id": "LOOSE_DIRT_MOST",
+      "kind": "overlay",
+      "slot": 83,
+      "rect": [
+        256,
+        1024,
+        128,
+        128
+      ],
+      "file": "LOOSE_DIRT_MOST.webp"
+    },
+    {
+      "id": "SPADE_PICKUP",
+      "kind": "overlay",
+      "slot": 84,
+      "rect": [
+        384,
+        1024,
+        128,
+        128
+      ],
+      "file": "SPADE_PICKUP.webp"
+    },
+    {
+      "id": "HOE_PICKUP",
+      "kind": "overlay",
+      "slot": 85,
+      "rect": [
+        512,
+        1024,
+        128,
+        128
+      ],
+      "file": "HOE_PICKUP.webp"
+    },
+    {
+      "id": "WHEELBARROW_EMPTY",
+      "kind": "overlay",
+      "slot": 86,
+      "rect": [
+        640,
+        1024,
+        128,
+        128
+      ],
+      "file": "WHEELBARROW_EMPTY.webp"
+    },
+    {
+      "id": "WHEELBARROW_BERRIES_FEW",
+      "kind": "overlay",
+      "slot": 87,
+      "rect": [
+        768,
+        1024,
+        128,
+        128
+      ],
+      "file": "WHEELBARROW_BERRIES_FEW.webp"
+    },
+    {
+      "id": "WHEELBARROW_BERRIES_MORE",
+      "kind": "overlay",
+      "slot": 88,
+      "rect": [
+        896,
+        1024,
+        128,
+        128
+      ],
+      "file": "WHEELBARROW_BERRIES_MORE.webp"
+    },
+    {
+      "id": "WHEELBARROW_BERRIES_MOST",
+      "kind": "overlay",
+      "slot": 89,
+      "rect": [
+        1024,
+        1024,
+        128,
+        128
+      ],
+      "file": "WHEELBARROW_BERRIES_MOST.webp"
+    },
+    {
+      "id": "PUDDLE_SMALL",
+      "kind": "overlay",
+      "slot": 90,
+      "rect": [
+        1152,
+        1024,
+        128,
+        128
+      ],
+      "file": "PUDDLE_SMALL.webp"
+    },
+    {
+      "id": "MUD_PATCH",
+      "kind": "overlay",
+      "slot": 91,
+      "rect": [
+        0,
+        1152,
+        128,
+        128
+      ],
+      "file": "MUD_PATCH.webp"
+    },
+    {
+      "id": "WHEEL_RUTS",
+      "kind": "overlay",
+      "slot": 92,
+      "rect": [
+        128,
+        1152,
+        128,
+        128
+      ],
+      "file": "WHEEL_RUTS.webp"
+    },
+    {
+      "id": "BRANCH_FALLEN",
+      "kind": "overlay",
+      "slot": 93,
+      "rect": [
+        256,
+        1152,
+        128,
+        128
+      ],
+      "file": "BRANCH_FALLEN.webp"
+    },
+    {
+      "id": "STONES_SCATTERED",
+      "kind": "overlay",
+      "slot": 94,
+      "rect": [
+        384,
+        1152,
+        128,
+        128
+      ],
+      "file": "STONES_SCATTERED.webp"
+    },
+    {
+      "id": "LEAVES_SCATTERED",
+      "kind": "overlay",
+      "slot": 95,
+      "rect": [
+        512,
+        1152,
+        128,
+        128
+      ],
+      "file": "LEAVES_SCATTERED.webp"
+    },
+    {
+      "id": "STICKS_FEW",
+      "kind": "overlay",
+      "slot": 96,
+      "rect": [
+        640,
+        1152,
+        128,
+        128
+      ],
+      "file": "STICKS_FEW.webp"
+    },
+    {
+      "id": "STICKS_BUNDLE",
+      "kind": "overlay",
+      "slot": 97,
+      "rect": [
+        768,
+        1152,
+        128,
+        128
+      ],
+      "file": "STICKS_BUNDLE.webp"
+    },
+    {
+      "id": "DRONE_PICKUP_MARKER",
+      "kind": "overlay",
+      "slot": 98,
+      "rect": [
+        896,
+        1152,
+        128,
+        128
+      ],
+      "file": "DRONE_PICKUP_MARKER.webp"
+    },
+    {
+      "id": "TRAP_OPEN",
+      "kind": "overlay",
+      "slot": 99,
+      "rect": [
+        1024,
+        1152,
+        128,
+        128
+      ],
+      "file": "TRAP_OPEN.webp"
+    },
+    {
+      "id": "TRAP_SNAPPED",
+      "kind": "overlay",
+      "slot": 100,
+      "rect": [
+        1152,
+        1152,
+        128,
+        128
+      ],
+      "file": "TRAP_SNAPPED.webp"
+    }
+  ]
+}
